@@ -1,22 +1,7 @@
-PROMPT 1 — open box. Attach: the box reference (long box with hinged lid and compartments), the layout plan (image 11) and product images 3, 4, 5 (rovno), 6 (rovno).
+PROMPT 1 (attach: reference box, plan 11, items 3, 4, 5, 6)
 
-Create a photorealistic product photo of an open rigid gift box with compartments, in the style of the attached reference: a flat rectangular box whose lid is attached with a hinge along the back edge; the lid is fully open and stands upright behind the box, and the whole lid is clearly visible.
+Make a box exactly like in the reference photo, but light pink, and put the attached items inside it as shown in the plan. Keep the items exactly as in the pictures. Pure green background.
 
-Background: solid flat pure green (#00FF00), evenly lit, no gradient, no shadows on the background, no green reflections on the box — it will be cut out.
+PROMPT 2 (same chat)
 
-Framing: the whole box and the whole open lid are fully visible and take about 60% of the square image, with empty green space on all sides. Camera looks from the front and above, about 40 degrees, like the reference.
-
-The box: inner size 38 × 30 cm, 4 cm deep, rigid cardboard. Outside light pink (#F4C3D2). The inside of the lid and the compartments are light pink (#F9DDE6) with small stars in pink (#E79AB4), dark pink (#C2668A) and white. Thin pink dividers make compartments exactly as in the layout plan (image 11).
-
-Items, copied exactly from the attached images (artwork and lettering unchanged), in real sizes and placed exactly as in the layout plan:
-- Back left compartment: planner "Мой идеальный планер 2027" (image 3), a landscape card 21 × 15 cm, lying flat.
-- Front left compartment: two card deck boxes side by side, each 9 × 13 cm and 3 cm thick, lying flat face up: "Язык эмоций" (image 5) on the left, "Тайный сад" (image 6) on the right.
-- Right compartment: SHE journal (image 4), pink hardcover A5 book 15 × 21 cm, 2 cm thick, portrait orientation, lying flat.
-- Small front right compartment: light pink shredded paper with two small pink paper roses.
-The decks are clearly smaller than the planner and the journal.
-
-Soft warm light, soft shadows inside the box. No other objects, no people, no added text. Square image.
-
-PROMPT 2 — the same box closed (in the same chat, after prompt 1)
-
-Show exactly the same box, same size, same position and same camera angle, on the same pure green (#00FF00) background, but closed: the lid is shut, and a red satin ribbon is tied around the closed box with a bow on top. Nothing else changes.
+The same box, closed, tied with a red satin ribbon and bow. Same angle, same green background.
