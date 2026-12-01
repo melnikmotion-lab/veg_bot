@@ -117,14 +117,31 @@ for i, body in enumerate(S, 1):
     open(f"storis_{i}.html", "w").write(f'<html><head><meta charset="utf-8"><style>{css}</style></head><body><div class=s><div class=in>{body}{LOGO}</div></div></body></html>')
 json.dump(len(S), open("n.json", "w"))
 
-# ---- Закреплённый пост о картах (1.12 Лила): те же слайды, что сторис 3–8, формат поста 1080×1350.
-# Вырезаем середину сторис (y 230…1580 внутри .in), логотип внизу свой. Последний слайд — без стрелки, плюс «ХОЧУ».
-POST = [S[2], S[1], S[3], S[4], S[5], S[6],
-  f'<div class="a t" style="top:330px">Колода живёт<br>в приложении</div>'.replace("Колода живёт<br>в приложении", "В приложение<br>можно зайти по ссылке")
-  + f'<div class="a" style="left:0;width:1080px;top:525px;text-align:center">{strip("в шапке профиля", "#F4C3D3", INK, -1.5, 84)}</div>'
-  + phone("app/0_glavnyi.jpg", 368, 680, 300, 0)
-  + f'<div class="a" style="left:100px;width:880px;top:1360px;{TXT}">Или напишите «ХОЧУ» в комментариях, и я пришлю вам ссылку</div>'
-  + stk(HEART, 80, 880, 300, 12) + stk(SPARK, 64, 130, 380, 0) + stk(FLOWER, 90, 820, 1260, 0)]
+# ---- Закреплённый пост о картах (1.12 Лила): на холодную аудиторию — что такое наши метафорические карты, от первого до последнего слайда.
+# 8 слайдов 1080×1350: по Socialinsider (22 млн постов) карусели с 8+ слайдами и с призывом «листайте» вовлекают сильнее.
+# Слайды 2, 4–7 — тела сторис 2, 4–7; координаты внутри .in, видно y 175…1525. «Карты, которые помогают понять себя» — фраза Лилы (ITOGI, свиток подарка).
+P1 = (f'<div class="a t" style="top:250px;font-size:84px">Карты, которые<br>помогают</div>'
+  + f'<div class="a" style="left:0;width:1080px;top:455px;text-align:center">{strip("понять себя", "#F4C3D3", INK, -1.5, 92)}</div>'
+  + card(K+"37.jpg", 95, 720, 470, -13) + card(K+"26.jpg", 640, 720, 470, 13) + card(K+"13.jpg", 350, 660, 540, 0)
+  + f'<div class="a" style="left:0;width:1080px;top:1330px;text-align:center;font:400 38px I;color:{SOFT}">листайте →</div>'
+  + stk(SPARK, 70, 140, 300, 0) + stk(HEART, 76, 890, 290, 10))
+P4 = (f'<div class="a t" style="top:240px">Наша колода</div>'
+  + f'<div class="a" style="left:0;width:1080px;top:345px;text-align:center">{strip("«Тайный сад»", INK, "#FFF6EE", -1.5, 92)}</div>'
+  + "".join(f'<div class=cw style="left:397px;top:560px;transform-origin:143px 700px;transform:rotate({(i-4)*8}deg);z-index:{10-abs(i-4)}"><img src="{K+c}.jpg" style="height:400px;border-radius:18px;box-shadow:0 20px 34px -16px rgba(122,31,61,.45)"></div>' for i, c in enumerate(fan))
+  + f'<div class="a" style="left:110px;width:860px;top:1180px;{TXT}">В колоде 40 карт. Они о чувствах, о теле, о корнях и о внутренней женской силе. Колода для взрослых, 18+.</div>'
+  + stk(SPARK, 70, 120, 300, 0) + stk(HEART, 76, 900, 280, 10))
+P3 = (f'<div class="a t" style="top:230px">Как это работает</div>'
+  + f'<div class="a" style="left:0;width:1080px;top:345px;text-align:center">{strip("Как я отношусь к этому человеку?", "#F3DFA6", INK, -1.5, 54)}</div>'
+  + card(K+"14.jpg", 330, 470, 560, -2)
+  + f'<div class=note style="left:110px;width:860px;top:1080px;transform:rotate(1deg)"><p>Задайте себе вопрос и вытяните карту. Посмотрите на неё и ответьте: <b>что я вижу на карте и что чувствую?</b></p></div>'
+  + stk(FLOWER, 90, 860, 470, 0) + stk(SPARK, 60, 170, 900, 0))
+P8 = (f'<div class="a t" style="top:240px">Попробуйте сами</div>'
+  + f'<div class="a" style="left:0;width:1080px;top:350px;text-align:center">{strip("карта дня — бесплатно", "#F3DFA6", INK, -1.5, 70)}</div>'
+  + phone("app/0_glavnyi.jpg", 380, 500, 300, 0)
+  + f'<div class="a" style="left:90px;width:900px;top:1200px;text-align:center;font:400 46px/1.4 K;color:{INK}">Напишите «ХОЧУ» в комментариях, и я пришлю вам ссылку</div>'
+  + f'<div class="a" style="left:90px;width:900px;top:1350px;{TXT}">или ссылка в шапке профиля</div>'
+  + stk(HEART, 80, 880, 560, 12) + stk(SPARK, 64, 150, 620, 0))
+POST = [P1, S[1], P3, P4, S[4], S[5], S[6], P8]
 PCSS = css.replace("height:2340px", "height:1350px") + ".in{top:-175px!important}.logo,.plogo{display:none}"
 import os; os.makedirs("../post_karty", exist_ok=True)
 for i, body in enumerate(POST, 1):
