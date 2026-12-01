@@ -131,10 +131,14 @@ P4 = (f'<div class="a t" style="top:240px">Наша колода</div>'
   + f'<div class="a" style="left:110px;width:860px;top:1180px;{TXT}">В колоде 40 карт. Они о чувствах, о теле, о корнях и о внутренней женской силе. Колода для взрослых, 18+.</div>'
   + stk(SPARK, 70, 120, 300, 0) + stk(HEART, 76, 900, 280, 10))
 P3 = (f'<div class="a t" style="top:230px">Как это работает</div>'
-  + f'<div class="a" style="left:0;width:1080px;top:345px;text-align:center">{strip("Как я отношусь к этому человеку?", "#F3DFA6", INK, -1.5, 54)}</div>'
-  + card(K+"14.jpg", 330, 470, 560, -2)
-  + f'<div class=note style="left:110px;width:860px;top:1080px;transform:rotate(1deg)"><p>Задайте себе вопрос и вытяните карту. Посмотрите на неё и ответьте: <b>что я вижу на карте и что чувствую?</b></p></div>'
-  + stk(FLOWER, 90, 860, 470, 0) + stk(SPARK, 60, 170, 900, 0))
+  + card(K+"14.jpg", 382, 350, 440, -3)
+  + f'<div class=a style="left:110px;width:860px;top:830px;display:flex;flex-direction:column;gap:26px">'
+  + "".join(f'<div style="display:flex;gap:26px"><b style="font:400 56px/1 K;color:{ROSE};min-width:40px">{i+1}</b><span style="font:400 42px/1.35 I;color:{SOFT}">{t}</span></div>' for i, t in enumerate([
+      "Задай вопрос. Например: <b style=\"font-weight:400;color:#7A1F3D\">«Как я отношусь к этому человеку?»</b>",
+      "Вытяни карту.",
+      "Посмотри на неё и запиши, что ты видишь и что чувствуешь.",
+      "В том, что ты увидела, и будет ответ."])) + '</div>'
+  + stk(FLOWER, 90, 820, 400, 0) + stk(SPARK, 60, 230, 520, 0))
 P8 = (f'<div class="a t" style="top:240px">Попробуйте сами</div>'
   + f'<div class="a" style="left:0;width:1080px;top:350px;text-align:center">{strip("карта дня — бесплатно", "#F3DFA6", INK, -1.5, 70)}</div>'
   + phone("app/0_glavnyi.jpg", 380, 500, 300, 0)
