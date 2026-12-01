@@ -5,7 +5,7 @@ import pikepdf, pypdf
 from pypdf.generic import DictionaryObject, NameObject, ArrayObject, FloatObject, NumberObject, TextStringObject
 
 URL = "https://t.me/+M1yRBg9FZ782MjUy"
-TEXT = "ВСТУПИТЬ В ГРУППУ"
+TEXT = "ОТКРЫТЬ"
 src, v, dst = sys.argv[1:4]
 idx = {"telefon": 44, "kompyuter": 28}[v]
 W, H = {"telefon": (540, 960), "kompyuter": (794, 1123)}[v]
@@ -43,7 +43,7 @@ html = f"""<!doctype html><html><head><meta charset=utf-8>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=block" rel="stylesheet">
 <style>@page{{size:{W}px {H}px;margin:0}}html,body{{margin:0;background:transparent}}
 div{{position:absolute;left:{bx}px;top:{by}px;width:{bw}px;height:{bh}px;display:flex;align-items:center;justify-content:center;
-font:700 11px Montserrat;letter-spacing:1.2px;color:rgb(235,206,93)}}</style></head><body><div>{TEXT} &nbsp;→</div></body></html>"""
+font:700 15px Montserrat;letter-spacing:2px;color:#FFFFFF;-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body><div>{TEXT}</div></body></html>"""
 open('gruppa.html', 'w').write(html)
 subprocess.run(['node', '-e', f"""
 const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();
