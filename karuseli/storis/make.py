@@ -94,9 +94,9 @@ S.append(f'<div class="a" style="left:0;width:1080px;top:230px;text-align:center
 S.append(f'<div class="a t" style="top:240px">Все расклады</div>'
   + f'<div class="a" style="left:0;width:1080px;top:340px;text-align:center">{strip("сохраняются", "#F4C3D3", INK, -1.5, 84)}</div>'
   + f'<div class="a" style="left:100px;width:880px;top:480px;{TXT}">Их можно потом пересмотреть в «Моих раскладах».</div>'
-  + phone("app/4_itog.jpg", 110, 640, 380, -3) + phone("app/5_moi_raskl.jpg", 590, 640, 380, 3)
-  + f'<div class=a style="left:90px;width:420px;top:1500px;{CAP}">Итог расклада</div>'
-  + f'<div class=a style="left:570px;width:420px;top:1500px;{CAP}">Мои расклады</div>')
+  + phone("app/4_itog.jpg", 140, 610, 340, -3) + phone("app/5_moi_raskl.jpg", 590, 610, 340, 3)
+  + "".join(f'<div class=a style="left:{100+i*460}px;width:420px;top:1385px;{CAP}"><b style="font:400 46px/1.2 K;color:{ROSE};display:block">{n}</b>{t}</div>'
+      for i, (n, t) in enumerate([(4, "Нажмите «Подытожить»"), (5, "Откройте «Мои расклады»")])))
 # 8 — приложение по ссылке в шапке профиля (1.12 Лила: не «купить», а «зайти в приложение»); на телефоне — первая страница «Все продукты» (?go=all)
 ARROW = f'<svg viewBox="0 0 60 120" width=70><path d="M30 115V12M8 36 30 8 52 36" stroke="{ROSE}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 S.append(f'<div class=a style="left:505px;top:220px">{ARROW}</div>'
@@ -110,7 +110,7 @@ backs = "".join(card(BACK, 75 + i * 330, 560 + (i % 2) * 40, 400, (-5, 2, 6)[i])
   + f'<div class="a num" style="left:{75 + i*330 + 95}px;top:{480 + (i % 2)*40}px;color:{COL[i]};border-color:{COL[i]}">{i+1}</div>' for i in range(3))
 S.append(f'<div class="a" style="left:0;width:1080px;top:300px;text-align:center">{strip("Выберите 1, 2 или 3 карту", "#F3DFA6", INK, -1.5, 70)}</div>'
   + backs
-  + f'<div class="a" style="left:110px;width:860px;top:1100px;text-align:center;font:400 44px/1.45 I;color:{SOFT}">Скоро я выложу пост, и вы узнаете, что резко изменит вашу жизнь на этой неделе</div>'
+  + f'<div class="a" style="left:110px;width:860px;top:1100px;text-align:center;font:400 44px/1.45 I;color:{SOFT}">Скоро я выложу пост, и вы увидите расклад на вопрос, что резко изменит вашу жизнь на этой неделе</div>'
   + stk(HEART, 90, 495, 1280, 0) + stk(SPARK, 60, 930, 260, 0) + stk(FLOWER, 80, 90, 1500, 0))
 
 for i, body in enumerate(S, 1):
