@@ -66,14 +66,40 @@ S.append(f'<div class="a" style="left:110px;width:860px;top:250px;{TXT}">За п
   + box(70, 800, 600) + stack(640, 860, 540)
   + stk(HEART, 80, 900, 380, 12) + stk(SPARK, 64, 110, 420, 0) + stk(FLOWER, 90, 70, 1440, 0))
 fan = ["03", "26", "36", "14", "13", "38", "34", "40", "37"]
-S.append("".join(f'<div class=cw style="left:397px;top:600px;transform-origin:143px 700px;transform:rotate({(i-4)*8}deg);z-index:{10-abs(i-4)}"><img src="{K+c}.jpg" style="height:400px;border-radius:18px;box-shadow:0 20px 34px -16px rgba(122,31,61,.45)"></div>' for i, c in enumerate(fan))
-  + f'<div class="a" style="left:0;width:1080px;top:1250px;text-align:center">{strip("«Тайный сад»", INK, "#FFF6EE", -1.5, 92)}</div>'
-  + f'<div class="a" style="left:100px;width:880px;top:1390px;{TXT}">В колоде 40 карт.</div>'
-  + stk(SPARK, 70, 140, 330, 0) + stk(HEART, 76, 880, 300, 10))
-S.append(card(K+"13.jpg", 230, 250, 870, -3) + card(K+"32.jpg", 70, 900, 300, -12) + card(K+"40.jpg", 760, 880, 300, 10)
-  + f'<div class="a t" style="top:1240px">Каждую карту</div>'
-  + f'<div class="a" style="left:0;width:1080px;top:1340px;text-align:center">{strip("я нарисовала от руки", "#F3DFA6", INK, -1.5, 76)}</div>'
-  + stk(FLOWER, 100, 880, 230, 0) + stk(SPARK, 60, 130, 300, 0))
+# 4 — «Она называется «Тайный сад»» + о чём колода (описание из she-bot: 18+, 40 карт, о чувствах, теле, корнях и внутренней женской силе)
+S.append(f'<div class="a t" style="top:240px">Она называется</div>'
+  + f'<div class="a" style="left:0;width:1080px;top:345px;text-align:center">{strip("«Тайный сад»", INK, "#FFF6EE", -1.5, 92)}</div>'
+  + "".join(f'<div class=cw style="left:397px;top:560px;transform-origin:143px 700px;transform:rotate({(i-4)*8}deg);z-index:{10-abs(i-4)}"><img src="{K+c}.jpg" style="height:400px;border-radius:18px;box-shadow:0 20px 34px -16px rgba(122,31,61,.45)"></div>' for i, c in enumerate(fan))
+  + f'<div class="a" style="left:110px;width:860px;top:1180px;{TXT}">В колоде 40 карт. Они о чувствах, о теле, о корнях и о внутренней женской силе. Колода для взрослых, 18+.</div>'
+  + stk(SPARK, 70, 120, 300, 0) + stk(HEART, 76, 900, 280, 10))
+# 5 — много разных карт, внизу «Каждая карта нарисована от руки» (1.12 Лила: надпись довольно низко)
+grid = [("03",60,240,-6),("26",300,260,4),("36",540,230,-3),("14",780,255,6),
+        ("13",80,600,5),("38",320,585,-4),("34",560,610,3),("40",800,590,-5),
+        ("37",190,950,-3),("31",430,965,4),("32",670,945,-6)]
+S.append("".join(card(K+c+".jpg", x, y, 330, r) for c, x, y, r in grid)
+  + f'<div class="a" style="left:0;width:1080px;top:1400px;text-align:center">{strip("Каждая карта нарисована от руки", "#F3DFA6", INK, -1.5, 62)}</div>'
+  + stk(FLOWER, 90, 950, 1300, 0))
+# 6 — как колода работает онлайн (по she-bot: темы раскладов, поле для мыслей под картой, «Подытожить», карта дня бесплатно)
+STEP = f'font:400 36px/1.38 I;color:{SOFT};text-align:left'
+steps = ["Выберите, о чём расклад: отношения, работа, ситуация, которая не даёт покоя, или свой вопрос.",
+         "Вытяните карту.", "Посмотрите на неё и запишите свои мысли в поле под картой.",
+         "Нажмите «Подытожить», и приложение соберёт ваши ответы вместе."]
+S.append(f'<div class="a" style="left:0;width:1080px;top:230px;text-align:center">{strip("Как работает колода", "#F4C3D3", INK, -1.5, 72)}</div>'
+  + f'<div class="a" style="left:110px;width:860px;top:345px;text-align:center;font:400 38px/1.4 I;color:{SOFT}">Она открывается в Telegram, в моём боте.</div>'
+  + f'<div class=a style="left:340px;top:430px;width:380px;height:580px;border-radius:52px;border:12px solid {INK};background:#FCEFF4;box-shadow:0 26px 44px -18px rgba(122,31,61,.45)"></div>'
+  + f'<div class=a style="left:490px;top:448px;width:100px;height:22px;border-radius:11px;background:{INK}"></div>'
+  + card(K+"13.jpg", 425, 495, 300, 0)
+  + "".join(f'<div class=a style="left:400px;top:{830+i*34}px;width:280px;height:3px;background:#E3B5C7"></div>' for i in range(4))
+  + f'<div class="a" style="left:740px;top:520px">{strip("карта дня<br>бесплатно", "#F3DFA6", INK, 6, 40)}</div>'
+  + f'<div class=a style="left:120px;width:840px;top:1050px;display:flex;flex-direction:column;gap:22px">'
+  + "".join(f'<div style="display:flex;gap:22px"><b style="font:400 44px/1.2 K;color:{ROSE};min-width:36px">{i+1}</b><span style="{STEP}">{t}</span></div>' for i, t in enumerate(steps)) + '</div>')
+# 7 — купить по ссылке в шапке профиля
+ARROW = f'<svg viewBox="0 0 60 120" width=70><path d="M30 115V12M8 36 30 8 52 36" stroke="{ROSE}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+S.append(f'<div class=a style="left:505px;top:220px">{ARROW}</div>'
+  + f'<div class="a t" style="top:380px">Купить колоду<br>можно по ссылке</div>'
+  + f'<div class="a" style="left:0;width:1080px;top:575px;text-align:center">{strip("в шапке профиля", "#F4C3D3", INK, -1.5, 84)}</div>'
+  + box(310, 790, 620)
+  + stk(HEART, 80, 880, 300, 12) + stk(SPARK, 64, 130, 420, 0) + stk(FLOWER, 90, 860, 1400, 0))
 # 4 — выберите 1, 2 или 3; место под наклейку отсчёта: 1330–1560
 COL = ("#7A1F3D", "#C2668A", "#D9A21B")
 backs = "".join(card(BACK, 75 + i * 330, 640 + (i % 2) * 40, 400, (-5, 2, 6)[i])
