@@ -1,4 +1,5 @@
 # Сторис-прогрев перед каруселью «Тайный сад» (Лила 1.12). Колода только онлайн — всё нарисовано, без фото в руках.
+# 1.12 Лила: сторис обрезались — холст 1080×2340 (экран iPhone), содержимое в средней части 1080×1920.
 # 1080×1920; верх 250 и низ 300 px не заняты главным (там интерфейс Instagram); пустое место — под наклейку опроса/отсчёта.
 # python3 make.py && node shot.js
 import json
@@ -8,8 +9,8 @@ GRID = "linear-gradient(#EFD3DE 2px,transparent 2px),linear-gradient(90deg,#EFD3
 css = f"""@font-face{{font-family:K;src:url(../kurale.woff2)}}@font-face{{font-family:I;src:url(../inter-cyr.woff2)}}
 @font-face{{font-family:H;src:url(../cav5.woff2);unicode-range:U+0400-04FF}}@font-face{{font-family:H;src:url(../cav5l.woff2);unicode-range:U+0000-03FF,U+2000-206F}}
 *{{margin:0;box-sizing:border-box}}
-.s{{width:1080px;height:1920px;position:relative;overflow:hidden;background-color:#FCF6F1;background-image:{GRID};background-size:64px 64px;font-family:I;color:{SOFT}}}
-.a{{position:absolute}}
+.s{{width:1080px;height:2340px;position:relative;overflow:hidden;background-color:#FCF6F1;background-image:{GRID};background-size:64px 64px;font-family:I;color:{SOFT}}}
+.a{{position:absolute}}.in{{position:absolute;left:0;top:210px;width:1080px;height:1920px}}
 .strip{{display:inline-block;font-family:K;line-height:1.15;padding:6px 34px 12px;box-shadow:0 6px 14px -8px rgba(122,31,61,.35)}}
 .t{{left:0;width:1080px;text-align:center;font:400 78px/1.12 K;color:{INK}}}
 .h{{font:400 64px/1.1 H;color:{ROSE}}}
@@ -17,7 +18,7 @@ css = f"""@font-face{{font-family:K;src:url(../kurale.woff2)}}@font-face{{font-f
 .tape{{position:absolute;width:160px;height:46px;background:rgba(244,195,211,.85);left:50%;top:-22px;transform:translateX(-50%) rotate(-4deg)}}
 .note{{position:absolute;background:#FFFDF9;box-shadow:0 18px 30px -16px rgba(122,31,61,.35);padding:44px 56px 40px;text-align:left}}
 .note p{{font:400 40px/1.45 I;color:{SOFT}}}.note b{{font-weight:400;color:{INK}}}
-.logo{{position:absolute;left:0;width:1080px;bottom:330px;text-align:center}}.logo img{{height:64px}}
+.logo{{position:absolute;left:0;width:1080px;bottom:280px;text-align:center}}.logo img{{height:64px}}
 .num{{font:400 70px/86px K;width:100px;height:100px;text-align:center;border:6px solid;border-radius:50%;background:#FCF6F1}}
 """
 HEART = '<svg viewBox="0 0 100 92" width={w}><path d="M50 88C20 65 0 45 12 25 22 8 42 12 50 28 58 12 78 8 88 25 100 45 80 65 50 88Z" fill="#E59AB4"/></svg>'
@@ -30,13 +31,12 @@ def strip(t, bg, c, r, size): return f'<span class=strip style="background:{bg};
 LOGO = '<div class=logo><img src=../she/she_logo.png></div>'
 
 S = []
-# 1 — вопрос + опрос (место под наклейку опроса: 1180–1480)
-S.append(f'<div class="a t" style="top:280px">Вы когда-нибудь<br>вытягивали</div>'
-  f'<div class="a" style="left:0;width:1080px;top:470px;text-align:center">{strip("метафорическую", "#F4C3D3", INK, -1.5, 88)}</div>'
-  f'<div class="a t" style="top:600px">карту?</div>'
-  + card(K+"26.jpg", 110, 760, 380, -9) + card(K+"13.jpg", 395, 730, 400, 1) + card(K+"03.jpg", 690, 760, 380, 9)
-  + stk(HEART, 70, 900, 300, 12) + stk(SPARK, 60, 110, 330, 0)
-)
+# 1 — вопрос + веер из трёх карт; место под наклейку опроса: 1380–1560 (1.12: композиция переделана)
+S.append(f'<div class="a t" style="top:250px">Вы когда-нибудь<br>вытягивали</div>'
+  f'<div class="a" style="left:0;width:1080px;top:440px;text-align:center">{strip("метафорическую", "#F4C3D3", INK, -1.5, 88)}</div>'
+  f'<div class="a t" style="top:570px">карту?</div>'
+  + card(K+"03.jpg", 95, 800, 470, -13, False) + card(K+"26.jpg", 640, 800, 470, 13, False) + card(K+"13.jpg", 350, 740, 540, 0)
+  + stk(HEART, 76, 880, 260, 12) + stk(SPARK, 64, 120, 300, 0) + stk(FLOWER, 90, 880, 1260, 0))
 # 2 — что такое МАК
 S.append(card(K+"31.jpg", 290, 300, 700, -2)
   + f'<div class=note style="left:110px;width:860px;top:1080px;transform:rotate(1deg)"><p><b>Метафорическая карта</b> — это картинка. '
@@ -59,5 +59,5 @@ S.append(f'<div class="a t" style="top:290px;font-size:70px">Скоро выло
   + stk(SPARK, 60, 930, 300, 0) + stk(FLOWER, 80, 90, 1500, 0))
 
 for i, body in enumerate(S, 1):
-    open(f"storis_{i}.html", "w").write(f'<html><head><meta charset="utf-8"><style>{css}</style></head><body><div class=s>{body}{LOGO}</div></body></html>')
+    open(f"storis_{i}.html", "w").write(f'<html><head><meta charset="utf-8"><style>{css}</style></head><body><div class=s><div class=in>{body}{LOGO}</div></div></body></html>')
 json.dump(len(S), open("n.json", "w"))
