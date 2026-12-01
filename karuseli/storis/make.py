@@ -60,9 +60,9 @@ def box(x, y, h, D=56):  # 1.12 Лила: коробка — сплошные б
       f'<div class=a style="left:{x}px;top:{y+h}px;width:{w}px;height:{D}px;transform-origin:0 0;transform:skewX(45deg);background:#8E3A5E url(../she/box_top.jpg) center/100% 100%;filter:brightness(.7);box-shadow:0 30px 30px -14px rgba(122,31,61,.35)"></div>'
       f'<div class=cw style="left:{x}px;top:{y}px"><img src="../she/box_front.jpg" style="height:{h}px;box-shadow:none"></div>')
 TXT = f'text-align:center;font:400 44px/1.45 I;color:{SOFT}'
-S.append(f'<div class="a" style="left:110px;width:860px;top:250px;{TXT}">Я не раз рассказывала, что рисую колоду метафорических карт.</div>'
-  f'<div class="a t" style="top:440px">И вот наконец</div>'
-  f'<div class="a" style="left:0;width:1080px;top:540px;text-align:center">{strip("я её закончила", "#F4C3D3", INK, -1.5, 84)}</div>'
+S.append(f'<div class="a" style="left:110px;width:860px;top:250px;{TXT}">Я не раз рассказывала, что рисую колоду метафорических карт.<br>До неё я два года не рисовала.</div>'
+  f'<div class="a t" style="top:480px">И вот наконец</div>'
+  f'<div class="a" style="left:0;width:1080px;top:580px;text-align:center">{strip("я её закончила", "#F4C3D3", INK, -1.5, 84)}</div>'
   + box(70, 800, 600) + stack(640, 860, 540)
   + stk(HEART, 80, 900, 380, 12) + stk(SPARK, 64, 110, 420, 0) + stk(FLOWER, 90, 70, 1440, 0))
 fan = ["03", "26", "36", "14", "13", "38", "34", "40", "37"]
