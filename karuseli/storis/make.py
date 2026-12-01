@@ -50,13 +50,29 @@ S.append(card(K+"31.jpg", 340, 240, 580, -2)
     'Человек смотрит на карту и рассказывает, что видит. В картинку он переносит свои чувства и мысли. Психологи называют это проекцией.</p>'
     '<p style="margin-top:22px">Так легче понять, что у вас на душе, и сказать об этом словами.</p></div>'
   + stk(FLOWER, 100, 840, 300, 0) + stk(SPARK, 70, 150, 780, 0))
-# 3 — колода нарисована от руки: пачка, стопка из 40 карт рубашкой вверх, несколько лицевых (1.12 Лила)
-S.append('<div class=a style="left:70px;top:230px"><img src="../she/box_sad.png" style="height:600px;filter:drop-shadow(0 26px 22px rgba(122,31,61,.35))"></div>'
-  + stack(560, 280, 470)
-  + card(K+"36.jpg", 120, 880, 380, -9) + card(K+"14.jpg", 404, 860, 380, 0) + card(K+"38.jpg", 688, 880, 380, 9)
-  + f'<div class="a" style="left:0;width:1080px;top:1300px;text-align:center">{strip("«Тайный сад»", INK, "#FFF6EE", -1.5, 84)}</div>'
-  + f'<div class="a" style="left:100px;width:880px;top:1420px;text-align:center;font:400 40px/1.45 I;color:{SOFT}">Эту колоду я нарисовала от руки. <br>В ней 40 карт.</div>'
-  + stk(HEART, 70, 960, 1280, 10))
+# 3–5 — презентация колоды (1.12 Лила: «я не раз рассказывала… наконец закончила», презентация побольше).
+# Порядок по залетевшим показам колод (vidIQ, 2026): коробка → колода веером → карты крупно по одной
+# (instagram.com/reel/DgM4PD3x3Qa 17×, instagram.com/reel/DgKnseXOVOn 43×, instagram.com/reel/DfZvXwiNMP7 105×).
+# 1.12 Лила: коробка стоит прямо к нам, как стопка; объём у обеих уходит вправо-вниз.
+def box(x, y, h, n=12, d=4):
+    w = round(h * 620 / 860)
+    return ("".join(f'<div class=ly style="left:{x+i*d}px;top:{y+i*d}px;width:{w}px;height:{h}px;border-radius:6px;background:#B9577F;border-color:#9E4269"></div>' for i in range(n, 0, -1))
+      + f'<div class=cw style="left:{x}px;top:{y}px"><img src="../she/box_front.jpg" style="height:{h}px;border-radius:6px"></div>')
+TXT = f'text-align:center;font:400 44px/1.45 I;color:{SOFT}'
+S.append(f'<div class="a" style="left:110px;width:860px;top:250px;{TXT}">Я не раз рассказывала, что рисую колоду метафорических карт.</div>'
+  f'<div class="a t" style="top:440px">И вот наконец</div>'
+  f'<div class="a" style="left:0;width:1080px;top:540px;text-align:center">{strip("я её закончила", "#F4C3D3", INK, -1.5, 84)}</div>'
+  + box(80, 800, 600) + stack(630, 860, 540)
+  + stk(HEART, 80, 900, 380, 12) + stk(SPARK, 64, 110, 420, 0) + stk(FLOWER, 90, 70, 1440, 0))
+fan = ["03", "26", "36", "14", "13", "38", "34", "40", "37"]
+S.append("".join(f'<div class=cw style="left:397px;top:600px;transform-origin:143px 700px;transform:rotate({(i-4)*8}deg);z-index:{10-abs(i-4)}"><img src="{K+c}.jpg" style="height:400px;border-radius:18px;box-shadow:0 20px 34px -16px rgba(122,31,61,.45)"></div>' for i, c in enumerate(fan))
+  + f'<div class="a" style="left:0;width:1080px;top:1250px;text-align:center">{strip("«Тайный сад»", INK, "#FFF6EE", -1.5, 92)}</div>'
+  + f'<div class="a" style="left:100px;width:880px;top:1390px;{TXT}">В колоде 40 карт.</div>'
+  + stk(SPARK, 70, 140, 330, 0) + stk(HEART, 76, 880, 300, 10))
+S.append(card(K+"13.jpg", 230, 250, 870, -3) + card(K+"32.jpg", 70, 900, 300, -12) + card(K+"40.jpg", 760, 880, 300, 10)
+  + f'<div class="a t" style="top:1240px">Каждую карту</div>'
+  + f'<div class="a" style="left:0;width:1080px;top:1340px;text-align:center">{strip("я нарисовала от руки", "#F3DFA6", INK, -1.5, 76)}</div>'
+  + stk(FLOWER, 100, 880, 230, 0) + stk(SPARK, 60, 130, 300, 0))
 # 4 — выберите 1, 2 или 3; место под наклейку отсчёта: 1330–1560
 COL = ("#7A1F3D", "#C2668A", "#D9A21B")
 backs = "".join(card(BACK, 75 + i * 330, 640 + (i % 2) * 40, 400, (-5, 2, 6)[i])
