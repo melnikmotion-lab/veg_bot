@@ -88,13 +88,13 @@ def spark(w, x, y): return f'<div class=stk style="left:{x}px;top:{y}px">{SPARK.
 # «пришлю ссылку» — отдельной заметной строкой; жёлтые только звёздочки
 SPL = SPARK.replace("#E8B93A", "#EBCF7E")
 def spl(w, x, y): return f'<div class=stk style="left:{x}px;top:{y}px">{SPL.replace("{w}", str(w))}</div>'
-# 1.12 Лила: надпись заходила на карту — фото опущено на 90px, остальное как было
+# 1.12 Лила: надпись заходила на карту — фото опущено на 45px, надпись чуть выше, остальное как было
 # последний слайд — вариант 1 из var2.py целиком, без изменений (Лила 27.11)
 PRODUCT = ('<div class=a style="left:0;right:0;top:0;bottom:0;background:#EFE6D3"></div>'
-  '<img class=a src=foto_koloda_1.jpg style="left:0;top:90px;width:1080px;height:1350px;object-fit:cover">'
-  '<div class=a style="left:0;right:0;top:0;height:330px;background:linear-gradient(#EFE6D3 55%,rgba(239,230,211,0))"></div>'
-  '<div class=a style="left:0;right:0;top:60px;text-align:center;font:400 104px/1 K;color:#7A1F3D">Напишите «ХОЧУ»</div>'
-  '<div class=a style="left:0;right:0;top:180px;text-align:center;font:400 44px/1 I;letter-spacing:6px;color:#7A1F3D">В КОММЕНТАРИЯХ</div>'
+  '<img class=a src=foto_koloda_1.jpg style="left:0;top:45px;width:1080px;height:1350px;object-fit:cover">'
+  '<div class=a style="left:0;right:0;top:0;height:290px;background:linear-gradient(#EFE6D3 55%,rgba(239,230,211,0))"></div>'
+  '<div class=a style="left:0;right:0;top:36px;text-align:center;font:400 104px/1 K;color:#7A1F3D">Напишите «ХОЧУ»</div>'
+  '<div class=a style="left:0;right:0;top:150px;text-align:center;font:400 44px/1 I;letter-spacing:6px;color:#7A1F3D">В КОММЕНТАРИЯХ</div>'
   '<div class=a style="left:120px;right:120px;top:1060px;background:#FFF9F1;border-radius:28px;padding:30px 20px 26px;text-align:center;box-shadow:0 24px 40px -18px rgba(122,31,61,.45)">'
   '<div style="font:400 50px/1.15 H;color:#7A1F3D">и я пришлю вам ссылку</div>'
   '<div style="font:400 26px/1.4 I;color:#7A6E80;margin-top:8px">Женские метафорические карты ручной работы</div></div>')
