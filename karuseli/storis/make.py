@@ -54,15 +54,16 @@ S.append(card(K+"31.jpg", 340, 240, 580, -2)
 # Порядок по залетевшим показам колод (vidIQ, 2026): коробка → колода веером → карты крупно по одной
 # (instagram.com/reel/DgM4PD3x3Qa 17×, instagram.com/reel/DgKnseXOVOn 43×, instagram.com/reel/DfZvXwiNMP7 105×).
 # 1.12 Лила: коробка стоит прямо к нам, как стопка; объём у обеих уходит вправо-вниз.
-def box(x, y, h, n=12, d=4):
+def box(x, y, h, D=56):  # 1.12 Лила: коробка — сплошные бока (правый и нижний), без полосок, как у стопки
     w = round(h * 620 / 860)
-    return ("".join(f'<div class=ly style="left:{x+i*d}px;top:{y+i*d}px;width:{w}px;height:{h}px;border-radius:6px;background:#B9577F;border-color:#9E4269"></div>' for i in range(n, 0, -1))
-      + f'<div class=cw style="left:{x}px;top:{y}px"><img src="../she/box_front.jpg" style="height:{h}px;border-radius:6px"></div>')
+    return (f'<div class=a style="left:{x+w}px;top:{y}px;width:{D}px;height:{h}px;transform-origin:0 0;transform:skewY(45deg);background:#B85A80 url(../she/box_side.jpg) center/100% 100%;filter:brightness(.82)"></div>'
+      f'<div class=a style="left:{x}px;top:{y+h}px;width:{w}px;height:{D}px;transform-origin:0 0;transform:skewX(45deg);background:#8E3A5E;box-shadow:0 30px 30px -14px rgba(122,31,61,.35)"></div>'
+      f'<div class=cw style="left:{x}px;top:{y}px"><img src="../she/box_front.jpg" style="height:{h}px;box-shadow:none"></div>')
 TXT = f'text-align:center;font:400 44px/1.45 I;color:{SOFT}'
 S.append(f'<div class="a" style="left:110px;width:860px;top:250px;{TXT}">Я не раз рассказывала, что рисую колоду метафорических карт.</div>'
   f'<div class="a t" style="top:440px">И вот наконец</div>'
   f'<div class="a" style="left:0;width:1080px;top:540px;text-align:center">{strip("я её закончила", "#F4C3D3", INK, -1.5, 84)}</div>'
-  + box(60, 780, 650, 16) + stack(650, 910, 520)
+  + box(70, 800, 600) + stack(640, 860, 540)
   + stk(HEART, 80, 900, 380, 12) + stk(SPARK, 64, 110, 420, 0) + stk(FLOWER, 90, 70, 1440, 0))
 fan = ["03", "26", "36", "14", "13", "38", "34", "40", "37"]
 S.append("".join(f'<div class=cw style="left:397px;top:600px;transform-origin:143px 700px;transform:rotate({(i-4)*8}deg);z-index:{10-abs(i-4)}"><img src="{K+c}.jpg" style="height:400px;border-radius:18px;box-shadow:0 20px 34px -16px rgba(122,31,61,.45)"></div>' for i, c in enumerate(fan))
