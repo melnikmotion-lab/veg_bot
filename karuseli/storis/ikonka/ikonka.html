@@ -1,10 +1,26 @@
-<html><head><meta charset="utf-8"><style>*{margin:0}body{width:1080px;height:1920px;background:#F4C3D3;display:flex;align-items:center;justify-content:center}</style></head><body>
-<!-- 1.12 Лила: обложка актуального «Карты» — розовая; значок по центру (в круге Instagram видна середина) -->
-<svg viewBox="0 0 200 200" width="560">
- <g fill="none" stroke="#7A1F3D" stroke-width="5" stroke-linejoin="round">
-  <rect x="52" y="48" width="70" height="100" rx="9" transform="rotate(-14 87 98)" fill="#FCEFF4"/>
-  <rect x="78" y="44" width="70" height="100" rx="9" transform="rotate(10 113 94)" fill="#FCEFF4"/>
-  <rect x="86" y="50" width="54" height="88" rx="5" transform="rotate(10 113 94)" stroke-width="2.5"/>
+<html><head><meta charset="utf-8"><style>*{margin:0}body{width:1080px;height:1920px;background:#EFCBD3;display:flex;align-items:center;justify-content:center}</style></head><body>
+<!-- 1.12 Лила: обложка «Карты» в одном стиле с «Отзывы» и «Гайд»: плоская цветная картинка без обводки, фон #EFCBD3, тёмные звёздочки -->
+<svg viewBox="0 0 200 200" width="540">
+ <defs><clipPath id="f"><rect x="94" y="52" width="58" height="90" rx="4"/></clipPath></defs>
+ <g transform="rotate(-13 80 100)">
+  <rect x="44" y="50" width="74" height="106" rx="8" fill="#9B3B60"/>
+  <rect x="50" y="56" width="62" height="94" rx="5" fill="none" stroke="#E7A9BF" stroke-width="1.6"/>
+  <circle cx="81" cy="103" r="9" fill="#F6E3B4"/><circle cx="85" cy="100" r="8" fill="#9B3B60"/>
  </g>
- <path transform="rotate(10 113 94)" d="M113 76c2 11 6 15 17 17-11 2-15 6-17 17-2-11-6-15-17-17 11-2 15-6 17-17Z" fill="#C2668A"/>
+ <g transform="rotate(9 123 97)">
+  <rect x="86" y="44" width="74" height="106" rx="8" fill="#FFFFFF"/>
+  <g clip-path="url(#f)">
+   <rect x="94" y="52" width="58" height="90" fill="#F7D9E2"/>
+   <rect x="94" y="100" width="58" height="42" fill="#5E86B5"/>
+   <path d="M94 104c8-4 14 4 22 0s14 4 22 0 10 2 14 0V100H94Z" fill="#86A9D1"/>
+   <path d="M123 66c3 10 9 16 9 24 0 6-4 10-9 10s-9-4-9-10c0-8 6-14 9-24Z" fill="#E36B8F"/>
+   <path d="M123 100c-10 0-17-6-19-14 7 1 13 5 19 14 6-9 12-13 19-14-2 8-9 14-19 14Z" fill="#C94C75"/>
+   <rect x="122" y="100" width="2" height="30" fill="#5FA37C"/>
+   <ellipse cx="110" cy="124" rx="6" ry="9" fill="#E8889F"/><ellipse cx="138" cy="120" rx="5" ry="8" fill="#E8889F"/>
+  </g>
+ </g>
+ <g fill="#5A1A33">
+  <path d="M40 46c1.4 6 3.4 8 9 9-5.6 1-7.6 3-9 9-1.4-6-3.4-8-9-9 5.6-1 7.6-3 9-9Z"/>
+  <path d="M164 150c1 4.4 2.5 5.9 6.6 6.6-4.1.8-5.6 2.3-6.6 6.6-.9-4.3-2.4-5.8-6.6-6.6 4.2-.7 5.7-2.2 6.6-6.6Z"/>
+ </g>
 </svg></body></html>
