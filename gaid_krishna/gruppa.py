@@ -43,7 +43,7 @@ html = f"""<!doctype html><html><head><meta charset=utf-8>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=block" rel="stylesheet">
 <style>@page{{size:{W}px {H}px;margin:0}}html,body{{margin:0;background:transparent}}
 div{{position:absolute;left:{bx}px;top:{by}px;width:{bw}px;height:{bh}px;display:flex;align-items:center;justify-content:center;
-font:700 15px Montserrat;letter-spacing:2px;color:#FFFFFF;-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body><div>{TEXT}</div></body></html>"""
+font:700 15px Montserrat;letter-spacing:2px;color:#FFFFFF;-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body><div><svg width="22" height="22" viewBox="0 0 240 240" style="margin-right:10px;flex:none"><circle cx="120" cy="120" r="120" fill="#2AABEE"/><path fill="#FFFFFF" d="M54 118l118-46c6-2 11 1 9 10l-20 94c-1 7-6 8-11 5l-31-23-15 14c-2 2-3 3-6 3l2-32 58-52c3-2-1-4-4-2l-71 45-31-10c-7-2-7-7 2-6z"/></svg>{TEXT}</div></body></html>"""
 open('gruppa.html', 'w').write(html)
 subprocess.run(['node', '-e', f"""
 const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();
