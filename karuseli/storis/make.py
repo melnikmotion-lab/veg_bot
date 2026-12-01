@@ -110,7 +110,7 @@ backs = "".join(card(BACK, 75 + i * 330, 560 + (i % 2) * 40, 400, (-5, 2, 6)[i])
   + f'<div class="a num" style="left:{75 + i*330 + 95}px;top:{480 + (i % 2)*40}px;color:{COL[i]};border-color:{COL[i]}">{i+1}</div>' for i in range(3))
 S.append(f'<div class="a" style="left:0;width:1080px;top:300px;text-align:center">{strip("Выберите 1, 2 или 3 карту", "#F3DFA6", INK, -1.5, 70)}</div>'
   + backs
-  + f'<div class="a" style="left:110px;width:860px;top:1100px;text-align:center;font:400 44px/1.45 I;color:{SOFT}">Скоро я выложу пост, и вы увидите расклад на вопрос, что резко изменит вашу жизнь на этой неделе</div>'
+  + f'<div class="a" style="left:110px;width:860px;top:1100px;text-align:center;font:400 44px/1.45 I;color:{SOFT}">Скоро я выложу пост, и вы увидите расклад на вопрос «Что резко изменит вашу жизнь на этой неделе?»</div>'
   + stk(HEART, 90, 495, 1280, 0) + stk(SPARK, 60, 930, 260, 0) + stk(FLOWER, 80, 90, 1500, 0))
 
 for i, body in enumerate(S, 1):
