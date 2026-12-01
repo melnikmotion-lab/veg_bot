@@ -120,17 +120,25 @@ json.dump(len(S), open("n.json", "w"))
 # ---- Закреплённый пост о картах (1.12 Лила): на холодную аудиторию — что такое наши метафорические карты, от первого до последнего слайда.
 # 8 слайдов 1080×1350: по Socialinsider (22 млн постов) карусели с 8+ слайдами и с призывом «листайте» вовлекают сильнее.
 # Слайды 2, 4–7 — тела сторис 2, 4–7; координаты внутри .in, видно y 175…1525. «Карты, которые помогают понять себя» — фраза Лилы (ITOGI, свиток подарка).
-P1 = (f'<div class="a t" style="top:230px;font-size:76px">Метафорические карты,<br>которые помогут вам</div>'
-  + f'<div class="a" style="left:0;width:1080px;top:420px;text-align:center">{strip("понять себя лучше", "#F4C3D3", INK, -1.5, 88)}</div>'
-  + card(K+"37.jpg", 95, 720, 470, -13) + card(K+"26.jpg", 640, 720, 470, 13) + card(K+"13.jpg", 350, 660, 540, 0)
-  + f'<div class="a" style="left:0;width:1080px;top:1330px;text-align:center;font:400 38px I;color:{SOFT}">листайте →</div>'
-  + stk(SPARK, 64, 110, 560, 0) + stk(HEART, 76, 900, 560, 10))
+# 1.12 Лила: обложка «вау» — объёмная коробка (she-bot static/ny/sad_box.webp), свечение, карты за коробкой, наклейка «40 карт»
+BADGE = (f'<div class=a style="left:770px;top:640px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FBEBB5,#E8C25E);'
+  f'box-shadow:0 14px 26px -10px rgba(122,31,61,.45);transform:rotate(10deg);display:flex;align-items:center;justify-content:center;text-align:center;'
+  f'font:400 31px/1.15 K;color:{INK};z-index:5">40 карт,<br>нарисованных<br>от руки</div>')
+P1 = (f'<div class="a t" style="top:215px;font-size:74px">Метафорические карты,<br>которые помогут вам</div>'
+  + f'<div class="a" style="left:0;width:1080px;top:400px;text-align:center">{strip("понять себя лучше", "#F4C3D3", INK, -1.5, 86)}</div>'
+  + '<div class=a style="left:90px;top:560px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95) 0,rgba(255,240,246,.7) 35%,rgba(252,246,241,0) 68%)"></div>'
+  + card(K+"13.jpg", 70, 760, 460, -16) + card(K+"37.jpg", 700, 780, 440, 14)
+  + '<i class=a style="left:120px;top:740px;width:170px;height:46px;background:rgba(243,223,166,.9);transform:rotate(-24deg);z-index:2"></i>'
+  + '<div class=a style="left:250px;top:570px;z-index:3"><img src="app/sad_box.webp" style="height:860px;filter:drop-shadow(0 40px 40px rgba(122,31,61,.4))"></div>'
+  + BADGE
+  + f'<div class="a" style="left:0;width:1080px;top:1450px;text-align:center;font:400 38px I;color:{SOFT}">листайте →</div>'
+  + stk(SPARK, 70, 110, 590, 0) + stk(SPARK, 44, 960, 1250, 0) + stk(HEART, 70, 150, 1330, -10))
 # 3б — подробный пример (1.12 Лила). Шаги «Смотрю / Чувствую / Понимаю / Действую» — как в приложении; ответы — пример, карта 14.
 EX = [("Смотрю", "Девушка свернулась клубочком в гнезде из зелёных лиан с розовыми цветами. Вокруг холодные скалы."),
       ("Чувствую", "Ей тепло и спокойно, но выбраться оттуда трудно."),
       ("Понимаю", "Рядом с ним мне уютно, и при этом я забываю о себе."),
       ("Действую", "Выберу один вечер в неделю только для себя.")]
-P3b = (f'<div class="a t" style="top:225px">Например</div>'
+P3b = (f'<div class="a t" style="top:225px">Вот как это бывает</div>'
   + f'<div class="a" style="left:0;width:1080px;top:330px;text-align:center">{strip("Как я отношусь к этому человеку?", "#F3DFA6", INK, -1.5, 52)}</div>'
   + card(K+"14.jpg", 70, 470, 420, -4)
   + f'<div class=a style="left:420px;width:600px;top:470px;display:flex;flex-direction:column;gap:22px">'
@@ -142,7 +150,7 @@ P4 = (f'<div class="a t" style="top:240px">Наша колода</div>'
   + "".join(f'<div class=cw style="left:397px;top:560px;transform-origin:143px 700px;transform:rotate({(i-4)*8}deg);z-index:{10-abs(i-4)}"><img src="{K+c}.jpg" style="height:400px;border-radius:18px;box-shadow:0 20px 34px -16px rgba(122,31,61,.45)"></div>' for i, c in enumerate(fan))
   + f'<div class="a" style="left:110px;width:860px;top:1180px;{TXT}">В колоде 40 карт. Они о чувствах, о теле, о корнях и о внутренней женской силе. Колода для взрослых, 18+.</div>'
   + stk(SPARK, 70, 120, 300, 0) + stk(HEART, 76, 900, 280, 10))
-P3 = (f'<div class="a t" style="top:230px">Как это работает</div>'
+P3 = (f'<div class="a t" style="top:235px;font-size:66px">Как услышать себя за 4 шага</div>'
   + card(K+"14.jpg", 382, 350, 440, -3)
   + f'<div class=a style="left:110px;width:860px;top:830px;display:flex;flex-direction:column;gap:26px">'
   + "".join(f'<div style="display:flex;gap:26px"><b style="font:400 56px/1 K;color:{ROSE};min-width:40px">{i+1}</b><span style="font:400 42px/1.35 I;color:{SOFT}">{t}</span></div>' for i, t in enumerate([
