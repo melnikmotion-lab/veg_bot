@@ -1,4 +1,5 @@
 # Сторис-прогрев перед каруселью «Тайный сад» (Лила 1.12). Колода только онлайн — всё нарисовано, без фото в руках.
+# 1.12 Лила: без ИИ-оборотов, карты скруглённые, показывать рубашку, пачку и стопку.
 # 1.12 Лила: сторис обрезались — холст 1080×2340 (экран iPhone), содержимое в средней части 1080×1920.
 # 1080×1920; верх 250 и низ 300 px не заняты главным (там интерфейс Instagram); пустое место — под наклейку опроса/отсчёта.
 # python3 make.py && node shot.js
@@ -14,7 +15,8 @@ css = f"""@font-face{{font-family:K;src:url(../kurale.woff2)}}@font-face{{font-f
 .strip{{display:inline-block;font-family:K;line-height:1.15;padding:6px 34px 12px;box-shadow:0 6px 14px -8px rgba(122,31,61,.35)}}
 .t{{left:0;width:1080px;text-align:center;font:400 78px/1.12 K;color:{INK}}}
 .h{{font:400 64px/1.1 H;color:{ROSE}}}
-.cw{{position:absolute}}.cw img{{display:block;border:12px solid #fff;box-shadow:0 26px 44px -18px rgba(122,31,61,.45)}}
+.cw{{position:absolute}}.cw img{{display:block;box-shadow:0 26px 44px -18px rgba(122,31,61,.45)}}
+.ly{{position:absolute;background:#F1D3DF;border:2px solid #D9A3B8}}
 .tape{{position:absolute;width:160px;height:46px;background:rgba(244,195,211,.85);left:50%;top:-22px;transform:translateX(-50%) rotate(-4deg)}}
 .note{{position:absolute;background:#FFFDF9;box-shadow:0 18px 30px -16px rgba(122,31,61,.35);padding:44px 56px 40px;text-align:left}}
 .note p{{font:400 40px/1.45 I;color:{SOFT}}}.note b{{font-weight:400;color:{INK}}}
@@ -25,32 +27,39 @@ HEART = '<svg viewBox="0 0 100 92" width={w}><path d="M50 88C20 65 0 45 12 25 22
 SPARK = '<svg viewBox="-50 -50 100 100" width={w}><path d="M0-48C4-12 12-4 48 0 12 4 4 12 0 48-4 12-12 4-48 0-12-4-4-12 0-48Z" fill="#EBCF7E"/></svg>'
 FLOWER = '<svg viewBox="-50 -50 100 100" width={w}>' + "".join(f'<ellipse rx="15" ry="28" cy="-22" transform="rotate({a})" fill="#F3DFA6"/>' for a in range(0, 360, 72)) + '<circle r="11" fill="#D9A21B"/></svg>'
 def stk(svg, w, x, y, r=0): return f'<div class=a style="left:{x}px;top:{y}px;transform:rotate({r}deg)">{svg.replace("{w}", str(w))}</div>'
-def card(src, x, y, h, r, tape=True):
-    return f'<div class=cw style="left:{x}px;top:{y}px;transform:rotate({r}deg)"><img src="{src}" style="height:{h}px">{"<i class=tape></i>" if tape else ""}</div>'
+# 1.12 Лила: карты — как карты: скруглённые углы, без белой рамки и скотча
+def card(src, x, y, h, r, tape=False):
+    return f'<div class=cw style="left:{x}px;top:{y}px;transform:rotate({r}deg)"><img src="{src}" style="height:{h}px;border-radius:{round(h*.045)}px"></div>'
+BACK = "../she/back_sad.jpg"
+def stack(x, y, h, n=14, d=3):  # стопка из 40 карт: края карт под рубашкой
+    w, rr = round(h * 600 / 840), round(h * .045)
+    return "".join(f'<div class=ly style="left:{x+i*d}px;top:{y+i*d}px;width:{w}px;height:{h}px;border-radius:{rr}px"></div>' for i in range(n, 0, -1)) + card(BACK, x, y, h, 0)
 def strip(t, bg, c, r, size): return f'<span class=strip style="background:{bg};color:{c};transform:rotate({r}deg);font-size:{size}px">{t}</span>'
 LOGO = '<div class=logo><img src=../she/she_logo.png></div>'
 
 S = []
 # 1 — вопрос + веер из трёх карт; место под наклейку опроса: 1380–1560 (1.12: композиция переделана)
-S.append(f'<div class="a t" style="top:250px">Вы когда-нибудь<br>вытягивали</div>'
-  f'<div class="a" style="left:0;width:1080px;top:440px;text-align:center">{strip("метафорическую", "#F4C3D3", INK, -1.5, 88)}</div>'
-  f'<div class="a t" style="top:570px">карту?</div>'
-  + card(K+"03.jpg", 95, 800, 470, -13, False) + card(K+"26.jpg", 640, 800, 470, 13, False) + card(K+"13.jpg", 350, 740, 540, 0)
+S.append(f'<div class="a t" style="top:250px">Вы когда-нибудь<br>пользовались</div>'
+  f'<div class="a" style="left:0;width:1080px;top:440px;text-align:center">{strip("метафорическими", "#F4C3D3", INK, -1.5, 88)}</div>'
+  f'<div class="a t" style="top:570px">картами?</div>'
+  + card(K+"03.jpg", 95, 800, 470, -13) + card(K+"26.jpg", 640, 800, 470, 13) + card(BACK, 350, 740, 540, 0)
   + stk(HEART, 76, 880, 260, 12) + stk(SPARK, 64, 120, 300, 0) + stk(FLOWER, 90, 880, 1260, 0))
 # 2 — что такое МАК
-S.append(card(K+"31.jpg", 290, 300, 700, -2)
-  + f'<div class=note style="left:110px;width:860px;top:1080px;transform:rotate(1deg)"><p><b>Метафорическая карта</b> — это картинка. '
-    'Вы смотрите на неё и вдруг замечаете, о чём думаете на самом деле.</p><p style="margin-top:22px">Гадать по ней не нужно.</p></div>'
-  + stk(FLOWER, 100, 840, 300, 0) + stk(SPARK, 70, 150, 900, 0))
-# 3 — колода нарисована от руки, живёт онлайн
-pos = [("36", 70, 300, -7), ("14", 400, 270, 3), ("38", 720, 310, 8), ("34", 90, 760, 5), ("40", 410, 730, -3), ("37", 730, 770, -8)]
-S.append("".join(card(K+c+".jpg", x, y, 400, r, i % 2 == 0) for i, (c, x, y, r) in enumerate(pos))
-  + f'<div class="a" style="left:0;width:1080px;top:1190px;text-align:center">{strip("«Тайный сад»", INK, "#FFF6EE", -1.5, 84)}</div>'
-  + f'<div class="a" style="left:100px;width:880px;top:1310px;text-align:center;font:400 40px/1.45 I;color:{SOFT}">Эту колоду я нарисовала от руки. В ней 40 карт. Она живёт онлайн и открывается прямо в телефоне.</div>'
-  + stk(HEART, 70, 930, 1170, 10))
+S.append(card(K+"31.jpg", 340, 240, 580, -2)
+  + f'<div class=note style="left:90px;width:900px;top:880px;transform:rotate(1deg)"><p><b>Метафорическая карта</b> — это изображение, которое вызывает у вас ассоциации. '
+    'Человек смотрит на карту и рассказывает, что видит. В картинку он переносит свои чувства и мысли. Психологи называют это проекцией.</p>'
+    '<p style="margin-top:22px">Так легче понять, что у вас на душе, и сказать об этом словами.</p></div>'
+  + stk(FLOWER, 100, 840, 300, 0) + stk(SPARK, 70, 150, 780, 0))
+# 3 — колода нарисована от руки: пачка, стопка из 40 карт рубашкой вверх, несколько лицевых (1.12 Лила)
+S.append('<div class=a style="left:70px;top:230px"><img src="../she/box_sad.png" style="height:600px;filter:drop-shadow(0 26px 22px rgba(122,31,61,.35))"></div>'
+  + stack(560, 280, 470)
+  + card(K+"36.jpg", 120, 880, 380, -9) + card(K+"14.jpg", 404, 860, 380, 0) + card(K+"38.jpg", 688, 880, 380, 9)
+  + f'<div class="a" style="left:0;width:1080px;top:1300px;text-align:center">{strip("«Тайный сад»", INK, "#FFF6EE", -1.5, 84)}</div>'
+  + f'<div class="a" style="left:100px;width:880px;top:1420px;text-align:center;font:400 40px/1.45 I;color:{SOFT}">Эту колоду я нарисовала от руки. <br>В ней 40 карт.</div>'
+  + stk(HEART, 70, 960, 1280, 10))
 # 4 — выберите 1, 2 или 3; место под наклейку отсчёта: 1330–1560
 COL = ("#7A1F3D", "#C2668A", "#D9A21B")
-backs = "".join(card("../she/back_sad.jpg", 75 + i * 330, 640 + (i % 2) * 40, 400, (-5, 2, 6)[i], False)
+backs = "".join(card(BACK, 75 + i * 330, 640 + (i % 2) * 40, 400, (-5, 2, 6)[i])
   + f'<div class="a num" style="left:{75 + i*330 + 95}px;top:{560 + (i % 2)*40}px;color:{COL[i]};border-color:{COL[i]}">{i+1}</div>' for i in range(3))
 S.append(f'<div class="a t" style="top:290px;font-size:70px">Скоро выложу пост</div>'
   f'<div class="a" style="left:0;width:1080px;top:400px;text-align:center">{strip("выберите 1, 2 или 3", "#F3DFA6", INK, -1.5, 70)}</div>'
