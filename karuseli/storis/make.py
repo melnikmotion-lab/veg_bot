@@ -57,7 +57,7 @@ S.append(card(K+"31.jpg", 340, 240, 580, -2)
 def box(x, y, h, D=56):  # 1.12 Лила: коробка — сплошные бока (правый и нижний), без полосок, как у стопки
     w = round(h * 620 / 860)
     return (f'<div class=a style="left:{x+w}px;top:{y}px;width:{D}px;height:{h}px;transform-origin:0 0;transform:skewY(45deg);background:#B85A80 url(../she/box_side.jpg) center/100% 100%;filter:brightness(.82)"></div>'
-      f'<div class=a style="left:{x}px;top:{y+h}px;width:{w}px;height:{D}px;transform-origin:0 0;transform:skewX(45deg);background:#8E3A5E;box-shadow:0 30px 30px -14px rgba(122,31,61,.35)"></div>'
+      f'<div class=a style="left:{x}px;top:{y+h}px;width:{w}px;height:{D}px;transform-origin:0 0;transform:skewX(45deg);background:#8E3A5E url(../she/box_top.jpg) center/100% 100%;filter:brightness(.7);box-shadow:0 30px 30px -14px rgba(122,31,61,.35)"></div>'
       f'<div class=cw style="left:{x}px;top:{y}px"><img src="../she/box_front.jpg" style="height:{h}px;box-shadow:none"></div>')
 TXT = f'text-align:center;font:400 44px/1.45 I;color:{SOFT}'
 S.append(f'<div class="a" style="left:110px;width:860px;top:250px;{TXT}">Я не раз рассказывала, что рисую колоду метафорических карт.</div>'
