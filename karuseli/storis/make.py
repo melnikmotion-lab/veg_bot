@@ -7,7 +7,7 @@ import json
 INK, ROSE, SOFT = "#7A1F3D", "#C2668A", "#7A6E80"
 K = "../she/k/"
 GRID = "linear-gradient(#EFD3DE 2px,transparent 2px),linear-gradient(90deg,#EFD3DE 2px,transparent 2px)"
-css = f"""@font-face{{font-family:K;src:url(../kurale.woff2)}}@font-face{{font-family:I;src:url(../inter-cyr.woff2)}}
+css = f"""@font-face{{font-family:K;src:url(../kurale.woff2)}}@font-face{{font-family:I;src:url(../inter-cyr.woff2);unicode-range:U+0400-04FF}}@font-face{{font-family:I;src:url(../inter.woff2);unicode-range:U+0000-03FF,U+2000-206F}}
 @font-face{{font-family:H;src:url(../cav5.woff2);unicode-range:U+0400-04FF}}@font-face{{font-family:H;src:url(../cav5l.woff2);unicode-range:U+0000-03FF,U+2000-206F}}
 *{{margin:0;box-sizing:border-box}}
 .s{{width:1080px;height:2340px;position:relative;overflow:hidden;background-color:#FCF6F1;background-image:{GRID};background-size:64px 64px;font-family:I;color:{SOFT}}}
@@ -79,20 +79,16 @@ grid = [("03",60,240,-6),("26",300,260,4),("36",540,230,-3),("14",780,255,6),
 S.append("".join(card(K+c+".jpg", x, y, 330, r) for c, x, y, r in grid)
   + f'<div class="a" style="left:0;width:1080px;top:1400px;text-align:center">{strip("Каждая карта нарисована от руки", "#F3DFA6", INK, -1.5, 62)}</div>'
   + stk(FLOWER, 90, 950, 1300, 0))
-# 6 — как колода работает онлайн (по she-bot: темы раскладов, поле для мыслей под картой, «Подытожить», карта дня бесплатно)
-STEP = f'font:400 36px/1.38 I;color:{SOFT};text-align:left'
-steps = ["Выберите, о чём расклад: отношения, работа, ситуация, которая не даёт покоя, или свой вопрос.",
-         "Вытяните карту.", "Посмотрите на неё и запишите свои мысли в поле под картой.",
-         "Нажмите «Подытожить», и приложение соберёт ваши ответы вместе."]
+# 6 — как колода работает онлайн: настоящие снимки приложения she-bot (app/menu.jpg, app/rasklad.jpg; 1.12 Лила)
+def phone(src, x, y, w, r):
+    return (f'<div class=a style="left:{x}px;top:{y}px;transform:rotate({r}deg);padding:12px;border-radius:52px;background:{INK};box-shadow:0 26px 44px -18px rgba(122,31,61,.5)">'
+            f'<img src="{src}" style="display:block;width:{w}px;border-radius:42px"></div>')
+CAP = f'font:400 34px/1.3 I;color:{SOFT};text-align:center'
 S.append(f'<div class="a" style="left:0;width:1080px;top:230px;text-align:center">{strip("Как работает колода", "#F4C3D3", INK, -1.5, 72)}</div>'
-  + f'<div class="a" style="left:110px;width:860px;top:345px;text-align:center;font:400 38px/1.4 I;color:{SOFT}">Она открывается в Telegram, в моём боте.</div>'
-  + f'<div class=a style="left:340px;top:430px;width:380px;height:580px;border-radius:52px;border:12px solid {INK};background:#FCEFF4;box-shadow:0 26px 44px -18px rgba(122,31,61,.45)"></div>'
-  + f'<div class=a style="left:490px;top:448px;width:100px;height:22px;border-radius:11px;background:{INK}"></div>'
-  + card(K+"13.jpg", 425, 495, 300, 0)
-  + "".join(f'<div class=a style="left:400px;top:{830+i*34}px;width:280px;height:3px;background:#E3B5C7"></div>' for i in range(4))
-  + f'<div class="a" style="left:740px;top:520px">{strip("карта дня<br>бесплатно", "#F3DFA6", INK, 6, 40)}</div>'
-  + f'<div class=a style="left:120px;width:840px;top:1050px;display:flex;flex-direction:column;gap:22px">'
-  + "".join(f'<div style="display:flex;gap:22px"><b style="font:400 44px/1.2 K;color:{ROSE};min-width:36px">{i+1}</b><span style="{STEP}">{t}</span></div>' for i, t in enumerate(steps)) + '</div>')
+  + f'<div class="a" style="left:100px;width:880px;top:345px;{TXT}">Недавно в Telegram появились приложения. Это небольшие приложения прямо внутри Telegram. Я создала такое приложение, чтобы вы могли пользоваться моей колодой.</div>'
+  + phone("app/menu.jpg", 90, 690, 350, -4) + phone("app/rasklad.jpg", 620, 690, 350, 4)
+  + f'<div class=a style="left:60px;width:440px;top:1480px;{CAP}">Выберите тему</div>'
+  + f'<div class=a style="left:580px;width:440px;top:1480px;{CAP}">Вытяните карты<br>и запишите мысли</div>')
 # 7 — купить по ссылке в шапке профиля
 ARROW = f'<svg viewBox="0 0 60 120" width=70><path d="M30 115V12M8 36 30 8 52 36" stroke="{ROSE}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 S.append(f'<div class=a style="left:505px;top:220px">{ARROW}</div>'
