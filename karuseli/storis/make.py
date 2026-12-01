@@ -97,22 +97,21 @@ S.append(f'<div class="a t" style="top:240px">Все расклады</div>'
   + phone("app/4_itog.jpg", 110, 640, 380, -3) + phone("app/5_moi_raskl.jpg", 590, 640, 380, 3)
   + f'<div class=a style="left:90px;width:420px;top:1500px;{CAP}">Итог расклада</div>'
   + f'<div class=a style="left:570px;width:420px;top:1500px;{CAP}">Мои расклады</div>')
-# 7 — купить по ссылке в шапке профиля
+# 8 — приложение по ссылке в шапке профиля (1.12 Лила: не «купить», а «зайти в приложение»); на телефоне — первая страница «Все продукты» (?go=all)
 ARROW = f'<svg viewBox="0 0 60 120" width=70><path d="M30 115V12M8 36 30 8 52 36" stroke="{ROSE}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 S.append(f'<div class=a style="left:505px;top:220px">{ARROW}</div>'
-  + f'<div class="a t" style="top:380px">Купить колоду<br>можно по ссылке</div>'
-  + f'<div class="a" style="left:0;width:1080px;top:575px;text-align:center">{strip("в шапке профиля", "#F4C3D3", INK, -1.5, 84)}</div>'
-  + box(310, 790, 620)
-  + stk(HEART, 80, 880, 300, 12) + stk(SPARK, 64, 130, 420, 0) + stk(FLOWER, 90, 860, 1400, 0))
-# 4 — выберите 1, 2 или 3; место под наклейку отсчёта: 1330–1560
+  + f'<div class="a t" style="top:370px">В приложение<br>можно зайти по ссылке</div>'
+  + f'<div class="a" style="left:0;width:1080px;top:565px;text-align:center">{strip("в шапке профиля", "#F4C3D3", INK, -1.5, 84)}</div>'
+  + phone("app/0_glavnyi.jpg", 368, 720, 320, 0)
+  + stk(HEART, 80, 880, 300, 12) + stk(SPARK, 64, 130, 420, 0) + stk(FLOWER, 90, 820, 1420, 0))
+# 9 — выберите 1, 2 или 3 карту; внизу — про пост (1.12 Лила); место под наклейку отсчёта
 COL = ("#7A1F3D", "#C2668A", "#D9A21B")
-backs = "".join(card(BACK, 75 + i * 330, 640 + (i % 2) * 40, 400, (-5, 2, 6)[i])
-  + f'<div class="a num" style="left:{75 + i*330 + 95}px;top:{560 + (i % 2)*40}px;color:{COL[i]};border-color:{COL[i]}">{i+1}</div>' for i in range(3))
-S.append(f'<div class="a t" style="top:290px;font-size:70px">Скоро выложу пост</div>'
-  f'<div class="a" style="left:0;width:1080px;top:400px;text-align:center">{strip("выберите 1, 2 или 3", "#F3DFA6", INK, -1.5, 70)}</div>'
+backs = "".join(card(BACK, 75 + i * 330, 560 + (i % 2) * 40, 400, (-5, 2, 6)[i])
+  + f'<div class="a num" style="left:{75 + i*330 + 95}px;top:{480 + (i % 2)*40}px;color:{COL[i]};border-color:{COL[i]}">{i+1}</div>' for i in range(3))
+S.append(f'<div class="a" style="left:0;width:1080px;top:300px;text-align:center">{strip("Выберите 1, 2 или 3 карту", "#F3DFA6", INK, -1.5, 70)}</div>'
   + backs
-  + f'<div class="a" style="left:120px;width:840px;top:1150px;text-align:center;font:400 42px/1.4 I;color:{SOFT}">и узнаете, что резко изменит вашу жизнь на этой неделе</div>'
-  + stk(SPARK, 60, 930, 300, 0) + stk(FLOWER, 80, 90, 1500, 0))
+  + f'<div class="a" style="left:110px;width:860px;top:1100px;text-align:center;font:400 44px/1.45 I;color:{SOFT}">Скоро я выложу пост, и вы узнаете, что резко изменит вашу жизнь на этой неделе</div>'
+  + stk(HEART, 90, 495, 1280, 0) + stk(SPARK, 60, 930, 260, 0) + stk(FLOWER, 80, 90, 1500, 0))
 
 for i, body in enumerate(S, 1):
     open(f"storis_{i}.html", "w").write(f'<html><head><meta charset="utf-8"><style>{css}</style></head><body><div class=s><div class=in>{body}{LOGO}</div></div></body></html>')
