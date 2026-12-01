@@ -39,11 +39,11 @@ LOGO = '<div class=logo><img src=../she/she_logo.png></div>'
 
 S = []
 # 1 — вопрос + веер из трёх карт; место под наклейку опроса: 1380–1560 (1.12: композиция переделана)
-S.append(f'<div class="a t" style="top:250px">Вы когда-нибудь<br>пользовались</div>'
-  f'<div class="a" style="left:0;width:1080px;top:440px;text-align:center">{strip("метафорическими", "#F4C3D3", INK, -1.5, 88)}</div>'
-  f'<div class="a t" style="top:570px">картами?</div>'
-  + card(K+"03.jpg", 95, 800, 470, -13) + card(K+"26.jpg", 640, 800, 470, 13) + card(BACK, 350, 740, 540, 0)
-  + stk(HEART, 76, 880, 260, 12) + stk(SPARK, 64, 120, 300, 0) + stk(FLOWER, 90, 880, 1260, 0))
+S.append(f'<div class="a t" style="top:360px">Вы когда-нибудь<br>пользовались</div>'
+  f'<div class="a" style="left:0;width:1080px;top:550px;text-align:center">{strip("метафорическими", "#F4C3D3", INK, -1.5, 88)}</div>'
+  f'<div class="a t" style="top:680px">картами?</div>'
+  + card(K+"03.jpg", 95, 910, 470, -13) + card(K+"26.jpg", 640, 910, 470, 13) + card(BACK, 350, 850, 540, 0)
+  + stk(HEART, 76, 880, 370, 12) + stk(SPARK, 64, 120, 410, 0) + stk(FLOWER, 90, 880, 1370, 0))
 # 2 — что такое МАК
 S.append(card(K+"31.jpg", 340, 240, 580, -2)
   + f'<div class=note style="left:90px;width:900px;top:880px;transform:rotate(1deg)"><p><b>Метафорическая карта</b> — это изображение, которое вызывает у вас ассоциации. '
@@ -79,16 +79,17 @@ grid = [("03",60,240,-6),("26",300,260,4),("36",540,230,-3),("14",780,255,6),
 S.append("".join(card(K+c+".jpg", x, y, 330, r) for c, x, y, r in grid)
   + f'<div class="a" style="left:0;width:1080px;top:1400px;text-align:center">{strip("Каждая карта нарисована от руки", "#F3DFA6", INK, -1.5, 62)}</div>'
   + stk(FLOWER, 90, 950, 1300, 0))
-# 6 — как колода работает онлайн: настоящие снимки приложения she-bot (app/menu.jpg, app/rasklad.jpg; 1.12 Лила)
+# 6 — как колода работает онлайн: три настоящих снимка приложения she-bot (app/1_koloda, 2_rasklady, 3_karta). Только для слайдов: на снимках
+# скрыты верх и низ новогоднего оформления и снежинки (стиль вставлялся при съёмке), в приложении ничего не менялось (1.12 Лила)
 def phone(src, x, y, w, r):
     return (f'<div class=a style="left:{x}px;top:{y}px;transform:rotate({r}deg);padding:12px;border-radius:52px;background:{INK};box-shadow:0 26px 44px -18px rgba(122,31,61,.5)">'
             f'<img src="{src}" style="display:block;width:{w}px;border-radius:42px"></div>')
 CAP = f'font:400 34px/1.3 I;color:{SOFT};text-align:center'
 S.append(f'<div class="a" style="left:0;width:1080px;top:230px;text-align:center">{strip("Как работает колода", "#F4C3D3", INK, -1.5, 72)}</div>'
-  + f'<div class="a" style="left:100px;width:880px;top:345px;{TXT}">Недавно в Telegram появились приложения. Это небольшие приложения прямо внутри Telegram. Я создала такое приложение, чтобы вы могли пользоваться моей колодой.</div>'
-  + phone("app/menu.jpg", 90, 690, 350, -4) + phone("app/rasklad.jpg", 620, 690, 350, 4)
-  + f'<div class=a style="left:60px;width:440px;top:1480px;{CAP}">Выберите тему</div>'
-  + f'<div class=a style="left:580px;width:440px;top:1480px;{CAP}">Вытяните карты<br>и запишите мысли</div>')
+  + f'<div class="a" style="left:100px;width:880px;top:350px;{TXT}">Недавно в Telegram появились <nobr>мини-приложения</nobr>. Я создала такое приложение, чтобы вы могли пользоваться моей колодой.</div>'
+  + phone("app/1_koloda.jpg", 45, 640, 290, -3) + phone("app/2_rasklady.jpg", 381, 620, 290, 0) + phone("app/3_karta.jpg", 717, 640, 290, 3)
+  + "".join(f'<div class=a style="left:{25+i*336}px;width:350px;top:1340px;{CAP}"><b style="font:400 46px/1.2 K;color:{ROSE};display:block">{i+1}</b>{t}</div>'
+      for i, t in enumerate(["Откройте колоду", "Выберите расклад", "Вытяните карты<br>и запишите мысли"])))
 # 7 — купить по ссылке в шапке профиля
 ARROW = f'<svg viewBox="0 0 60 120" width=70><path d="M30 115V12M8 36 30 8 52 36" stroke="{ROSE}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 S.append(f'<div class=a style="left:505px;top:220px">{ARROW}</div>'
