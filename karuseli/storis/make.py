@@ -120,11 +120,11 @@ json.dump(len(S), open("n.json", "w"))
 # ---- Закреплённый пост о картах (1.12 Лила): на холодную аудиторию — что такое наши метафорические карты, от первого до последнего слайда.
 # 8 слайдов 1080×1350: по Socialinsider (22 млн постов) карусели с 8+ слайдами и с призывом «листайте» вовлекают сильнее.
 # Слайды 2, 4–7 — тела сторис 2, 4–7; координаты внутри .in, видно y 175…1525. «Карты, которые помогают понять себя» — фраза Лилы (ITOGI, свиток подарка).
-P1 = (f'<div class="a t" style="top:250px;font-size:84px">Карты, которые<br>помогают</div>'
-  + f'<div class="a" style="left:0;width:1080px;top:455px;text-align:center">{strip("понять себя", "#F4C3D3", INK, -1.5, 92)}</div>'
+P1 = (f'<div class="a t" style="top:230px;font-size:76px">Метафорические карты,<br>которые помогают</div>'
+  + f'<div class="a" style="left:0;width:1080px;top:420px;text-align:center">{strip("понять себя", "#F4C3D3", INK, -1.5, 92)}</div>'
   + card(K+"37.jpg", 95, 720, 470, -13) + card(K+"26.jpg", 640, 720, 470, 13) + card(K+"13.jpg", 350, 660, 540, 0)
   + f'<div class="a" style="left:0;width:1080px;top:1330px;text-align:center;font:400 38px I;color:{SOFT}">листайте →</div>'
-  + stk(SPARK, 70, 140, 300, 0) + stk(HEART, 76, 890, 290, 10))
+  + stk(SPARK, 64, 110, 560, 0) + stk(HEART, 76, 900, 560, 10))
 P4 = (f'<div class="a t" style="top:240px">Наша колода</div>'
   + f'<div class="a" style="left:0;width:1080px;top:345px;text-align:center">{strip("«Тайный сад»", INK, "#FFF6EE", -1.5, 92)}</div>'
   + "".join(f'<div class=cw style="left:397px;top:560px;transform-origin:143px 700px;transform:rotate({(i-4)*8}deg);z-index:{10-abs(i-4)}"><img src="{K+c}.jpg" style="height:400px;border-radius:18px;box-shadow:0 20px 34px -16px rgba(122,31,61,.45)"></div>' for i, c in enumerate(fan))
