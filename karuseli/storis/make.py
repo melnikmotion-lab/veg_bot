@@ -116,3 +116,17 @@ S.append(f'<div class="a" style="left:0;width:1080px;top:300px;text-align:center
 for i, body in enumerate(S, 1):
     open(f"storis_{i}.html", "w").write(f'<html><head><meta charset="utf-8"><style>{css}</style></head><body><div class=s><div class=in>{body}{LOGO}</div></div></body></html>')
 json.dump(len(S), open("n.json", "w"))
+
+# ---- Закреплённый пост о картах (1.12 Лила): те же слайды, что сторис 3–8, формат поста 1080×1350.
+# Вырезаем середину сторис (y 230…1580 внутри .in), логотип внизу свой. Последний слайд — без стрелки, плюс «ХОЧУ».
+POST = [S[2], S[1], S[3], S[4], S[5], S[6],
+  f'<div class="a t" style="top:330px">Колода живёт<br>в приложении</div>'.replace("Колода живёт<br>в приложении", "В приложение<br>можно зайти по ссылке")
+  + f'<div class="a" style="left:0;width:1080px;top:525px;text-align:center">{strip("в шапке профиля", "#F4C3D3", INK, -1.5, 84)}</div>'
+  + phone("app/0_glavnyi.jpg", 368, 680, 300, 0)
+  + f'<div class="a" style="left:100px;width:880px;top:1360px;{TXT}">Или напишите «ХОЧУ» в комментариях, и я пришлю вам ссылку</div>'
+  + stk(HEART, 80, 880, 300, 12) + stk(SPARK, 64, 130, 380, 0) + stk(FLOWER, 90, 820, 1260, 0)]
+PCSS = css.replace("height:2340px", "height:1350px") + ".in{top:-175px!important}.logo,.plogo{display:none}"
+import os; os.makedirs("../post_karty", exist_ok=True)
+for i, body in enumerate(POST, 1):
+    open(f"../post_karty/post_{i}.html", "w").write(f'<html><head><meta charset="utf-8"><style>{PCSS}</style></head><body><div class=s><div class=in>{body.replace('src="app/', 'src="../storis/app/')}</div><div class=plogo><img src=../she/she_logo.png></div></div></body></html>')
+json.dump(len(POST), open("../post_karty/n.json", "w"))
