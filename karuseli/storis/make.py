@@ -90,6 +90,13 @@ S.append(f'<div class="a" style="left:0;width:1080px;top:230px;text-align:center
   + phone("app/1_koloda.jpg", 45, 640, 290, -3) + phone("app/2_rasklady.jpg", 381, 620, 290, 0) + phone("app/3_karta.jpg", 717, 640, 290, 3)
   + "".join(f'<div class=a style="left:{25+i*336}px;width:350px;top:1340px;{CAP}"><b style="font:400 46px/1.2 K;color:{ROSE};display:block">{i+1}</b>{t}</div>'
       for i, t in enumerate(["Откройте колоду", "Выберите расклад", "Вытяните карты<br>и запишите мысли"])))
+# 6б — расклады сохраняются (1.12 Лила); снимки: итог расклада и «Мои расклады» (кнопка добавлена в she-bot 931092d)
+S.append(f'<div class="a t" style="top:240px">Все расклады</div>'
+  + f'<div class="a" style="left:0;width:1080px;top:340px;text-align:center">{strip("сохраняются", "#F4C3D3", INK, -1.5, 84)}</div>'
+  + f'<div class="a" style="left:100px;width:880px;top:480px;{TXT}">Их можно потом пересмотреть в «Моих раскладах».</div>'
+  + phone("app/4_itog.jpg", 110, 640, 380, -3) + phone("app/5_moi_raskl.jpg", 590, 640, 380, 3)
+  + f'<div class=a style="left:90px;width:420px;top:1500px;{CAP}">Итог расклада</div>'
+  + f'<div class=a style="left:570px;width:420px;top:1500px;{CAP}">Мои расклады</div>')
 # 7 — купить по ссылке в шапке профиля
 ARROW = f'<svg viewBox="0 0 60 120" width=70><path d="M30 115V12M8 36 30 8 52 36" stroke="{ROSE}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 S.append(f'<div class=a style="left:505px;top:220px">{ARROW}</div>'
