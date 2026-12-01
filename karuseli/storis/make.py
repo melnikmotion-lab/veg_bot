@@ -39,11 +39,11 @@ LOGO = '<div class=logo><img src=../she/she_logo.png></div>'
 
 S = []
 # 1 — вопрос + веер из трёх карт; место под наклейку опроса: 1380–1560 (1.12: композиция переделана)
-S.append(f'<div class="a t" style="top:360px">Вы когда-нибудь<br>пользовались</div>'
-  f'<div class="a" style="left:0;width:1080px;top:550px;text-align:center">{strip("метафорическими", "#F4C3D3", INK, -1.5, 88)}</div>'
-  f'<div class="a t" style="top:680px">картами?</div>'
-  + card(K+"03.jpg", 95, 910, 470, -13) + card(K+"26.jpg", 640, 910, 470, 13) + card(BACK, 350, 850, 540, 0)
-  + stk(HEART, 76, 880, 370, 12) + stk(SPARK, 64, 120, 410, 0) + stk(FLOWER, 90, 880, 1370, 0))
+S.append(f'<div class="a t" style="top:250px">Вы когда-нибудь<br>пользовались</div>'
+  f'<div class="a" style="left:0;width:1080px;top:440px;text-align:center">{strip("метафорическими", "#F4C3D3", INK, -1.5, 88)}</div>'
+  f'<div class="a t" style="top:570px">картами?</div>'
+  + card(K+"03.jpg", 95, 800, 470, -13) + card(K+"26.jpg", 640, 800, 470, 13) + card(BACK, 350, 740, 540, 0)
+  + stk(HEART, 76, 880, 260, 12) + stk(SPARK, 64, 120, 300, 0) + stk(FLOWER, 90, 880, 1260, 0))
 # 2 — что такое МАК
 S.append(card(K+"31.jpg", 340, 240, 580, -2)
   + f'<div class=note style="left:90px;width:900px;top:880px;transform:rotate(1deg)"><p><b>Метафорическая карта</b> — это изображение, которое вызывает у вас ассоциации. '
