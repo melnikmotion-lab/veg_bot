@@ -178,3 +178,50 @@ import os; os.makedirs("../post_karty", exist_ok=True)
 for i, body in enumerate(POST, 1):
     open(f"../post_karty/post_{i}.html", "w").write(f'<html><head><meta charset="utf-8"><style>{PCSS}</style></head><body><div class=s><div class=in>{body.replace('src="app/', 'src="../storis/app/')}</div><div class=plogo><img src=../she/she_logo.png></div></div></body></html>')
 json.dump(len(POST), open("../post_karty/n.json", "w"))
+
+# ---- Пост про планер и дневник (1.12 Лила): тот же стиль, что пост о картах, на «вы», на холодную аудиторию. 8 слайдов 1080×1350.
+# Тексты — из самого приложения (she-bot index.html: «Собирайте подарки», «Что внутри» у дневника, подсказка «Соберите свой планер»), цены на снимках скрыты.
+def ph2(a, b, top=640, w=330):
+    return phone(a, 150, top, w, -3) + phone(b, 600, top, w, 3)
+def cap2(t1, t2, top=1400):
+    return (f'<div class=a style="left:100px;width:420px;top:{top}px;{CAP}">{t1}</div>' + f'<div class=a style="left:560px;width:420px;top:{top}px;{CAP}">{t2}</div>')
+Q = [
+ (f'<div class="a t" style="top:230px">Планер и личный дневник</div>'
+  + f'<div class="a" style="left:0;width:1080px;top:345px;text-align:center">{strip("в вашем телефоне", "#F4C3D3", INK, -1.5, 84)}</div>'
+  + ph2("app/pl_home.jpg", "app/dn_vitr.jpg", 500, 320)
+  + f'<div class="a" style="left:0;width:1080px;top:1340px;text-align:center;font:400 38px I;color:{SOFT}">листайте →</div>'
+  + stk(SPARK, 64, 110, 470, 0) + stk(HEART, 76, 910, 470, 10)),
+ (f'<div class="a t" style="top:230px">Мой идеальный планер</div>'
+  + f'<div class="a" style="left:100px;width:880px;top:340px;{TXT}">Планируйте день, неделю и месяц. Всё в одном месте, прямо в Telegram.</div>'
+  + ph2("app/pl_day.jpg", "app/pl_week.jpg", 520, 320) + cap2("День", "Неделя", 1290)),
+ (f'<div class="a t" style="top:230px">Привычки и эмоции</div>'
+  + f'<div class="a" style="left:100px;width:880px;top:340px;{TXT}">Отмечайте привычки и то, что чувствуете. В конце месяца видно, каким он был.</div>'
+  + phone("app/pl_mood.jpg", 380, 520, 320, 0) + stk(SPARK, 60, 860, 600, 0) + stk(FLOWER, 90, 150, 1150, 0)),
+ (f'<div class="a t" style="top:230px">Соберите свой планер</div>'
+  + f'<div class="a" style="left:100px;width:880px;top:340px;{TXT}">В настройках выберите, что вам нужно: вода, спорт, сон, садхана, цикл… Лишнее можно убрать.</div>'
+  + phone("app/pl_day.jpg", 380, 560, 320, 0) + stk(HEART, 76, 860, 640, 10) + stk(SPARK, 60, 170, 1100, 0)),
+ (f'<div class="a t" style="top:230px">Собирайте подарки</div>'
+  + f'<div class="a" style="left:80px;width:540px;top:360px;font:400 36px/1.4 I;color:{SOFT}">Отметьте привычку или запишите дело, а вечером отметьте, что сделали. За это откроется <b style="font-weight:400;color:{INK}">карточка дня</b>: аффирмация, вопрос для себя или маленькая практика.<br><br>Соберите 200 карточек за год и получите 20 ресурсных карт к колоде «Тайный сад». <b style="font-weight:400;color:{INK}">Их невозможно купить, только выиграть.</b></div>'
+  + phone("app/pl_gift.jpg", 660, 380, 330, 3)),
+ (f'<div class="a t" style="top:230px">Мой личный дневник</div>'
+  + f'<div class="a" style="left:100px;width:880px;top:340px;{TXT}">Сколько угодно страниц в одной книжке: весь ваш год собран в одном дневнике. Листается, как настоящая книга.</div>'
+  + ph2("app/dn_vitr.jpg", "app/dn_book.jpg", 640, 290)),
+ (f'<div class="a t" style="top:230px">Что внутри</div>'
+  + f'<div class=a style="left:90px;width:520px;top:370px;display:flex;flex-direction:column;gap:20px">'
+  + "".join(f'<div><b style="display:block;font:400 38px/1.2 K;color:{ROSE}">{h}</b><span style="font:400 32px/1.35 I;color:{SOFT}">{t}</span></div>' for h, t in [
+      ("Именная обложка", "напишите своё имя на дневнике"), ("Поиск по датам и словам", "легко найти любую запись"),
+      ("Дата ставится сама", "когда начинаете новую запись"), ("Всё сохраняется само", "записи не потеряются"),
+      ("Скачать в PDF", "в конце года, и всё навсегда останется с вами")]) + '</div>'
+  + phone("app/dn_in.jpg", 660, 400, 330, 3)),
+ (f'<div class="a t" style="top:230px">Попробуйте сами</div>'
+  + f'<div class="a" style="left:0;width:1080px;top:340px;text-align:center">{strip("первая неделя планера — бесплатно", "#F3DFA6", INK, -1.5, 54)}</div>'
+  + f'<div class="a" style="left:100px;width:880px;top:440px;{TXT}">А дневник можно один раз попробовать бесплатно.</div>'
+  + phone("app/0_glavnyi.jpg", 400, 600, 270, 0)
+  + f'<div class="a" style="left:90px;width:900px;top:1240px;text-align:center;font:400 44px/1.4 K;color:{INK}">Напишите «ХОЧУ» в комментариях, и я пришлю вам ссылку</div>'
+  + f'<div class="a" style="left:90px;width:900px;top:1385px;{TXT}">или ссылка в шапке профиля</div>'
+  + stk(HEART, 80, 880, 600, 12) + stk(SPARK, 64, 160, 640, 0)),
+]
+os.makedirs("../post_planer", exist_ok=True)
+for i, body in enumerate(Q, 1):
+    open(f"../post_planer/post_{i}.html", "w").write(f'<html><head><meta charset="utf-8"><style>{PCSS}</style></head><body><div class=s><div class=in>{body.replace(chr(34)+"app/", chr(34)+"../storis/app/")}</div></div></body></html>')
+json.dump(len(Q), open("../post_planer/n.json", "w"))
