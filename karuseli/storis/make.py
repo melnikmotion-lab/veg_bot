@@ -125,6 +125,18 @@ P1 = (f'<div class="a t" style="top:230px;font-size:76px">Метафоричес
   + card(K+"37.jpg", 95, 720, 470, -13) + card(K+"26.jpg", 640, 720, 470, 13) + card(K+"13.jpg", 350, 660, 540, 0)
   + f'<div class="a" style="left:0;width:1080px;top:1330px;text-align:center;font:400 38px I;color:{SOFT}">листайте →</div>'
   + stk(SPARK, 64, 110, 560, 0) + stk(HEART, 76, 900, 560, 10))
+# 3б — подробный пример (1.12 Лила). Шаги «Смотрю / Чувствую / Понимаю / Действую» — как в приложении; ответы — пример, карта 14.
+EX = [("Смотрю", "Девушка свернулась клубком в гнезде из зелёных стеблей с розовыми цветами."),
+      ("Чувствую", "Ей тепло и спокойно, но выбраться оттуда трудно."),
+      ("Понимаю", "Рядом с ним мне уютно, и при этом я забываю о себе."),
+      ("Действую", "Выберу один вечер в неделю только для себя.")]
+P3b = (f'<div class="a t" style="top:225px">Например</div>'
+  + f'<div class="a" style="left:0;width:1080px;top:330px;text-align:center">{strip("Как я отношусь к этому человеку?", "#F3DFA6", INK, -1.5, 52)}</div>'
+  + card(K+"14.jpg", 70, 470, 420, -4)
+  + f'<div class=a style="left:420px;width:600px;top:470px;display:flex;flex-direction:column;gap:22px">'
+  + "".join(f'<div><b style="display:block;font:400 40px/1.2 K;color:{ROSE}">{h}</b><span style="font:400 34px/1.35 I;color:{SOFT}">{t}</span></div>' for h, t in EX) + '</div>'
+  + f'<div class="a" style="left:100px;width:880px;top:1330px;text-align:center;font:400 36px/1.4 I;color:{SOFT}">Это пример. У каждого карта отзовётся <nobr>по-своему</nobr>.</div>'
+  + stk(SPARK, 60, 960, 240, 0))
 P4 = (f'<div class="a t" style="top:240px">Наша колода</div>'
   + f'<div class="a" style="left:0;width:1080px;top:345px;text-align:center">{strip("«Тайный сад»", INK, "#FFF6EE", -1.5, 92)}</div>'
   + "".join(f'<div class=cw style="left:397px;top:560px;transform-origin:143px 700px;transform:rotate({(i-4)*8}deg);z-index:{10-abs(i-4)}"><img src="{K+c}.jpg" style="height:400px;border-radius:18px;box-shadow:0 20px 34px -16px rgba(122,31,61,.45)"></div>' for i, c in enumerate(fan))
@@ -145,7 +157,7 @@ P8 = (f'<div class="a t" style="top:240px">Попробуйте сами</div>'
   + f'<div class="a" style="left:90px;width:900px;top:1200px;text-align:center;font:400 46px/1.4 K;color:{INK}">Напишите «ХОЧУ» в комментариях, и я пришлю вам ссылку</div>'
   + f'<div class="a" style="left:90px;width:900px;top:1350px;{TXT}">или ссылка в шапке профиля</div>'
   + stk(HEART, 80, 880, 560, 12) + stk(SPARK, 64, 150, 620, 0))
-POST = [P1, S[1], P3, P4, S[4], S[5], S[6], P8]
+POST = [P1, S[1], P3, P3b, P4, S[4], S[5], S[6], P8]
 # 1.12 Лила: пост на «вы» («помогут вам понять себя лучше»); на слайде 6 общий текст «Наша колода… Вы можете пользоваться»
 TY = [("Недавно в Telegram появились <nobr>мини-приложения</nobr>. Я создала такое приложение, чтобы вы могли пользоваться моей колодой.", "Наша колода открывается в <nobr>мини-приложении</nobr> прямо в Telegram. Вы можете пользоваться ею со своего телефона.")]
 def ty(b):
