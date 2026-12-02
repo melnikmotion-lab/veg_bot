@@ -158,3 +158,10 @@ for seed, (name, (q, cards, dest)) in enumerate(C.items()):
     open(name + ".html", "w").write(f'<html><head><meta charset="utf-8"><style>{css}</style></head><body>{pan}{last}</body></html>')
     n[name] = tot
 json.dump(n, open("n.json", "w"))
+
+# 2.12 Лила: последний слайд для Threads — без «ХОЧУ ССЫЛКУ» (автоответ там не работает): колода и «Ссылка на колоду в комментариях»
+PT = (PRODUCT.replace('font:400 82px/1 K;color:#7A1F3D">Напишите «ХОЧУ ССЫЛКУ»</div>', 'font:400 96px/1 K;color:#7A1F3D">Ссылка на колоду</div>')
+      .replace('и я пришлю вам ссылку на колоду', '«Тайный сад»'))
+open("threads.html", "w").write(f'<html><head><meta charset="utf-8"><style>{css}</style></head><body><div class="s">{PT}{LOGO6}</div></body></html>')
+n["threads"] = 1
+json.dump(n, open("n.json", "w"))
