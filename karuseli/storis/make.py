@@ -162,7 +162,7 @@ P3 = (f'<div class="a t" style="top:235px;font-size:66px">Как услышат�
 P8 = (f'<div class="a t" style="top:240px">Попробуйте сами</div>'
   + f'<div class="a" style="left:0;width:1080px;top:350px;text-align:center">{strip("карта дня — бесплатно", "#F3DFA6", INK, -1.5, 70)}</div>'
   + phone("app/0_glavnyi.jpg", 380, 500, 300, 0)
-  + f'<div class="a" style="left:90px;width:900px;top:1200px;text-align:center;font:400 46px/1.4 K;color:{INK}">Напишите «ХОЧУ» в комментариях, и я пришлю вам ссылку</div>'
+  + f'<div class="a" style="left:90px;width:900px;top:1200px;text-align:center;font:400 46px/1.4 K;color:{INK}">Напишите «ХОЧУ ССЫЛКУ» в комментариях, и я пришлю её вам</div>'
   + f'<div class="a" style="left:90px;width:900px;top:1350px;{TXT}">или ссылка в шапке профиля</div>'
   + stk(HEART, 80, 880, 560, 12) + stk(SPARK, 64, 150, 620, 0))
 # 1.12 Лила: в посте «Каждая карта нарисована от руки» — ровно, без наклона, выше от края; на «Все расклады сохраняются» подписи не у самого края
@@ -223,7 +223,7 @@ Q = [
   + f'<div class="a" style="left:0;width:1080px;top:340px;text-align:center">{strip("первая неделя планера — бесплатно", "#F3DFA6", INK, -1.5, 54)}</div>'
   + f'<div class="a" style="left:100px;width:880px;top:440px;{TXT}">А дневник можно один раз попробовать бесплатно.</div>'
   + ill("app/cr_all.jpg", 310, 580, 460, 0)
-  + f'<div class="a" style="left:90px;width:900px;top:1240px;text-align:center;font:400 44px/1.4 K;color:{INK}">Напишите «ХОЧУ» в комментариях, и я пришлю вам ссылку</div>'
+  + f'<div class="a" style="left:90px;width:900px;top:1240px;text-align:center;font:400 44px/1.4 K;color:{INK}">Напишите «ХОЧУ ССЫЛКУ» в комментариях, и я пришлю её вам</div>'
   + f'<div class="a" style="left:90px;width:900px;top:1385px;{TXT}">или ссылка в шапке профиля</div>'
   + stk(HEART, 80, 880, 600, 12) + stk(SPARK, 64, 160, 640, 0)),
 ]
