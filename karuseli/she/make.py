@@ -97,7 +97,7 @@ PRODUCT = ('<div class=a style="left:0;right:0;top:0;bottom:0;background:#EFE6D3
   '<div class=a style="left:0;right:0;top:36px;text-align:center;font:400 82px/1 K;color:#7A1F3D">Напишите «ХОЧУ ССЫЛКУ»</div>'
   '<div class=a style="left:0;right:0;top:150px;text-align:center;font:400 44px/1 I;letter-spacing:6px;color:#7A1F3D">В КОММЕНТАРИЯХ</div>'
   '<div class=a style="left:120px;right:120px;top:1060px;background:#FFF9F1;border-radius:28px;padding:30px 20px 26px;text-align:center;box-shadow:0 24px 40px -18px rgba(122,31,61,.45)">'
-  '<div style="font:400 50px/1.15 H;color:#7A1F3D">и я пришлю её вам</div>'
+  '<div style="font:400 50px/1.15 H;color:#7A1F3D">и я пришлю вам ссылку на колоду</div>'
   '<div style="font:400 26px/1.4 I;color:#7A6E80;margin-top:8px">Женские метафорические карты ручной работы</div></div>')
 LOGO6 = '<div class="logo" style="left:0;bottom:22px"><img src=she_logo.png style="height:60px"></div>'
 
