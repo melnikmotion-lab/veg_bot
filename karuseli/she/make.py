@@ -165,3 +165,16 @@ PT = (PRODUCT.replace('font:400 82px/1 K;color:#7A1F3D">Напишите «ХО�
 open("threads.html", "w").write(f'<html><head><meta charset="utf-8"><style>{css}</style></head><body><div class="s">{PT}{LOGO6}</div></body></html>')
 n["threads"] = 1
 json.dump(n, open("n.json", "w"))
+
+# 2.12 Лила: обложки для Threads — там карусель маленькая, «нихуя не видно»: заголовок крупно, три рубашки крупно, без мелочи
+for idx, name in enumerate(("1_izmenit", "2_meshaet", "3_nuzhno"), 1):
+    q1, q2, q3 = Q3[name]
+    cards = "".join(f'<div class=a style="left:{70+i*330}px;top:{760+(i%2)*30}px;transform:rotate({(-5,2,6)[i]}deg)"><img src="back_sad.jpg" style="height:420px;border-radius:20px;display:block;box-shadow:0 22px 36px -16px rgba(122,31,61,.45)"></div>'
+                    f'<div class=a style="left:{70+i*330+100}px;top:{670+(i%2)*30}px;width:110px;height:110px;border-radius:50%;border:7px solid {COL[i]};background:#FCF6F1;color:{COL[i]};font:400 76px/96px K;text-align:center">{i+1}</div>' for i in range(3))
+    body = (f'<div class=a style="left:0;width:1080px;top:70px;text-align:center;font:400 104px/1.05 K;color:{INK}">{q1}</div>'
+            f'<div class=a style="left:0;width:1080px;top:200px;text-align:center">{strip(q2, 0, -1.5, 124)}</div>'
+            f'<div class=a style="left:0;width:1080px;top:360px;text-align:center;font:400 124px/1 H;color:{ROSE}">{q3}</div>'
+            f'<div class=a style="left:0;width:1080px;top:510px;text-align:center">{strip("выберите 1, 2 или 3", 2, 1.5, 76)}</div>' + cards)
+    open(f"threads_cover_{idx}.html", "w").write(f'<html><head><meta charset="utf-8"><style>{css}</style></head><body><div class="s">{body}</div></body></html>')
+    n[f"threads_cover_{idx}"] = 1
+json.dump(n, open("n.json", "w"))
