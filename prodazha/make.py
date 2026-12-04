@@ -29,6 +29,8 @@ ITEMS = [
     ('toster_mini.jpg', 'Тостер Philips, белый (модель не проверял)', [('—', '?', 'net')]),
     ('uvlazhnitel_mini.jpg', 'Увлажнитель воздуха Lullaby, мини, белый', [('—', '?', 'net')]),
     ('chasy_mini.jpg', 'Часы adidas Originals, синие, силиконовый ремешок', [('—', '?', 'net')]),
+    ('morozhenitsa_mini.jpg', 'Мороженица VinIS, белая (модель не проверял)', [('—', '?', 'net')]),
+    ('sokovyzhimalka_mini.jpg', 'Соковыжималка Bosch, 700 Вт, широкая горловина XXL, с кувшином (модель не проверял)', [('—', '?', 'net')]),
 ]
 NAMES = {'net': 'не выставлен', 'vyst': 'выставлен', 'prodano': 'продано'}
 
