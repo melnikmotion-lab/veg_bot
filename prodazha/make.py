@@ -27,6 +27,8 @@ ITEMS = [
     ('utyug_mini.jpg', 'Утюг Tefal Virtuo FV1710, 1800 Вт', [('—', '?', 'net')]),
     ('animator_mini.jpg', 'Книга: Ричард Уильямс «Аниматор: набор для выживания»', [('—', '?', 'net')]),
     ('toster_mini.jpg', 'Тостер Philips, белый (модель не проверял)', [('—', '?', 'net')]),
+    ('uvlazhnitel_mini.jpg', 'Увлажнитель воздуха Lullaby, мини, белый', [('—', '?', 'net')]),
+    ('chasy_mini.jpg', 'Часы adidas Originals, синие, силиконовый ремешок', [('—', '?', 'net')]),
 ]
 NAMES = {'net': 'не выставлен', 'vyst': 'выставлен', 'prodano': 'продано'}
 
