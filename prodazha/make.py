@@ -1,7 +1,7 @@
 # Список продаж. Правим ITEMS и запускаем: python3 make.py && node pdf.js
 # статус: 'net' — есть, ещё не выставили (красный); 'vyst' — выставлен (жёлтый); 'prodano' — продано (зелёный)
 ITEMS = [
-    ('planshet_mini.jpg', 'Экранник Huion Kamvas Pro 16 (2.5K), GT1602', [
+    ('planshet_mini.jpg', 'Экранник Huion Kamvas Pro 16 (2.5K), GT1602 — в Батуми', [
         ('Threads', '$300', 'vyst'),
         ('Telegram, чат «Барахолка Батуми»', '$300', 'vyst'),
     ]),
@@ -57,7 +57,7 @@ tr.prodano td{background:#c8efc4}
 tr.net td{background:#f7c2c2}
 .leg{font-size:12px;margin:0 0 12px}.leg span{display:inline-block;padding:3px 10px;border-radius:4px;margin-right:8px}
 </style></head><body>
-<h1>Что продаём</h1><div class="loc">Все вещи — в Киеве, Украина</div><div class="d">обновлено 4 декабря 2026</div>
+<h1>Что продаём</h1><div class="loc">Экранник Huion — в Батуми. Остальные вещи — в Киеве, Украина</div><div class="d">обновлено 4 декабря 2026</div>
 <div class="leg"><span style="background:#f7c2c2">есть, ещё не выставили</span><span style="background:#fff1a8">выставлен</span><span style="background:#c8efc4">продано</span></div>
 <table><tr><th>Фото</th><th>Вещь</th><th>Где выставили</th><th>Цена</th><th>Статус</th></tr>
 ''' + '\n'.join(rows) + '\n</table></body></html>\n'
