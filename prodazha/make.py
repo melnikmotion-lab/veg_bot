@@ -45,6 +45,7 @@ html = '''<!doctype html><html><head><meta charset="utf-8"><style>
 @page{size:A4 landscape;margin:16mm}
 body{font-family:"DejaVu Sans",sans-serif;color:#222}
 h1{font-size:24px;margin:0 0 4px}
+.loc{font-size:15px;margin:0 0 4px}
 .d{color:#666;font-size:12px;margin-bottom:16px}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th{background:#3a3a3a;color:#fff;text-align:left;padding:8px}
@@ -56,7 +57,7 @@ tr.prodano td{background:#c8efc4}
 tr.net td{background:#f7c2c2}
 .leg{font-size:12px;margin:0 0 12px}.leg span{display:inline-block;padding:3px 10px;border-radius:4px;margin-right:8px}
 </style></head><body>
-<h1>Что продаём</h1><div class="d">обновлено 4 декабря 2026</div>
+<h1>Что продаём</h1><div class="loc">Все вещи — в Киеве, Украина</div><div class="d">обновлено 4 декабря 2026</div>
 <div class="leg"><span style="background:#f7c2c2">есть, ещё не выставили</span><span style="background:#fff1a8">выставлен</span><span style="background:#c8efc4">продано</span></div>
 <table><tr><th>Фото</th><th>Вещь</th><th>Где выставили</th><th>Цена</th><th>Статус</th></tr>
 ''' + '\n'.join(rows) + '\n</table></body></html>\n'
