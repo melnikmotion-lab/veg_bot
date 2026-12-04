@@ -1,0 +1,53 @@
+# Список продаж. Правим ITEMS и запускаем: python3 make.py && node pdf.js
+# статус: 'net' — есть, ещё не выставили (красный); 'vyst' — выставлен (жёлтый); 'prodano' — продано (зелёный)
+ITEMS = [
+    ('planshet_mini.jpg', 'Экранник Huion Kamvas Pro 16 (2.5K), GT1602', [
+        ('Threads', '$300', 'vyst'),
+        ('Telegram, чат «Барахолка Батуми»', '$300', 'vyst'),
+    ]),
+    ('elka_mini.jpg', 'Ёлка искусственная, с подставкой', [
+        ('—', '?', 'net'),
+    ]),
+    ('puhovik_mini.jpg', 'Пуховик женский Termit, размер M (165/92A), мембрана 3000/3000', [
+        ('—', '?', 'net'),
+    ]),
+    ('kolonki_mini.jpg', 'Колонки SVEN, пара, с проводами', [
+        ('—', '?', 'net'),
+    ]),
+    ('samsung_mini.jpg', 'Планшет Samsung (модель не проверял)', [('—', '?', 'net')]),
+    ('printer_mini.jpg', 'МФУ HP psc 1315: принтер, сканер, копир', [('—', '?', 'net')]),
+    ('blender_mini.jpg', 'Блендер NutriBullet (Magic Bullet): мотор, стакан, нож', [('—', '?', 'net')]),
+    ('kofemolka_mini.jpg', 'Кофемолка Bosch TSM6A011W, 180 Вт, белая', [('—', '?', 'net')]),
+    ('valyaeva_mini.jpg', 'Книги: Ольга Валяева «Исцеление женской души», том 1 и том 2', [('—', '?', 'net')]),
+    ('andelin_mini.jpg', 'Книга: Хелен Анделин «Очаровательная девушка»', [('—', '?', 'net')]),
+    ('igrushki_mini.jpg', 'Ёлочные игрушки: 7 расписных шаров в коробке, санки, снежинка, стеклянные шары', [('—', '?', 'net')]),
+]
+NAMES = {'net': 'не выставлен', 'vyst': 'выставлен', 'prodano': 'продано'}
+
+rows = []
+for photo, name, places in ITEMS:
+    n = len(places)
+    for i, (where, price, st) in enumerate(places):
+        head = f'<td rowspan="{n}"><img src="{photo}"></td><td rowspan="{n}">{name}</td>' if i == 0 else ''
+        rows.append(f'<tr class="{st}">{head}<td>{where}</td><td>{price}</td><td>{NAMES[st]}</td></tr>')
+
+html = '''<!doctype html><html><head><meta charset="utf-8"><style>
+@page{size:A4 landscape;margin:16mm}
+body{font-family:"DejaVu Sans",sans-serif;color:#222}
+h1{font-size:24px;margin:0 0 4px}
+.d{color:#666;font-size:12px;margin-bottom:16px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#3a3a3a;color:#fff;text-align:left;padding:8px}
+td{border-bottom:1px solid #999;padding:8px;vertical-align:middle}
+tr{page-break-inside:avoid}
+img{width:110px;border-radius:6px}
+tr.vyst td{background:#fff1a8}
+tr.prodano td{background:#c8efc4}
+tr.net td{background:#f7c2c2}
+.leg{font-size:12px;margin:0 0 12px}.leg span{display:inline-block;padding:3px 10px;border-radius:4px;margin-right:8px}
+</style></head><body>
+<h1>Что продаём</h1><div class="d">обновлено 4 декабря 2026</div>
+<div class="leg"><span style="background:#f7c2c2">есть, ещё не выставили</span><span style="background:#fff1a8">выставлен</span><span style="background:#c8efc4">продано</span></div>
+<table><tr><th>Фото</th><th>Вещь</th><th>Где выставили</th><th>Цена</th><th>Статус</th></tr>
+''' + '\n'.join(rows) + '\n</table></body></html>\n'
+open('prodazha.html', 'w').write(html)
