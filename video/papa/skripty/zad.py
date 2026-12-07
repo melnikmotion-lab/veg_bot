@@ -52,8 +52,11 @@ def behind(img,n,ev):
     # картинки Лилы на кадре тоже впереди
     for e in ev:
         if e['i']<=n<e['end']: fg.paste(255,tuple(e['box']))
-    inv=ImageChops.invert(fg)
+    fga=np.asarray(fg,dtype=np.float32)/255
     for s0,s1,k in act:
+        # сначала знак виден целиком поверх Лилы, потом она «выходит» вперёд
+        F=36 if k=='title' else 20; m=min(1,max(0,(n-s0*30-F)/6))
+        inv=Image.fromarray((255*(1-fga*m)).astype(np.uint8))
         if k not in cache: cache[k]=build(k)
         L,Dm=cache[k]; fi=(n-s0*30)
         p=min(1,fi/8); sc=0.82+0.18*ease_back(p) if p<1 else 1
