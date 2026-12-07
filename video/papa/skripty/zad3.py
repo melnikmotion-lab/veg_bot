@@ -40,6 +40,7 @@ def build(kind,c):
     if kind=='pair':
         return [with_shadow(layer(lambda d:glyph(d,c[0],200,700,380,720))),with_shadow(layer(lambda d:glyph(d,c[1],880,700,380,720)))]
     if kind in ('one','cross'):
+        if c=='?': return [with_shadow(layer(lambda d:glyph(d,c,540,800,1000,640)))]  # ниже субтитров
         return [with_shadow(layer(lambda d:glyph(d,c,540,700,1000,820,DJ if c=='✕' else INTER)))]
 seg=vision.ImageSegmenter.create_from_options(vision.ImageSegmenterOptions(base_options=BaseOptions(model_asset_path='models/seg.tflite'),output_confidence_masks=True))
 prev=[None]
