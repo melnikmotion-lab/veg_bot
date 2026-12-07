@@ -1,6 +1,8 @@
 import numpy as np,subprocess,json,sys,math,random
 from PIL import Image,ImageDraw,ImageFilter,ImageChops
 V=sys.argv[1]; D='papa/'
+ZAD=V.endswith('_zad'); V=V.replace('_zad','')
+if ZAD: import zad
 ev=json.load(open(D+'events.json'))
 W,H=1080,1920
 for e in ev:
@@ -131,12 +133,13 @@ def outside_center(b,e,fade):
     img_cur.paste(L,pos,L)
 dec=subprocess.Popen(['ffmpeg','-v','error','-i',D+'src/papa.mp4','-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
 lim=int(sys.argv[2]) if len(sys.argv)>2 else 10**9
-enc=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','30','-i','-','-c:v','libx264','-preset','medium','-crf','18','-pix_fmt','yuv420p',D+f'v_{V}.mp4'],stdin=subprocess.PIPE)
+enc=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','30','-i','-','-c:v','libx264','-preset','medium','-crf','18','-pix_fmt','yuv420p',D+f'v_{V}{"_zad" if ZAD else ""}.mp4'],stdin=subprocess.PIPE)
 n=0
 while n<lim:
     b=dec.stdout.read(W*H*3)
     if len(b)<W*H*3: break
     img_cur=Image.frombytes('RGB',(W,H),b)
+    if ZAD: zad.behind(img_cur,n,ev)
     overlays(img_cur,n)
     enc.stdin.write(img_cur.tobytes()); n+=1
 enc.stdin.close(); enc.wait(); print('frames',n)
