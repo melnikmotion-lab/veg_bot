@@ -1,0 +1,2 @@
+# вырезает тишину после «2 тысячи долларов» (9,3–10,13 с), запускать после сборки и сведения звука
+ffmpeg -y -i papa_naklejka_zad_full.mp4 -filter_complex "[0:v]trim=end_frame=279,setpts=PTS-STARTPTS[v1];[0:v]trim=start_frame=304,setpts=PTS-STARTPTS[v2];[v1][v2]concat=n=2:v=1[v];[0:a]atrim=end=9.3,asetpts=PTS-STARTPTS[a1];[0:a]atrim=start=10.1333,asetpts=PTS-STARTPTS[a2];[a1][a2]acrossfade=d=0.03[a]" -map "[v]" -map "[a]" -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k papa_naklejka_zad.mp4
