@@ -2,7 +2,7 @@ import numpy as np,subprocess,json,sys,math,random
 from PIL import Image,ImageDraw,ImageFilter,ImageChops
 V=sys.argv[1]; D='papa/'
 ZAD=V.endswith('_zad'); V=V.replace('_zad','')
-if ZAD: import zad2 as zad
+if ZAD: import zad3 as zad, erase
 ev=json.load(open(D+'events.json'))
 W,H=1080,1920
 for e in ev:
@@ -139,7 +139,7 @@ while n<lim:
     b=dec.stdout.read(W*H*3)
     if len(b)<W*H*3: break
     img_cur=Image.frombytes('RGB',(W,H),b)
-    if ZAD: zad.behind(img_cur,n,ev)
+    if ZAD: img_cur=erase.erase(img_cur,n); zad.behind(img_cur,n,ev)
     overlays(img_cur,n)
     enc.stdin.write(img_cur.tobytes()); n+=1
 enc.stdin.close(); enc.wait(); print('frames',n)
