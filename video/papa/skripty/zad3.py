@@ -64,7 +64,7 @@ prev=[None]
 def fgmask(arr):
     m=1-seg.segment(mp.Image(image_format=mp.ImageFormat.SRGB,data=np.ascontiguousarray(arr))).confidence_masks[0].numpy_view()[...,0]
     if prev[0] is not None: m=m*0.7+prev[0]*0.3
-    prev[0]=m; m=m.copy(); top=arr[:420].mean(2)>200; m[:420][top]=1
+    prev[0]=m; m=np.clip((m-0.2)/0.6,0,1); top=arr[:420].mean(2)>200; m[:420][top]=1
     return np.asarray(Image.fromarray((np.clip(m,0,1)*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5)),dtype=np.float32)/255
 def ease_back(p,s=1.6): p-=1; return p*p*((s+1)*p+s)+1
 def star(d,x,y,r,v):
@@ -129,5 +129,5 @@ def behind(img,n,ev):
             else:
                 p=min(1,fi/8); sc=0.82+0.18*ease_back(p); dx=0; dy=0; cx,cy=540,700
             k=al*(1-fg*m)
-            paint(out,tf(S,sc,dx,dy,cx,cy)*k,DARK); paint(out,tf(A,sc,dx,dy,cx,cy)*k,PINK)
+            Aa=tf(A,sc,dx,dy,cx,cy); paint(out,tf(S,sc,dx,dy,cx,cy)*(1-Aa)*k,DARK); paint(out,Aa*k,PINK)
     img.paste(Image.fromarray(np.clip(out,0,255).astype(np.uint8)))
