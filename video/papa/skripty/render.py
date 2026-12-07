@@ -2,7 +2,7 @@ import numpy as np,subprocess,json,sys,math,random
 from PIL import Image,ImageDraw,ImageFilter,ImageChops
 V=sys.argv[1]; D='papa/'
 ZAD=V.endswith('_zad'); V=V.replace('_zad','')
-if ZAD: import zad
+if ZAD: import zad2 as zad
 ev=json.load(open(D+'events.json'))
 W,H=1080,1920
 for e in ev:
