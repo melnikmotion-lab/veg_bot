@@ -1,0 +1,28 @@
+# Мультик «Из дистрикта» (другой аккаунт, 8.12)
+
+Идея Лилы: девочка в образе Китнисс сидит на постсоветской кухне. Свет отключили, она сидит в телефоне. Надпись по тренду: «из какого-то дистрикта». Дальше она встаёт и кланяется, за ней взрывы, надпись «из того, который вас уничтожит». Капитолий — Москва: этой зимой их часто сравнивают.
+
+Образец тренда — https://www.instagram.com/reel/DgCs0xlqteB/ (ещё не разобран: нет кредитов vidIQ). До сборки разобрать его по секундам: музыка, точный текст надписей, где кадр меняется.
+
+## Картинки (генерирует Лила во Flow, со своим фото как образцом)
+
+Во всех трёх одна и та же героиня. Описание героини вставлять каждый раз:
+
+> young woman who looks like the person in the attached photo, light brown (dirty blonde) hair in a side braid, athletic build, not thin, not heavy; dark grey and black fitted hunting outfit with leather details, quiver of arrows
+
+**Кадр 1 — кухня, свет отключили**
+> Detailed cinematic digital illustration, vertical 9:16. [героиня] sits at a small table in a typical post-Soviet kitchen during a power outage at dusk. Only light: the cold glow of her phone screen on her face, and a little blue twilight from the window. Old tiled wall, gas stove with a kettle, floral oilcloth on the table, an old fridge with magnets, lace curtain. A wooden recurve bow leans against the table next to her. She is scrolling her phone, bored. Painterly style, rich detail, moody dark-blue palette.
+
+**Кадр 2 — лицо крупно**
+> Same character, same kitchen, close-up of her face lit by the phone, she looks up from the screen straight at the viewer, calm and determined.
+
+**Кадр 3 — поклон на фоне взрывов**
+> Same character, now standing, holding the bow, she bows slightly forward toward the viewer. Behind her: a burning city at night, explosions with orange glow, smoke columns, falling ash, strong backlight outlining her silhouette. Painterly style, rich detail.
+
+Отдельно — **фон кадра 3 без девочки** (тот же текст без героини): чтобы взрывы двигались за ней.
+
+## Переход (предложение, решает Лила)
+Кадр 1 → телефон гаснет, на секунду темно → кадр 2: лицо → резкий переход по удару музыки → кадр 3. Надпись 1 на кадре 1, надпись 2 — на кадре 3.
+
+## Что делаю я
+Вырезать девочку, плавный переход «стоит → кланяется», фон двигается вглубь, вспышки взрывов, дым и пепел, звук гула, надписи. Настоящие кадры войны не выдумывать.
