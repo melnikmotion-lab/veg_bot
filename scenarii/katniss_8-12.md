@@ -37,3 +37,8 @@
 
 ## Что делаю я
 Вырезать девочку, плавный переход «стоит → кланяется», фон двигается вглубь, вспышки взрывов, дым и пепел, звук гула, надписи. Настоящие кадры войны не выдумывать.
+
+## Стиль (8.12, Лила): старый рисованный Дисней, как «Спящая красавица» (1959)
+Сначала героиня (лист персонажа), потом сцены с ней как образцом. Строка стиля — в начало каждого промпта:
+
+> Classic hand-drawn 2D cel animation style of 1950s Disney, like Sleeping Beauty (1959): clean elegant ink outlines, flat cel colors with minimal soft shading, graceful elongated proportions, delicate facial features, stylized painted backgrounds with fine detail, strong vertical lines and geometric shapes in the manner of Eyvind Earle. Not 3D, not CGI.
