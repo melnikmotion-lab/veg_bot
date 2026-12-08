@@ -1,7 +1,7 @@
 const {chromium}=require('playwright');
 const BG='#E9CED4',D='#74273E';
 const spark=(x,y,s,c)=>`<path d="M${x} ${y-s} Q${x} ${y} ${x+s} ${y} Q${x} ${y} ${x} ${y+s} Q${x} ${y} ${x-s} ${y} Q${x} ${y} ${x} ${y-s}Z" fill="${c}"/>`;
-const sparks=spark(300,330,34,'#fff')+spark(790,300,24,D)+spark(800,760,36,'#fff')+spark(270,770,22,'#fff')+spark(840,520,16,'#fff');
+const sparks=spark(300,330,34,'#fff')+spark(880,250,24,D)+spark(800,760,36,'#fff')+spark(270,770,22,'#fff')+spark(840,520,16,'#fff');
 const lotus=`<g fill="${D}">
 <path d="M540 330 C600 420 610 560 540 680 C470 560 480 420 540 330Z"/>
 <path d="M540 680 C560 560 630 470 720 440 C730 560 660 650 540 680Z"/>
@@ -18,8 +18,10 @@ const flute=`<g transform="translate(0 60)"><g transform="rotate(28 640 400)">
 <rect x="250" y="530" width="580" height="56" rx="28" fill="${D}" stroke="${BG}" stroke-width="14"/>
 ${[430,500,570,640,710].map(x=>`<circle cx="${x}" cy="558" r="11" fill="${BG}"/>`).join('')}
 <rect x="330" y="530" width="16" height="56" fill="${BG}"/></g></g>`;
-const kto=`<text x="540" y="530" text-anchor="middle" dominant-baseline="central" font-family="Liberation Serif" font-weight="bold" font-size="420" fill="${D}">кто?</text>`;
+const kto=`<text x="440" y="510" text-anchor="middle" font-family="Liberation Serif" font-weight="bold" font-size="320" fill="${D}">кто</text>
+<text x="440" y="670" text-anchor="middle" font-family="Caveat" font-weight="600" font-size="190" fill="${D}">такие</text>
+<text x="790" y="650" text-anchor="middle" font-family="Liberation Serif" font-weight="bold" font-size="440" fill="${D}">?</text>`;
 const svg=(icon)=>`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080"><rect width="1080" height="1080" fill="${BG}"/>${sparks}${icon.startsWith('<text')?icon:`<g transform="translate(540 540) scale(1.35) translate(-540 -530)">${icon}</g>`}</svg>`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1080}});
-for(const [n,i] of [['lotos',lotus],['flejta',flute],['kto',kto]]){await p.setContent(`<body style="margin:0">${svg(i)}</body>`);await p.screenshot({path:`krishnaity_${n}.png`});}
+for(const [n,i] of [['lotos',lotus],['flejta',flute],['kto',kto]]){await p.setContent(`<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=block" rel="stylesheet"><body style="margin:0">${svg(i)}</body>`);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(800);await p.screenshot({path:`krishnaity_${n}.png`});}
 await b.close();})();
