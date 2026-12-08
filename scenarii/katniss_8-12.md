@@ -42,3 +42,8 @@
 Сначала героиня (лист персонажа), потом сцены с ней как образцом. Строка стиля — в начало каждого промпта:
 
 > Classic hand-drawn 2D cel animation style of 1950s Disney, like Sleeping Beauty (1959): clean elegant ink outlines, flat cel colors with minimal soft shading, graceful elongated proportions, delicate facial features, stylized painted backgrounds with fine detail, strong vertical lines and geometric shapes in the manner of Eyvind Earle. Not 3D, not CGI.
+
+## Стиль уточнён (8.12, Лила): «идеальное попадание» — картинка «Cersei Lannister» с Pinterest (@the_ai_dreams), katniss_obrazcy/stil_cersei.png
+Тонкий тёплый коричневый контур; заливка в два тона: основной цвет + одна тень с чёткой границей; вытянутое лицо, острый подбородок, миндалевидные глаза с тёмной линией ресниц сверху, высокие острые брови, чёткие губы; волосы — длинные гладкие пряди-ленты с тёмными тенями; фон живописный, мягко размыт. Эту картинку загружать во Flow образцом стиля.
+
+> Classic hand-drawn 2D Disney animation style of the 1950s–1990s: thin warm brown outlines, flat cel coloring with one hard-edged shadow tone, elegant elongated face with a delicate pointed chin, almond-shaped eyes with a dark upper lash line, high sharply arched eyebrows, clearly defined lips, long smooth hair drawn as flowing ribbon-like strands with darker shadow shapes. Soft painted background, slightly blurred. Not 3D, not CGI, not modern flat vector.
