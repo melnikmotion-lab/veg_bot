@@ -19,7 +19,7 @@ const flute=`<g transform="translate(0 60)"><g transform="rotate(28 640 400)">
 ${[430,500,570,640,710].map(x=>`<circle cx="${x}" cy="558" r="11" fill="${BG}"/>`).join('')}
 <rect x="330" y="530" width="16" height="56" fill="${BG}"/></g></g>`;
 const kto=`<text x="440" y="510" text-anchor="middle" font-family="Liberation Serif" font-weight="bold" font-size="320" fill="${D}">кто</text>
-<text x="440" y="670" text-anchor="middle" font-family="Caveat" font-weight="600" font-size="190" fill="${D}">такие</text>
+<text x="440" y="670" text-anchor="middle" font-family="Liberation Serif" font-weight="bold" font-size="140" fill="${D}">такие</text>
 <text x="790" y="650" text-anchor="middle" font-family="Liberation Serif" font-weight="bold" font-size="440" fill="${D}">?</text>`;
 const svg=(icon)=>`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080"><rect width="1080" height="1080" fill="${BG}"/>${sparks}${icon.startsWith('<text')?icon:`<g transform="translate(540 540) scale(1.35) translate(-540 -530)">${icon}</g>`}</svg>`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1080}});
