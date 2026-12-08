@@ -27,10 +27,11 @@ for(const [n,i] of [['lotos',lotus],['flejta',flute],['kto',kto]]){await p.setCo
 t.setAttribute('font-size',300);k.setAttribute('font-size',300);
 let tb=t.getBBox(),kb=k.getBBox();
 const gap=20;k.setAttribute('y',tb.y-gap-(kb.y+kb.height)+0);kb=k.getBBox();
-const H=tb.y+tb.height-kb.y;q.setAttribute('font-size',100);const q0=q.getBBox();q.setAttribute('font-size',100*H/q0.height);let qb=q.getBBox();
-const qx=tb.x+tb.width-qb.width*0.05;q.setAttribute('x',qx-(qb.x-0));qb=q.getBBox();q.setAttribute('y',kb.y-qb.y);qb=q.getBBox();
+const H=tb.y+tb.height-kb.y;q.setAttribute('font-size',100);const q0=q.getBBox();q.setAttribute('font-size',125*H/q0.height);let qb=q.getBBox();
+const SX=0.62;q.setAttribute('y',kb.y+H/2-(qb.y+qb.height/2));qb=q.getBBox();const qx=tb.x+tb.width+20;q.setAttribute('transform',`translate(${qx} 0) scale(${SX} 1) translate(${-qb.x} 0)`);
+const QB={x:qx,y:qb.y,width:qb.width*SX,height:qb.height};
 const kx=tb.x+tb.width/2;k.setAttribute('x',kx);kb=k.getBBox();
-const els=[k,t,q].map(e=>e.getBBox());const xs=els.flatMap(b=>[b.x,b.x+b.width]),ys=els.flatMap(b=>[b.y,b.y+b.height]);
+const els=[k.getBBox(),t.getBBox(),QB];const xs=els.flatMap(b=>[b.x,b.x+b.width]),ys=els.flatMap(b=>[b.y,b.y+b.height]);
 const cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;
 let d=0;for(const b of els)for(const [x,y] of [[b.x,b.y],[b.x+b.width,b.y],[b.x,b.y+b.height],[b.x+b.width,b.y+b.height]])d=Math.max(d,Math.hypot(x-cx,y-cy));
 const sc=565/d;g.setAttribute('transform',`translate(540 540) scale(${sc}) translate(${-cx} ${-cy})`);});await p.waitForTimeout(800);await p.screenshot({path:`krishnaity_${n}.png`});}
