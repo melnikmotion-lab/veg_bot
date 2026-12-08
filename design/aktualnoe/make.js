@@ -18,7 +18,8 @@ const flute=`<g transform="translate(0 60)"><g transform="rotate(28 640 400)">
 <rect x="250" y="530" width="580" height="56" rx="28" fill="${D}" stroke="${BG}" stroke-width="14"/>
 ${[430,500,570,640,710].map(x=>`<circle cx="${x}" cy="558" r="11" fill="${BG}"/>`).join('')}
 <rect x="330" y="530" width="16" height="56" fill="${BG}"/></g></g>`;
-const svg=(icon)=>`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080"><rect width="1080" height="1080" fill="${BG}"/>${sparks}<g transform="translate(540 540) scale(1.35) translate(-540 -530)">${icon}</g></svg>`;
+const kto=`<text x="540" y="530" text-anchor="middle" dominant-baseline="central" font-family="Liberation Serif" font-weight="bold" font-size="420" fill="${D}">кто?</text>`;
+const svg=(icon)=>`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080"><rect width="1080" height="1080" fill="${BG}"/>${sparks}${icon.startsWith('<text')?icon:`<g transform="translate(540 540) scale(1.35) translate(-540 -530)">${icon}</g>`}</svg>`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1080}});
-for(const [n,i] of [['lotos',lotus],['flejta',flute]]){await p.setContent(`<body style="margin:0">${svg(i)}</body>`);await p.screenshot({path:`krishnaity_${n}.png`});}
+for(const [n,i] of [['lotos',lotus],['flejta',flute],['kto',kto]]){await p.setContent(`<body style="margin:0">${svg(i)}</body>`);await p.screenshot({path:`krishnaity_${n}.png`});}
 await b.close();})();
