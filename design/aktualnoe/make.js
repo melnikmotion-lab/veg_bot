@@ -23,5 +23,15 @@ const kto=`<g id="fit"><text id="k" x="0" y="0" text-anchor="middle" font-family
 <text id="q" x="0" y="0" text-anchor="start" font-family="Liberation Serif" font-weight="bold" font-size="100" fill="${D}">?</text></g>`;
 const svg=(icon)=>`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080"><rect width="1080" height="1080" fill="${BG}"/>${icon.startsWith('<g id')?spark(420,190,26,'#fff')+spark(700,900,30,'#fff')+spark(330,880,16,D):sparks}${icon.startsWith('<g id')?icon:`<g transform="translate(540 540) scale(1.35) translate(-540 -530)">${icon}</g>`}</svg>`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1080}});
-for(const [n,i] of [['lotos',lotus],['flejta',flute],['kto',kto]]){await p.setContent(`<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=block" rel="stylesheet"><body style="margin:0">${svg(i)}</body>`);await p.evaluate(()=>document.fonts.ready);if(n==='kto')await p.evaluate(()=>{const k=document.getElementById('k'),t=document.getElementById('t'),q=document.getElementById('q'),g=document.getElementById('fit');const kb=k.getBBox();t.setAttribute('font-size',100*kb.width/t.getBBox().width);let tb=t.getBBox();t.setAttribute('y',kb.y+kb.height-tb.y+5);tb=t.getBBox();const H=tb.y+tb.height-kb.y;q.setAttribute('font-size',100);const qb0=q.getBBox();q.setAttribute('font-size',100*H/qb0.height);let qb=q.getBBox();q.setAttribute('x',kb.x+kb.width+10);q.setAttribute('y',kb.y-qb.y);const B=g.getBBox();const R=500;const s=R/Math.hypot(B.width/2,B.height/2);g.setAttribute('transform',`translate(540 540) scale(${s}) translate(${-(B.x+B.width/2)} ${-(B.y+B.height/2)})`);});await p.waitForTimeout(800);await p.screenshot({path:`krishnaity_${n}.png`});}
+for(const [n,i] of [['lotos',lotus],['flejta',flute],['kto',kto]]){await p.setContent(`<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=block" rel="stylesheet"><body style="margin:0">${svg(i)}</body>`);await p.evaluate(()=>document.fonts.ready);if(n==='kto')await p.evaluate(()=>{const k=document.getElementById('k'),t=document.getElementById('t'),q=document.getElementById('q'),g=document.getElementById('fit');
+t.setAttribute('font-size',300);k.setAttribute('font-size',300);
+let tb=t.getBBox(),kb=k.getBBox();
+const gap=20;k.setAttribute('y',tb.y-gap-(kb.y+kb.height)+0);kb=k.getBBox();
+const H=tb.y+tb.height-kb.y;q.setAttribute('font-size',100);const q0=q.getBBox();q.setAttribute('font-size',100*H/q0.height);let qb=q.getBBox();
+const qx=tb.x+tb.width-qb.width*0.05;q.setAttribute('x',qx-(qb.x-0));qb=q.getBBox();q.setAttribute('y',kb.y-qb.y);qb=q.getBBox();
+const kx=tb.x+tb.width/2;k.setAttribute('x',kx);kb=k.getBBox();
+const els=[k,t,q].map(e=>e.getBBox());const xs=els.flatMap(b=>[b.x,b.x+b.width]),ys=els.flatMap(b=>[b.y,b.y+b.height]);
+const cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;
+let d=0;for(const b of els)for(const [x,y] of [[b.x,b.y],[b.x+b.width,b.y],[b.x,b.y+b.height],[b.x+b.width,b.y+b.height]])d=Math.max(d,Math.hypot(x-cx,y-cy));
+const sc=565/d;g.setAttribute('transform',`translate(540 540) scale(${sc}) translate(${-cx} ${-cy})`);});await p.waitForTimeout(800);await p.screenshot({path:`krishnaity_${n}.png`});}
 await b.close();})();
