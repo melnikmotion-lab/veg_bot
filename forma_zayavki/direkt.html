@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#e9e9ee;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#111;padding:30px;display:flex;gap:30px}
+.col{display:flex;flex-direction:column;align-items:center;gap:14px}
+.cap{font-size:20px;font-weight:700;width:360px;text-align:center}
+.cap small{display:block;font-weight:400;font-size:15px;color:#555;margin-top:4px}
+.ph{width:360px;height:740px;background:#fff;border-radius:36px;border:10px solid #111;overflow:hidden;display:flex;flex-direction:column}
+.bar{height:50px;display:flex;align-items:center;padding:0 14px;gap:10px;border-bottom:1px solid #eee;font-weight:600;font-size:15px}
+.av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7);flex:none}
+.sub{font-size:12px;color:#777;font-weight:400}
+.img{height:360px;background:linear-gradient(160deg,#ffd6e0,#c9b6ff);display:flex;align-items:center;justify-content:center;text-align:center;font-size:26px;font-weight:700;color:#4a2a6a;padding:20px}
+.cta{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#f3f3f6;font-size:15px;font-weight:600;color:#0064e0}
+.txt{padding:10px 14px;font-size:14px;line-height:1.4}
+.chat{flex:1;background:#fff;padding:14px;display:flex;flex-direction:column;gap:10px}
+.in{align-self:flex-start;background:#efefef;border-radius:18px;padding:10px 14px;font-size:15px;line-height:1.35;max-width:270px}
+.out{align-self:flex-end;background:#7b3fe4;color:#fff;border-radius:18px;padding:10px 14px;font-size:15px;max-width:250px}
+.qs{display:flex;flex-direction:column;gap:8px;align-items:flex-end;margin-top:auto}
+.q{border:1.5px solid #7b3fe4;color:#7b3fe4;border-radius:18px;padding:8px 14px;font-size:15px;font-weight:600}
+.inp{height:52px;border-top:1px solid #eee;display:flex;align-items:center;padding:0 14px;color:#999;font-size:15px}
+.note{font-size:12px;color:#999;text-align:center}
+</style></head><body>
+
+<div class="col"><div class="cap">1. Реклама<small>Человек видит рекламу и нажимает на кнопку</small></div>
+<div class="ph">
+ <div class="bar"><div class="av"></div><div>ваш_аккаунт<div class="sub">Реклама</div></div></div>
+ <div class="img">[Картинка или видео<br>рекламы курса]</div>
+ <div class="cta"><span>Отправить сообщение</span><span>›</span></div>
+ <div class="txt"><b>ваш_аккаунт</b> [Текст рекламы]</div>
+</div></div>
+
+<div class="col"><div class="cap">2. Сразу открывается Директ<small>Приветствие и три кнопки-вопроса</small></div>
+<div class="ph">
+ <div class="bar"><div class="av"></div><div>ваш_аккаунт<div class="sub">Instagram</div></div></div>
+ <div class="chat">
+  <div class="in">Здравствуйте! Наш менеджер расскажет вам про курс и ответит на все ваши вопросы. Выберите вопрос ниже или напишите свой.</div>
+  <div class="qs"><div class="q">Что будет на курсе?</div><div class="q">Сколько стоит курс?</div><div class="q">Хочу записаться</div></div>
+ </div>
+ <div class="inp">Сообщение…</div>
+</div></div>
+
+<div class="col"><div class="cap">3. Человек нажал на вопрос<small>Вопрос ушёл менеджеру, менеджер отвечает</small></div>
+<div class="ph">
+ <div class="bar"><div class="av"></div><div>ваш_аккаунт<div class="sub">Instagram</div></div></div>
+ <div class="chat">
+  <div class="in">Здравствуйте! Наш менеджер расскажет вам про курс и ответит на все ваши вопросы. Выберите вопрос ниже или напишите свой.</div>
+  <div class="out">Что будет на курсе?</div>
+  <div class="in">[Ответ менеджера]</div>
+ </div>
+ <div class="inp">Сообщение…</div>
+</div></div>
+
+</body></html>
