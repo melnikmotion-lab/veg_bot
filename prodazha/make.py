@@ -5,7 +5,7 @@ ITEMS = [
         ('Threads', '$300', 'vyst'),
         ('Telegram, чат «Барахолка Батуми»', '$300', 'vyst'),
     ]),
-    ('gitara_mini.jpg', 'Электрогитара Cort KX507MS, 7 струн, веерные лады (multi-scale), звукосниматели Fishman, цвет Star Dust Green; с чехлом Cort. Где лежит — уточнить', [('—', '$450 (≈18 500 ₴)', 'net')]),
+    ('gitara_mini.jpg', 'Электрогитара Cort KX507MS, 7 струн, веерные лады (multi-scale), звукосниматели Fishman, цвет Star Dust Green; с чехлом Cort. Почти новая, играли пару раз — в Батуми', [('—', '$800', 'net')]),
     ('elka_mini.jpg', 'Ёлка искусственная, с подставкой', [
         ('—', '1 000 ₴', 'net'),
     ]),
@@ -123,7 +123,7 @@ tr.prodano td{background:#c8efc4}
 tr.net td{background:#f7c2c2}
 .leg{font-size:12px;margin:0 0 12px}.leg span{display:inline-block;padding:3px 10px;border-radius:4px;margin-right:8px}
 </style></head><body>
-<h1>Что продаём</h1><div class="loc">Экранник Huion — в Батуми. Остальные вещи — в Киеве, Украина</div><div class="d">обновлено 4 декабря 2026</div>
+<h1>Что продаём</h1><div class="loc">Экранник Huion и гитара Cort — в Батуми. Остальные вещи — в Киеве, Украина</div><div class="d">обновлено 4 декабря 2026</div>
 <div class="leg"><span style="background:#f7c2c2">есть, ещё не выставили</span><span style="background:#fff1a8">выставлен</span><span style="background:#c8efc4">продано</span></div>
 <table><tr><th>Фото</th><th>Вещь</th><th>Новая стоит</th><th>Где выставили</th><th>Продаём за</th><th>Статус</th></tr>
 ''' + '\n'.join(rows) + '\n</table>'+PAGE+'</body></html>\n'
