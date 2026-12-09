@@ -103,12 +103,27 @@ PAGE = '''
 '''
 NAMES = {'net': 'не выставлен', 'vyst': 'выставлен', 'prodano': 'продано'}
 
+# Курс НБУ на 9.12.2026: $1 = 45,03 ₴, 1 ₾ = 17,39 ₴, значит $1 ≈ 2,59 ₾
+UAH_PER_USD = 45.03
+GEL_PER_USD = 2.59
+
+def num(x):
+    return f'{round(x):,}'.replace(',', ' ')
+
+def two_currencies(price):
+    """'$20' -> '$20 ≈ 52 ₾'; '1 000 ₴' -> '1 000 ₴ ≈ $22'."""
+    if price.startswith('$'):
+        return f'{price}<br>≈ {num(float(price[1:].replace(" ", "")) * GEL_PER_USD)} ₾'
+    if price.endswith('₴'):
+        return f'{price}<br>≈ ${num(float(price[:-1].replace(" ", "")) / UAH_PER_USD)}'
+    return price
+
 rows = []
 for photo, name, places in ITEMS:
     n = len(places)
     for i, (where, price, st) in enumerate(places):
         head = f'<td rowspan="{n}"><img src="{photo}"></td><td rowspan="{n}">{name}</td><td rowspan="{n}" class="new">{NEW[photo[:-9]]}</td>' if i == 0 else ''
-        rows.append(f'<tr class="{st}">{head}<td>{where}</td><td class="p">{price}</td><td>{NAMES[st]}</td></tr>')
+        rows.append(f'<tr class="{st}">{head}<td>{where}</td><td class="p">{two_currencies(price)}</td><td>{NAMES[st]}</td></tr>')
 
 html = '''<!doctype html><html><head><meta charset="utf-8"><style>
 @page{size:A4 landscape;margin:16mm}
@@ -131,7 +146,7 @@ tr.prodano td{background:#c8efc4}
 tr.net td{background:#f7c2c2}
 .leg{font-size:12px;margin:0 0 12px}.leg span{display:inline-block;padding:3px 10px;border-radius:4px;margin-right:8px}
 </style></head><body>
-<h1>Что продаём</h1><div class="loc">Экранник Huion, гитара Cort, планшет Parblo, закладка и книги Брэдбери и «Шантарам» — в Батуми. Остальные вещи — в Киеве, Украина</div><div class="d">обновлено 9 декабря 2026</div>
+<h1>Что продаём</h1><div class="loc">Экранник Huion, гитара Cort, планшет Parblo, закладка и книги Брэдбери и «Шантарам» — в Батуми. Остальные вещи — в Киеве, Украина</div><div class="d">обновлено 9 декабря 2026 · курс НБУ на 9 декабря: $1 = 45 ₴, $1 ≈ 2,59 ₾</div>
 <div class="leg"><span style="background:#f7c2c2">есть, ещё не выставили</span><span style="background:#fff1a8">выставлен</span><span style="background:#c8efc4">продано</span></div>
 <table><tr><th>Фото</th><th>Вещь</th><th>Новая стоит</th><th>Где выставили</th><th>Продаём за</th><th>Статус</th></tr>
 ''' + '\n'.join(rows) + '\n</table>'+PAGE+'</body></html>\n'
