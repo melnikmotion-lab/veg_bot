@@ -1,0 +1,120 @@
+# Бизнес-бот Марины Смит (DeviAcademy).
+# Подключается к Телеграму Марины: Настройки → Telegram для бизнеса → Чат-боты.
+# Человек из формы присылает «Здравствуйте! Хочу узнать про курс» →
+# бот от имени Марины шлёт приветствие с кнопкой «Сколько стоит курс?» →
+# по кнопке — ответ про цену. Дальше пишет Лила сама.
+import json, os, time, urllib.request, urllib.error
+
+TOKEN = os.environ.get("BOT_TOKEN", "").strip()
+API = f"https://api.telegram.org/bot{TOKEN}/"
+TRIGGER = "узнать про курс"
+SEEN_FILE = os.environ.get("SEEN_FILE", "seen.json")
+
+GREETING = (
+    "Здравствуйте! Меня зовут Лила, я менеджер школы DeviAcademy.\n\n"
+    "Марина Смит, основательница школы, говорит: гороскоп не приговор; "
+    "его не просто можно, а нужно поменять.\n\n"
+    "На курсе она учит, как это делается: как увидеть свою судьбу "
+    "и как изменить её в лучшую сторону.\n\n"
+    "Приходите на курс, всё это у вас получится!"
+)
+BUTTON = "Сколько стоит курс?"
+PRICE = (
+    "Курс стоит всего 45 $ в месяц. Это 2 занятия в неделю: один теоретический "
+    "урок и одна практика. Практиковаться будете на своих же гороскопах.\n\n"
+    "Скоро пришлю вам более детальную информацию 🔮✨"
+)
+
+
+def call(method, **params):
+    req = urllib.request.Request(API + method, data=json.dumps(params).encode(),
+                                 headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=70) as r:
+            return json.load(r).get("result")
+    except urllib.error.HTTPError as e:
+        print(method, e.code, e.read()[:300], flush=True)
+    except Exception as e:
+        print(method, "error", e, flush=True)
+
+
+def load_seen():
+    try:
+        return json.load(open(SEEN_FILE))
+    except Exception:
+        return {"greeted": [], "priced": []}
+
+
+seen = load_seen()
+owners = {}  # business_connection_id -> id владельца (Марины)
+
+
+def save():
+    json.dump(seen, open(SEEN_FILE, "w"))
+
+
+def owner_of(conn_id):
+    if conn_id not in owners:
+        c = call("getBusinessConnection", business_connection_id=conn_id)
+        owners[conn_id] = c["user"]["id"] if c else None
+    return owners[conn_id]
+
+
+def on_business_message(m):
+    conn = m.get("business_connection_id")
+    chat = m["chat"]["id"]
+    if not conn or m.get("from", {}).get("id") == owner_of(conn):
+        return  # пишет сама Марина/Лила — молчим
+    if TRIGGER not in (m.get("text") or "").lower():
+        return
+    if chat in seen["greeted"]:
+        return
+    r = call("sendMessage", business_connection_id=conn, chat_id=chat, text=GREETING,
+             reply_markup={"inline_keyboard": [[{"text": BUTTON, "callback_data": "price"}]]})
+    if r:
+        seen["greeted"].append(chat)
+        save()
+
+
+def on_callback(q):
+    call("answerCallbackQuery", callback_query_id=q["id"])
+    m = q.get("message") or {}
+    conn = m.get("business_connection_id")
+    chat = (m.get("chat") or {}).get("id")
+    if q.get("data") != "price" or not conn or not chat or chat in seen["priced"]:
+        return
+    if call("sendMessage", business_connection_id=conn, chat_id=chat, text=PRICE):
+        seen["priced"].append(chat)
+        save()
+
+
+def main():
+    if not TOKEN:
+        print("Нет BOT_TOKEN — впишите токен в Variables на Railway", flush=True)
+        while True:
+            time.sleep(3600)
+    me = call("getMe")
+    print("Бот запущен:", me and me.get("username"), flush=True)
+    offset = None
+    while True:
+        ups = call("getUpdates", offset=offset, timeout=50,
+                   allowed_updates=["business_connection", "business_message", "callback_query"])
+        for u in ups or []:
+            offset = u["update_id"] + 1
+            try:
+                if "business_connection" in u:
+                    c = u["business_connection"]
+                    owners[c["id"]] = c["user"]["id"]
+                    print("Подключение:", c["user"].get("username"), "включено" if c.get("is_enabled") else "выключено", flush=True)
+                elif "business_message" in u:
+                    on_business_message(u["business_message"])
+                elif "callback_query" in u:
+                    on_callback(u["callback_query"])
+            except Exception as e:
+                print("ошибка", e, flush=True)
+        if ups is None:
+            time.sleep(5)
+
+
+if __name__ == "__main__":
+    main()
