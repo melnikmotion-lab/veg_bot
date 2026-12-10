@@ -89,7 +89,7 @@ def on_callback(q):
 
 
 def main():
-    if not TOKEN:
+    if ":" not in TOKEN:
         print("Нет BOT_TOKEN — впишите токен в Variables на Railway", flush=True)
         while True:
             time.sleep(3600)
