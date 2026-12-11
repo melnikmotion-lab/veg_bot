@@ -62,6 +62,10 @@ def call(method, **params):
         print(method, "error", e, flush=True)
 
 
+# приписка в рекламных ссылках, чтобы человек не менял текст
+NOTE = "Пожалуйста, не меняйте это сообщение, просто отправьте его 🌸"
+
+
 def norm(t):
     # сравниваем без учёта больших букв, знаков и пробелов
     return "".join(ch for ch in (t or "").lower().replace("ё", "е") if ch.isalnum())
@@ -100,6 +104,8 @@ def on_business_message(m):
     if not conn or m.get("from", {}).get("id") == owner_of(conn):
         return  # пишет сама Марина/Лила — молчим
     text = norm(m.get("text"))
+    if text.endswith(norm(NOTE)):  # новые ссылки: просьба не менять текст
+        text = text[:-len(norm(NOTE))]
     for key, c in COURSES.items():
         if text in [norm(t) for t in c["triggers"]]:
             break
