@@ -19,6 +19,8 @@ COURSES = {
             "его не просто можно, а нужно поменять.\n\n"
             "На курсе она учит, как это делается: как увидеть свою судьбу "
             "и как изменить её в лучшую сторону.\n\n"
+            "Отзывы о работе с Мариной можно прочитать здесь 💬\n"
+            "https://t.me/+aRnIA6fRqTthNDVi\n\n"
             "Приходите на курс, всё это у вас получится!"
         ),
         "button": "Сколько стоит курс?",
@@ -93,6 +95,7 @@ def on_business_message(m):
     if mark in seen["greeted"]:
         return
     r = call("sendMessage", business_connection_id=conn, chat_id=chat, text=c["greeting"],
+             link_preview_options={"is_disabled": True},
              reply_markup={"inline_keyboard": [[{"text": c["button"], "callback_data": "price:" + key}]]})
     if r:
         seen["greeted"].append(mark)
