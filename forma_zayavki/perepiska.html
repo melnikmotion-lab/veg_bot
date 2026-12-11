@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Переписка с заявками: астрокурс</title>
+<meta name="claude:search" content="Готовые сообщения для ответа на заявки о курсе ведической астрологии, оформленные как переписка в мессенджере. У каждого сообщения есть кнопка «Скопировать», а в первое можно вписать имя человека. Похоже на чат WhatsApp с зелёными пузырями.">
+<style>
+/* VOICE: тихо, по-деловому, как рабочая шпаргалка менеджера
+   IDEA: настоящий чат мессенджера, где свои сообщения ждут отправки
+   PICTURE: сама переписка — зелёные пузыри и серые подсказки между ними
+   COLOUR and TYPE: обои чата #efeae2, зелёный пузырь #d9fdd3, акцент #1f8a5b; Inter
+   LAYOUT: одна колонка до 560px, шапка чата сверху */
+:root{color-scheme:light dark;--bg:light-dark(#efeae2,#0b141a);--ink:light-dark(#111b21,#e9edef);--out:light-dark(#d9fdd3,#005c4b);--in:light-dark(#fff,#202c33);--mut:light-dark(#667781,#8696a0);--acc:light-dark(#1f8a5b,#25d366);--bar:light-dark(#f0f2f5,#202c33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+.top{position:sticky;top:0;z-index:2;background:var(--bar);padding:12px max(4vw,14px);display:flex;align-items:center;gap:12px;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(#f6a1c0,#e86a9a);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.top h1{font-size:17px;margin:0;font-weight:600}.top p{margin:0;font-size:13px;color:var(--mut)}
+main{max-width:560px;margin:0 auto;padding:18px 12px 60px;display:flex;flex-direction:column;gap:10px}
+.name{background:var(--in);border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.name label{font-size:15px;font-weight:600}
+.name input{flex:1;min-width:140px;font:16px Inter,sans-serif;padding:10px 12px;border:1px solid light-dark(#d1d7db,#3b4a54);border-radius:10px;background:transparent;color:var(--ink)}
+.num{align-self:center;font-size:13px;font-weight:600;color:var(--mut);background:light-dark(#ffffffcc,#182229);padding:4px 12px;border-radius:8px;margin-top:8px}
+.out{align-self:flex-end;max-width:92%;background:var(--out);border-radius:12px 12px 4px 12px;padding:10px 12px 8px;box-shadow:0 1px .5px rgba(0,0,0,.13)}
+.txt{white-space:pre-wrap;overflow-wrap:anywhere}
+.txt a{color:light-dark(#027eb5,#53bdeb)}
+.foot{display:flex;justify-content:flex-end;margin-top:8px}
+.cp{font:600 14px Inter,sans-serif;min-height:40px;padding:8px 16px;border-radius:20px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+.cp:focus-visible{outline:3px solid light-dark(#0b5,#9fe);outline-offset:2px}
+.cp.ok{background:light-dark(#4a5a63,#56656e)}
+.in{align-self:flex-start;max-width:80%;background:var(--in);border-radius:12px 12px 12px 4px;padding:8px 12px;color:var(--mut);font-size:14px;font-style:italic}
+.note{font-size:13px;color:var(--mut);text-align:center;margin:14px 0 0}
+</style></head><body>
+<div class="top"><div class="av">О</div><div><h1>Ответ на заявку</h1><p>курс ведической астрологии</p></div></div>
+<main id="m">
+<div class="name"><label for="nm">Имя человека</label><input id="nm" placeholder="например, Олена" autocomplete="off"></div>
+</main>
+<script>
+{
+const msgs=[
+{n:"Сообщение 1 — первое",t:"Здравствуйте, {имя}! 🌸 Меня зовут Лила, я менеджер школы DeviAcademy. Вы интересовались курсом ведической астрологии.\n\nЕго ведёт Марина Смит, основательница школы. Она в астрологии уже 11 лет 🔮 Марина говорит: гороскоп не приговор; его не просто можно, а нужно поменять ✨\n\nХотите, расскажу подробнее о курсе? 🤍",a:"Здравствуйте, да. Расскажите"},
+{n:"Сообщение 2",t:"Смотрите, курс идёт ступенями, и вы сами выбираете, докуда дойти 🌸\n\n🌱 *Базовый, 4 месяца.* Вы поймёте себя и своих близких: посмотрите гороскоп мужа, детей, мамы, увидите в их жизни повторяющиеся сценарии и поймёте, как их преодолеть. Некоторые ученицы уже после базового курса помогают подругам и родным.\n\n🌳 *Полный, 11 месяцев.* Знания глубже и подробнее. С ними вы сможете консультировать других людей.\n\nКаким вариантом интересуетесь, первым или вторым?",a:"Человек выбирает вариант"},
+{n:"Сообщение 3",t:"💫 Начать можно с одного месяца и посмотреть, по душе ли вам. Учатся все в одной группе. В прошлой группе все, кто пришли на 4 месяца, остались учиться дальше, так как им очень понравилось.\n\nРассказать, сколько стоит курс?",a:"Да"},
+{n:"Сообщение 4",t:"Курс стоит 45 $ в месяц. Это 2 занятия в неделю: один теоретический урок и одна практика. Практиковаться будете на своих же гороскопах.\n\n🌱 Базовый, 4 месяца — 180 $.\n🌳 Полный, 11 месяцев — 450 $.\n\nПлатить можно помесячно или сразу за весь курс. Если решите остановиться, просто не платите за следующий месяц.\n\nХотите почитать отзывы учениц Марины?",a:"Да"},
+{n:"Сообщение 5",t:"Отзывы о работе с Мариной можно почитать здесь 💬\nhttps://t.me/+aRnIA6fRqTthNDVi\n\nОстались ли у вас вопросы о курсе?",a:"Человек отвечает"},
+{n:"Сообщение 6",t:"Чтобы закрепить место, достаточно предоплаты 10 $.\n\nХотите записаться? 🤍",a:"Да → пришлите реквизиты и попросите скриншот после оплаты"}
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nm=document.getElementById('nm');
+try{nm.value=localStorage.getItem('nm')||''}catch(e){}
+const full=(i)=>{const v=nm.value.trim();return msgs[i].t.replace('{имя}',v||'{имя}')};
+const show=s=>esc(s).replace(/\*([^*\n]+)\*/g,'<b>$1</b>').replace(/(https:\/\/\S+)/g,'<a href="$1">$1</a>');
+const m=document.getElementById('m');
+m.insertAdjacentHTML('beforeend',msgs.map((x,i)=>`<div class="num">${x.n}</div><div class="out"><div class="txt" id="t${i}"></div><div class="foot"><button class="cp" data-i="${i}">Скопировать</button></div></div><div class="in">${esc(x.a)}</div>`).join('')+'<p class="note">Звёздочки нужны для Ватсапа: слова между ними он делает жирными.</p>');
+const draw=()=>msgs.forEach((x,i)=>{document.getElementById('t'+i).innerHTML=show(full(i))});
+nm.addEventListener('input',()=>{try{localStorage.setItem('nm',nm.value)}catch(e){}draw()});
+draw();
+const copy=async(t)=>{try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}};
+m.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;const ok=await copy(full(+b.dataset.i));b.textContent=ok?'Скопировано ✓':'Выделите текст вручную';b.classList.toggle('ok',ok);setTimeout(()=>{b.textContent='Скопировать';b.classList.remove('ok')},1800)});
+}
+</script>
+</body></html>
