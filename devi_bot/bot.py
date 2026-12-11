@@ -1,33 +1,59 @@
 # Бизнес-бот Марины Смит (DeviAcademy).
 # Подключается к Телеграму Марины: Настройки → Telegram для бизнеса → Чат-боты.
-# Человек из формы присылает «Здравствуйте! Хочу узнать про курс» →
-# бот от имени Марины шлёт приветствие с кнопкой «Сколько стоит курс?» →
+# Человек из формы присылает «Здравствуйте! Хочу узнать про курс»
+# (или «…про курс «Самоценность»») → бот от имени Марины шлёт приветствие
+# этого курса с кнопкой «Сколько стоит курс?» →
 # по кнопке — ответ про цену. Дальше пишет Лила сама.
 import json, os, time, urllib.request, urllib.error
 
 TOKEN = os.environ.get("BOT_TOKEN", "").strip()
 API = f"https://api.telegram.org/bot{TOKEN}/"
-# бот отвечает только на эти тексты (смайлики, знаки и большие буквы не важны)
-TRIGGERS = ["Здравствуйте! Хочу узнать про курс", "Хочу узнать про курс"]
+# два курса: у каждого свой текст в ссылке, своё приветствие и свой ответ про цену
+# (смайлики, знаки и большие буквы в тексте человека не важны)
+COURSES = {
+    "astro": {
+        "triggers": ["Здравствуйте! Хочу узнать про курс", "Хочу узнать про курс"],
+        "greeting": (
+            "Здравствуйте! Меня зовут Лила, я менеджер школы DeviAcademy.\n\n"
+            "Марина Смит, основательница школы, говорит: гороскоп не приговор; "
+            "его не просто можно, а нужно поменять.\n\n"
+            "На курсе она учит, как это делается: как увидеть свою судьбу "
+            "и как изменить её в лучшую сторону.\n\n"
+            "Приходите на курс, всё это у вас получится!"
+        ),
+        "button": "Сколько стоит курс?",
+        "price": (
+            "Курс стоит всего 45 $ в месяц. Это 2 занятия в неделю: один теоретический "
+            "урок и одна практика. Практиковаться будете на своих же гороскопах.\n\n"
+            "Чтобы начать учиться, достаточно предоплаты 10 $. Внесите её, "
+            "и вы уже можете начать учиться.\n\n"
+            "Скоро пришлю вам более детальную информацию 🔮✨"
+        ),
+    },
+    "sam": {
+        "triggers": ["Здравствуйте! Хочу узнать про курс «Самоценность»",
+                     "Хочу узнать про курс «Самоценность»"],
+        "greeting": (
+            "Здравствуйте! Меня зовут Лила, я менеджер школы DeviAcademy.\n\n"
+            "Вы многое понимаете о себе. Но продолжаете жить по старому сценарию.\n\n"
+            "Курс «Самоценность личности 2.0» ведёт Марина Смит, ведический астролог "
+            "и психолог. Она заранее составляет гороскоп каждой участницы, "
+            "поэтому знать астрологию не нужно.\n\n"
+            "Вы не станете «другим человеком». Вы вернётесь к себе."
+        ),
+        "button": "Сколько стоит курс?",
+        "price": (
+            "Стоимость всего курса 150 $. Платить можно сразу или помесячно: "
+            "по 50 $ три месяца.\n\n"
+            "Курс длится 13 недель. Одна встреча в неделю, от часа до двух; "
+            "на каждой встрече есть и теория, и практика. В подарок вы получаете "
+            "консультацию у Марины по вашему гороскопу.\n\n"
+            "Чтобы закрепить место, достаточно предоплаты 10 $.\n\n"
+            "Скоро пришлю вам более детальную информацию 🔮✨"
+        ),
+    },
+}
 SEEN_FILE = os.environ.get("SEEN_FILE", "seen.json")
-
-GREETING = (
-    "Здравствуйте! Меня зовут Лила, я менеджер школы DeviAcademy.\n\n"
-    "Марина Смит, основательница школы, говорит: гороскоп не приговор; "
-    "его не просто можно, а нужно поменять.\n\n"
-    "На курсе она учит, как это делается: как увидеть свою судьбу "
-    "и как изменить её в лучшую сторону.\n\n"
-    "Приходите на курс, всё это у вас получится!"
-)
-BUTTON = "Сколько стоит курс?"
-PRICE = (
-    "Курс стоит всего 45 $ в месяц. Это 2 занятия в неделю: один теоретический "
-    "урок и одна практика. Практиковаться будете на своих же гороскопах.\n\n"
-    "Чтобы начать учиться, достаточно предоплаты 10 $. Внесите её, "
-    "и вы уже можете начать учиться.\n\n"
-    "Скоро пришлю вам более детальную информацию 🔮✨"
-)
-
 
 def call(method, **params):
     req = urllib.request.Request(API + method, data=json.dumps(params).encode(),
@@ -68,19 +94,29 @@ def owner_of(conn_id):
     return owners[conn_id]
 
 
+def mark_of(key, chat):
+    # астрокурс — просто номер чата (как было), «Самоценность» — с приставкой
+    return chat if key == "astro" else f"{key}:{chat}"
+
+
 def on_business_message(m):
     conn = m.get("business_connection_id")
     chat = m["chat"]["id"]
     if not conn or m.get("from", {}).get("id") == owner_of(conn):
         return  # пишет сама Марина/Лила — молчим
-    if norm(m.get("text")) not in [norm(t) for t in TRIGGERS]:
+    text = norm(m.get("text"))
+    for key, c in COURSES.items():
+        if text in [norm(t) for t in c["triggers"]]:
+            break
+    else:
         return
-    if chat in seen["greeted"]:
+    mark = mark_of(key, chat)
+    if mark in seen["greeted"]:
         return
-    r = call("sendMessage", business_connection_id=conn, chat_id=chat, text=GREETING,
-             reply_markup={"inline_keyboard": [[{"text": BUTTON, "callback_data": "price"}]]})
+    r = call("sendMessage", business_connection_id=conn, chat_id=chat, text=c["greeting"],
+             reply_markup={"inline_keyboard": [[{"text": c["button"], "callback_data": "price:" + key}]]})
     if r:
-        seen["greeted"].append(chat)
+        seen["greeted"].append(mark)
         save()
 
 
@@ -89,10 +125,15 @@ def on_callback(q):
     m = q.get("message") or {}
     conn = m.get("business_connection_id")
     chat = (m.get("chat") or {}).get("id")
-    if q.get("data") != "price" or not conn or not chat or chat in seen["priced"]:
+    data = q.get("data") or ""
+    key = "astro" if data == "price" else data.split(":", 1)[-1]  # "price" — кнопки, отправленные раньше
+    if not data.startswith("price") or key not in COURSES or not conn or not chat:
         return
-    if call("sendMessage", business_connection_id=conn, chat_id=chat, text=PRICE):
-        seen["priced"].append(chat)
+    mark = mark_of(key, chat)
+    if mark in seen["priced"]:
+        return
+    if call("sendMessage", business_connection_id=conn, chat_id=chat, text=COURSES[key]["price"]):
+        seen["priced"].append(mark)
         save()
 
 
