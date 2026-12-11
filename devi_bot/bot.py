@@ -7,7 +7,7 @@ import json, os, time, urllib.request, urllib.error
 
 TOKEN = os.environ.get("BOT_TOKEN", "").strip()
 API = f"https://api.telegram.org/bot{TOKEN}/"
-TRIGGER = "узнать про курс"
+TRIGGER = "Здравствуйте! Хочу узнать про курс"  # бот отвечает только на этот текст
 SEEN_FILE = os.environ.get("SEEN_FILE", "seen.json")
 
 GREETING = (
@@ -40,6 +40,11 @@ def call(method, **params):
         print(method, "error", e, flush=True)
 
 
+def norm(t):
+    # сравниваем без учёта больших букв, знаков и пробелов
+    return "".join(ch for ch in (t or "").lower().replace("ё", "е") if ch.isalnum())
+
+
 def load_seen():
     try:
         return json.load(open(SEEN_FILE))
@@ -67,7 +72,7 @@ def on_business_message(m):
     chat = m["chat"]["id"]
     if not conn or m.get("from", {}).get("id") == owner_of(conn):
         return  # пишет сама Марина/Лила — молчим
-    if TRIGGER not in (m.get("text") or "").lower():
+    if norm(m.get("text")) != norm(TRIGGER):
         return
     if chat in seen["greeted"]:
         return
