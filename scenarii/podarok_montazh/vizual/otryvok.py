@@ -29,7 +29,12 @@ cx,cy,R,pop=540,425,175,24; SPAN=1080; s=2*R/SPAN; P=0
 circ=Image.new('L',(W,H),0); ImageDraw.Draw(circ).ellipse((cx-R,cy-R,cx+R,cy+R),fill=255)
 sh=Image.new('RGBA',(W,H),(60,0,30,0)); sh.putalpha(circ.point(lambda v:90 if v else 0)); g.alpha_composite(sh.filter(ImageFilter.GaussianBlur(30)),(0,18))
 rl=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(rl).ellipse((cx-R-7,cy-R-7,cx+R+7,cy+R+7),outline=(255,255,255,0),width=7)
-BG=sdr2hlg(np.asarray(g.convert('RGB')))
+SHI=np.asarray(sh.filter(ImageFilter.GaussianBlur(30)),np.float32); SHI=np.roll(SHI,18,0); SHA=SHI[...,3:4]/255; SHC=SHI[...,:3]
+BGV=os.environ.get('BGV','neb/bg20.mp4')
+bgp=subprocess.Popen(['ffmpeg','-loglevel','error','-i',BGV,'-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
+def nextbg():
+    a=np.frombuffer(bgp.stdout.read(W*H*3),np.uint8).reshape(H,W,3).astype(np.float32)
+    return sdr2hlg((a*(1-SHA)+SHC*SHA).astype(np.uint8))
 fr=rl.crop((0,cy,W,cy+R+10)); RINGF=layer(fr)
 circA=(np.asarray(circ,np.float32)/255)[...,None]
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32); up=np.clip((cy+R*0.3-yy)/30,0,1)[...,None]  # голова выходит только сверху, края мягкие
@@ -109,10 +114,10 @@ for _ in range(160):
     glit.append(dict(x=gx,y=gy,sp=(glint(random.uniform(4,8)) if random.random()<0.6 else disc(random.uniform(1.5,2.5),0.4))[...,None],ph=random.uniform(0,6.28),w=random.uniform(1.5,4),c=WH))
 stars=[]
 for _ in range(18):
-    sz=random.uniform(6,12); stars.append(dict(x=random.uniform(40,W-40),y=random.uniform(150,1500),sp=glint(sz)[...,None],ph=random.uniform(0,6.28),w=random.uniform(1.2,2.4),c=YEL if random.random()<0.6 else WH))
+    sz=random.uniform(6,12); stars.append(dict(x=random.uniform(40,W-40),y=random.uniform(150,1500),sp=glint(sz)[...,None],ph=random.uniform(0,6.28),w=random.uniform(1.2,2.4),c=WH))
 def snow(cv,t,front):
     if not front:
-        for s_ in glit:
+        for s_ in []:
             k=max(0,math.sin(s_['ph']+t*s_['w']))**3
             if k>0.03: a_=s_['sp']*k; S=a_.shape[0]; over(cv,int(s_['x']-S/2),int(s_['y']-S/2),a_*s_['c'],a_)
         for s_ in stars:
@@ -170,7 +175,7 @@ for i in range(N):
     pa=cv2.GaussianBlur(pa,(0,0),1.0)
     ex=np.minimum(np.arange(fw),fw-1-np.arange(fw)).astype(np.float32); pa=pa*np.clip(ex/12,0,1)[None,:]   # мягко к краю кадра
     scr=np.frombuffer(sc.stdout.read(sw*shh*3),np.uint8).reshape(shh,sw,3)
-    cv=BG.copy(); snow(cv,t,0)
+    cv=nextbg(); snow(cv,t,0)
     h_,w_=fm.shape[:2]; reg=(slice(oy,oy+h_),slice(ox,ox+w_))
     A=np.maximum(circA[reg],pa[...,None]*up[reg])
     cv[reg]=fm*A+cv[reg]*(1-A)
