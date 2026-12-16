@@ -24,8 +24,12 @@ def over(cv,x,y,rgbp,al):
     r=rgbp[y0-y:y1-y,x0-x:x1-x]; a=al[y0-y:y1-y,x0-x:x1-x]
     cv[y0:y1,x0:x1]=r+cv[y0:y1,x0:x1]*(1-a)
 # --- фон (вариант 1)
-g=Image.open('../bl/bg.png').convert('RGB').resize((W,H),Image.LANCZOS)
-g=Image.fromarray(cv2.fastNlMeansDenoisingColored(np.asarray(g),None,4,4,7,21)).convert('RGBA')
+g=Image.open('../bl/bg3.png').convert('RGB').resize((W,H),Image.LANCZOS)
+ga=cv2.fastNlMeansDenoisingColored(np.asarray(g),None,3,3,7,21).astype(np.float32)
+yy_,xx_=np.mgrid[0:H,0:W].astype(np.float32)
+kt=np.clip(1-yy_/950,0,1)[...,None]**1.5*0.55; ga=ga*(1-kt)+np.array([246,178,206],np.float32)*kt   # светлее верх стены
+gl_=np.exp(-((xx_-540)**2+(yy_-470)**2)/(2*330**2))[...,None]; ga=ga+(np.array([255,246,225])-ga)*gl_*0.55   # тёплый свет за кругом
+g=Image.fromarray(np.clip(ga,0,255).astype(np.uint8)).convert('RGBA')
 cx,cy,R,pop=540,425,175,24; SPAN=1230; s=2*R/SPAN; P=90
 circ=Image.new('L',(W,H),0); ImageDraw.Draw(circ).ellipse((cx-R,cy-R,cx+R,cy+R),fill=255)
 sh=Image.new('RGBA',(W,H),(60,0,30,0)); sh.putalpha(circ.point(lambda v:90 if v else 0)); g.alpha_composite(sh.filter(ImageFilter.GaussianBlur(30)),(0,18))
@@ -69,23 +73,47 @@ def star(size):
     im=im.filter(ImageFilter.GaussianBlur(0.8)); g2=Image.new('L',(S,S),0); ImageDraw.Draw(g2).ellipse((c-size*0.35,c-size*0.35,c+size*0.35,c+size*0.35),fill=255)
     return np.maximum(np.asarray(im,np.float32),np.asarray(g2.filter(ImageFilter.GaussianBlur(size*0.25)),np.float32))/255
 WH=sdr2hlg(np.array([[[255,255,255]]],np.uint8))[0,0]; YEL=sdr2hlg(np.array([[[255,238,170]]],np.uint8))[0,0]
-for cnt,kind,rr,bl,al,v,front in [(110,'d',(2,4),0.6,220,40,0),(28,'c',(7,12),0,230,55,0),(40,'d',(8,14),4,120,70,0),(10,'d',(20,34),12,80,110,0),(14,'c',(9,15),0,240,60,1)]:
+def glint(size):
+    S=int(size*5+8); im=Image.new('L',(S,S),0); d=ImageDraw.Draw(im); c=S/2
+    for ang,ln in ((0,2.4),(90,2.4),(45,1.0),(135,1.0)):
+        a_=math.radians(ang); d.line((c-ln*size*math.cos(a_),c-ln*size*math.sin(a_),c+ln*size*math.cos(a_),c+ln*size*math.sin(a_)),fill=150 if ln<2 else 255,width=2)
+    r1=np.asarray(im.filter(ImageFilter.GaussianBlur(0.7)),np.float32)/255
+    # лучи тают к концам
+    yy,xx=np.mgrid[0:S,0:S]; rr_=np.hypot(xx-c,yy-c)/(2.4*size); r1*=np.clip(1-rr_,0,1)**1.5
+    st=np.zeros((S,S),np.float32); s0=star(size); o=(S-s0.shape[0])//2; st[o:o+s0.shape[0],o:o+s0.shape[1]]=s0
+    return np.maximum(r1,st)
+# мелкий снег
+for _ in range(90):
+    sp=disc(random.uniform(1.5,3.2),0.6); sp=(sp*random.uniform(.5,.9))[...,None]
+    flakes.append(dict(k='d',x=random.uniform(0,W),y=random.uniform(0,H),v=random.uniform(30,55),A=random.uniform(10,25),w=random.uniform(.4,.9),ph=random.uniform(0,6.28),sp=sp,f=0))
+# снежинки, кружатся: качаются в стороны, вращаются и переворачиваются
+for cnt,rr,v,front in [(30,(8,14),(45,70),0),(10,(15,22),(70,95),1)]:
     for _ in range(cnt):
-        sp=disc(random.uniform(*rr),bl) if kind=='d' else crystal(random.uniform(*rr))
-        sp=(sp*al*random.uniform(.6,1)/255)[...,None]
-        flakes.append(dict(x=random.uniform(0,W),y=random.uniform(0,H),v=v*random.uniform(.7,1.3),ph=random.uniform(0,6.28),sp=sp,f=front))
+        flakes.append(dict(k='c',x=random.uniform(0,W),y=random.uniform(0,H),v=random.uniform(*v),A=random.uniform(30,70),w=random.uniform(.5,1.0),ph=random.uniform(0,6.28),
+          rot=random.uniform(-90,90),ph2=random.uniform(0,6.28),w2=random.uniform(.8,1.6),sp=crystal(random.uniform(*rr)),al=random.uniform(.75,1),f=front))
+# тёплые огоньки света, медленно плывут
+lights=[]
+for _ in range(12):
+    lights.append(dict(x=random.uniform(0,W),y=random.uniform(0,H),v=random.uniform(12,25),sp=disc(random.uniform(14,30),10)[...,None],ph=random.uniform(0,6.28),w=random.uniform(.6,1.2)))
 stars=[]
-for _ in range(26):
-    sz=random.uniform(6,16); stars.append(dict(x=random.uniform(40,W-40),y=random.uniform(150,1500),sp=star(sz)[...,None],ph=random.uniform(0,6.28),w=random.uniform(1.5,3.0),c=YEL if random.random()<0.6 else WH))
+for _ in range(18):
+    sz=random.uniform(6,12); stars.append(dict(x=random.uniform(40,W-40),y=random.uniform(150,1500),sp=glint(sz)[...,None],ph=random.uniform(0,6.28),w=random.uniform(1.2,2.4),c=YEL if random.random()<0.6 else WH))
 def snow(cv,t,front):
-    for f in flakes:
-        if f['f']!=front: continue
-        S=f['sp'].shape[0]; y=(f['y']+f['v']*t)%(H+S)-S; x=f['x']+12*math.sin(f['ph']+t*0.8)
-        over(cv,int(x-S/2),int(y),f['sp']*WH,f['sp'])
     if not front:
+        for l_ in lights:
+            S=l_['sp'].shape[0]; y=(l_['y']-l_['v']*t)%(H+S)-S; x=l_['x']+20*math.sin(l_['ph']+t*.3)
+            a_=l_['sp']*(0.25+0.15*math.sin(l_['ph']+t*l_['w'])); over(cv,int(x-S/2),int(y),a_*YEL,a_)
         for s_ in stars:
             k=max(0,math.sin(s_['ph']+t*s_['w']))**3
             if k>0.02: a_=s_['sp']*k; S=a_.shape[0]; over(cv,int(s_['x']-S/2),int(s_['y']-S/2),a_*s_['c'],a_)
+    for f in flakes:
+        if f['f']!=front: continue
+        S=f['sp'].shape[0]; y=(f['y']+f['v']*t)%(H+S+40)-S-20; x=f['x']+f['A']*math.sin(f['ph']+t*f['w'])
+        if f['k']=='d': over(cv,int(x-S/2),int(y),f['sp']*WH,f['sp']); continue
+        ang=f['ph']*30+f['rot']*t; sx=0.25+0.75*abs(math.cos(f['ph2']+t*f['w2']))
+        c=S/2; Mx=cv2.getRotationMatrix2D((c,c),ang,1.0); Mx[0]*=sx; Mx[0,2]+=c*(1-sx)
+        sp=cv2.warpAffine(f['sp'],Mx,(S,S),flags=cv2.INTER_LINEAR)[...,None]*f['al']
+        over(cv,int(x-S/2),int(y),sp*WH,sp)
 # --- субтитры
 F='/usr/share/fonts/truetype/inter/Inter-SemiBold.ttf'
 import glob; F=glob.glob('/usr/share/fonts/**/Inter*SemiBold*.[ot]tf',recursive=True)[0]
@@ -93,15 +121,16 @@ PH_=[(162.66,164.52,'это метафорическая колода'),(164.52,
 (167.92,170.6,'тем, что она работает онлайн'),(171.14,172.42,'прямо в телефоне,'),(172.46,173.24,'в любой момент,'),(173.24,174.94,'когда вам стало грустно'),
 (174.94,178.34,'или у вас возник'),(178.34,179.6,'какой-то вопрос,'),(179.6,180.72,'вы можете воспользоваться'),(180.72,182.0,'этой колодой')]
 SY=(cy+R+7+PY)//2-30
-sys.path.insert(0,'../fonts'); from t3d import text3d, font as tfont
+sys.path.insert(0,'../fonts'); from chrome import chrome, font as tfont
+GL=glint(11)[...,None]
 SUB=[]
 for a,e,tx in PH_:
-    sz=50
+    sz=46
     while True:
-        f=tfont('../fonts/Nunito.ttf',sz,'ExtraBold'); tw=ImageDraw.Draw(Image.new('L',(1,1))).textlength(tx,font=f)
+        f=tfont('../fonts/Unbounded.ttf',sz,'Bold'); f._var='Bold'; tw=ImageDraw.Draw(Image.new('L',(1,1))).textlength(tx,font=f)
         if tw<=700: break
         sz-=2
-    L=text3d(tx,f); out=Image.new('RGBA',(W,L.height),(0,0,0,0)); out.alpha_composite(L,((W-L.width)//2,0)); SUB.append((a-T0,e-T0,layer(out)))
+    L=chrome(tx,f); out=Image.new('RGBA',(W,L.height),(0,0,0,0)); out.alpha_composite(L,((W-L.width)//2,0)); SUB.append((a-T0,e-T0,layer(out),tw))
 # --- сегментация
 seg=vision.ImageSegmenter.create_from_options(vision.ImageSegmenterOptions(base_options=BaseOptions(model_asset_path='/tmp/claude-0/s/947371704263/scratchpad/models/multi.tflite'),output_confidence_masks=True))
 fw,fh=round(1080*s),round(1920*s); pp=round(P*s)
@@ -135,8 +164,11 @@ for i in range(N):
             hh=min(shh,H-y0); cv[y0:y0+hh,x0:x0+sw]=sr[:hh]*SM[:hh]+cv[y0:y0+hh,x0:x0+sw]*(1-SM[:hh])
         over(cv,PX,PY+dy,*ISL)
     snow(cv,t,1)
-    for a,e,L in SUB:
-        if a<=t<e: over(cv,0,SY-60,*L)
+    for a,e,L,tw in SUB:
+        if a<=t<e:
+            over(cv,0,SY-50,*L)
+            k=math.sin(min((t-a)/0.6,1)*math.pi)**2
+            if k>0.02: g_=GL*k; S=g_.shape[0]; over(cv,int(W/2+tw/2-14-S/2),int(SY-50+50-4-S/2),g_*WH,g_)
     enc.stdin.write((np.clip(cv,0,1)*65535).astype('<u2').tobytes())
     if i%50==0: print(i,flush=True)
 enc.stdin.close(); enc.wait()
