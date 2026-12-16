@@ -30,7 +30,7 @@ def snow(bg,seed,n=140,col=(255,255,255)):
             d.ellipse((x-r,y-r,x+r,y+r),fill=col+(int(al*random.uniform(.6,1)),))
         bg.alpha_composite(L.filter(ImageFilter.GaussianBlur(bl)))
 SPAN=1230
-def me_circle(bg,cx,cy,R,ring=(255,255,255),pop=36):
+def me_circle(bg,cx,cy,R,ring=(255,255,255),pop=24):
     # кроп: голова у верхнего края, выезжает на pop px
     s=2*R/SPAN; ox=cx-540*s; oy=cy-R-(680-pop/s)*s+ (pop)  # head top(600)->cy-R-pop
     oy=(cy-R-pop)-600*s
