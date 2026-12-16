@@ -14,7 +14,7 @@ def hlg(x):
 LUT=None
 def sdr2hlg(rgb8):
     v=rgb8.astype(np.float32)/255; lin=np.where(v<=0.04045,v/12.92,((v+0.055)/1.055)**2.4)
-    l2=lin@M.T; return hlg(l2*0.2650).astype(np.float32)
+    l2=lin@M.T; return hlg(l2*0.50).astype(np.float32)
 def layer(im):  # PIL RGBA -> (rgb_hlg premult, a)
     a=np.asarray(im,np.uint8); al=a[...,3:4].astype(np.float32)/255
     return sdr2hlg(a[...,:3])*al, al
@@ -27,7 +27,7 @@ def over(cv,x,y,rgbp,al):
 g=Image.open('../bl/bg3.png').convert('RGB').resize((W,H),Image.LANCZOS)
 ga=cv2.fastNlMeansDenoisingColored(np.asarray(g),None,3,3,7,21).astype(np.float32)
 yy_,xx_=np.mgrid[0:H,0:W].astype(np.float32)
-kt=np.clip(1-yy_/950,0,1)[...,None]**1.5*0.55; ga=ga*(1-kt)+np.array([246,178,206],np.float32)*kt   # светлее верх стены
+kt=np.clip(1-yy_/1000,0,1)[...,None]**1.3*0.7; ga=ga*(1-kt)+np.array([250,198,220],np.float32)*kt   # светлее верх стены
 gl_=np.exp(-((xx_-540)**2+(yy_-470)**2)/(2*330**2))[...,None]; ga=ga+(np.array([255,246,225])-ga)*gl_*0.55   # тёплый свет за кругом
 g=Image.fromarray(np.clip(ga,0,255).astype(np.uint8)).convert('RGBA')
 cx,cy,R,pop=540,425,175,24; SPAN=1230; s=2*R/SPAN; P=90
@@ -51,7 +51,15 @@ BODY=layer(body); ISL=layer(isl)
 psh=Image.new('RGBA',(PW+210,PH+200),(0,0,0,0)); t2=Image.new('RGBA',body.size,(0,0,0,0)); t2.putalpha(body.split()[3].point(lambda v:120 if v else 0)); psh.paste(t2,(100,100))
 PSH=layer(psh.filter(ImageFilter.GaussianBlur(35)))
 PX=(W-body.width)//2; PY=700
-cs=Image.new('RGBA',(W,H),(150,60,100,0)); cm=Image.new('L',(W,H),0); ImageDraw.Draw(cm).ellipse((PX+20,PY+PH-25,PX+PW-10,PY+PH+35),fill=110); cs.putalpha(cm.filter(ImageFilter.GaussianBlur(22))); CSH=layer(cs)
+cs=Image.new('RGBA',(W,H),(140,60,95,0)); cm=Image.new('L',(W,H),0); dm=ImageDraw.Draw(cm)
+dm.ellipse((PX-30,PY+PH-40,PX+PW+60,PY+PH+20),fill=60); cm=cm.filter(ImageFilter.GaussianBlur(18))
+cm2=Image.new('L',(W,H),0); ImageDraw.Draw(cm2).ellipse((PX+8,PY+PH-14,PX+PW+2,PY+PH+12),fill=140); cm=Image.fromarray(np.maximum(np.asarray(cm),np.asarray(cm2.filter(ImageFilter.GaussianBlur(7)))))
+cs.putalpha(cm); CSH=layer(cs)
+# снежный холмик у низа телефона: телефон стоит в снегу
+mo=Image.new('RGBA',(W,H),(246,236,242,0)); mm=Image.new('L',(W,H),0); dmm=ImageDraw.Draw(mm)
+for x0,x1,top in [(-60,90,-16),(60,230,-24),(190,330,-14),(300,PW+70,-20)]:
+    dmm.ellipse((PX+x0,PY+PH+top,PX+x1,PY+PH+70),fill=255)
+mo.putalpha(mm.filter(ImageFilter.GaussianBlur(5))); MOUND=layer(mo)
 # --- снег и блёстки
 random.seed(1); flakes=[]
 def disc(rad,bl):
@@ -157,8 +165,7 @@ for i in range(N):
     cv[reg]=fm*A+cv[reg]*(1-A)
     k=ease((t-0.3)/0.6); dy=int((1-k)*1300)
     if k>0:
-        if dy==0: over(cv,0,0,*CSH)
-        over(cv,PX-100,PY-100+24+dy,*PSH); over(cv,PX,PY+dy,*BODY)
+        over(cv,PX,PY+dy,*BODY)
         sr=sdr2hlg(scr); y0=PY+dy+b; x0=PX+b
         if y0<H:
             hh=min(shh,H-y0); cv[y0:y0+hh,x0:x0+sw]=sr[:hh]*SM[:hh]+cv[y0:y0+hh,x0:x0+sw]*(1-SM[:hh])
