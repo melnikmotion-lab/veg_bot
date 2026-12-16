@@ -32,8 +32,7 @@ g=Image.composite(Image.new('RGB',(W,H),(255,240,245)),g,glow).convert('RGBA')
 cx,cy,R,pop=540,425,175,24; SPAN=1230; s=2*R/SPAN; P=90
 circ=Image.new('L',(W,H),0); ImageDraw.Draw(circ).ellipse((cx-R,cy-R,cx+R,cy+R),fill=255)
 sh=Image.new('RGBA',(W,H),(60,0,30,0)); sh.putalpha(circ.point(lambda v:90 if v else 0)); g.alpha_composite(sh.filter(ImageFilter.GaussianBlur(30)),(0,18))
-rl=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(rl).ellipse((cx-R-7,cy-R-7,cx+R+7,cy+R+7),outline=(255,255,255,255),width=7)
-g.alpha_composite(rl)
+rl=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(rl).ellipse((cx-R-7,cy-R-7,cx+R+7,cy+R+7),outline=(255,255,255,0),width=7)
 BG=sdr2hlg(np.asarray(g.convert('RGB')))
 fr=rl.crop((0,cy,W,cy+R+10)); RINGF=layer(fr)
 circA=(np.asarray(circ,np.float32)/255)[...,None]
@@ -107,7 +106,6 @@ for i in range(N):
     h_,w_=fm.shape[:2]; reg=(slice(oy,oy+h_),slice(ox,ox+w_))
     A=np.maximum(circA[reg],pa[...,None]*up[reg])
     cv[reg]=fm*A+cv[reg]*(1-A)
-    over(cv,0,cy,*RINGF)
     k=ease((t-0.3)/0.6); dy=int((1-k)*1300)
     if k>0:
         over(cv,PX-100,PY-100+24+dy,*PSH); over(cv,PX,PY+dy,*BODY)
