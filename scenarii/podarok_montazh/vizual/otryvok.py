@@ -24,13 +24,8 @@ def over(cv,x,y,rgbp,al):
     r=rgbp[y0-y:y1-y,x0-x:x1-x]; a=al[y0-y:y1-y,x0-x:x1-x]
     cv[y0:y1,x0:x1]=r+cv[y0:y1,x0:x1]*(1-a)
 # --- фон (вариант 1)
-g=Image.open('../bl/bg3.png').convert('RGB').resize((W,H),Image.LANCZOS)
-ga=cv2.fastNlMeansDenoisingColored(np.asarray(g),None,3,3,7,21).astype(np.float32)
-yy_,xx_=np.mgrid[0:H,0:W].astype(np.float32)
-kt=np.clip(1-yy_/1000,0,1)[...,None]**1.3*0.7; ga=ga*(1-kt)+np.array([250,198,220],np.float32)*kt   # светлее верх стены
-gl_=np.exp(-((xx_-540)**2+(yy_-470)**2)/(2*330**2))[...,None]; ga=ga+(np.array([255,246,225])-ga)*gl_*0.55   # тёплый свет за кругом
-g=Image.fromarray(np.clip(ga,0,255).astype(np.uint8)).convert('RGBA')
-cx,cy,R,pop=540,425,175,24; SPAN=1230; s=2*R/SPAN; P=90
+g=Image.open('bg2d.png').convert('RGBA')
+cx,cy,R,pop=540,425,175,24; SPAN=1080; s=2*R/SPAN; P=0
 circ=Image.new('L',(W,H),0); ImageDraw.Draw(circ).ellipse((cx-R,cy-R,cx+R,cy+R),fill=255)
 sh=Image.new('RGBA',(W,H),(60,0,30,0)); sh.putalpha(circ.point(lambda v:90 if v else 0)); g.alpha_composite(sh.filter(ImageFilter.GaussianBlur(30)),(0,18))
 rl=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(rl).ellipse((cx-R-7,cy-R-7,cx+R+7,cy+R+7),outline=(255,255,255,0),width=7)
@@ -80,6 +75,7 @@ def star(size):
     d.polygon([(c,c-size),(c+size*0.12,c-size*0.12),(c+size,c),(c+size*0.12,c+size*0.12),(c,c+size),(c-size*0.12,c+size*0.12),(c-size,c),(c-size*0.12,c-size*0.12)],fill=255)
     im=im.filter(ImageFilter.GaussianBlur(0.8)); g2=Image.new('L',(S,S),0); ImageDraw.Draw(g2).ellipse((c-size*0.35,c-size*0.35,c+size*0.35,c+size*0.35),fill=255)
     return np.maximum(np.asarray(im,np.float32),np.asarray(g2.filter(ImageFilter.GaussianBlur(size*0.25)),np.float32))/255
+GOLD=sdr2hlg(np.array([[[255,205,110]]],np.uint8))[0,0]; ROSE=sdr2hlg(np.array([[[200,120,155]]],np.uint8))[0,0]
 WH=sdr2hlg(np.array([[[255,255,255]]],np.uint8))[0,0]; YEL=sdr2hlg(np.array([[[255,238,170]]],np.uint8))[0,0]
 def glint(size):
     S=int(size*5+8); im=Image.new('L',(S,S),0); d=ImageDraw.Draw(im); c=S/2
@@ -90,27 +86,35 @@ def glint(size):
     yy,xx=np.mgrid[0:S,0:S]; rr_=np.hypot(xx-c,yy-c)/(2.4*size); r1*=np.clip(1-rr_,0,1)**1.5
     st=np.zeros((S,S),np.float32); s0=star(size); o=(S-s0.shape[0])//2; st[o:o+s0.shape[0],o:o+s0.shape[1]]=s0
     return np.maximum(r1,st)
+def halo(sp):
+    S=sp.shape[0]; P_=8; big=np.pad(sp,P_); g_=cv2.GaussianBlur(big,(0,0),3.5)
+    return np.clip(np.maximum(big,g_*0.9),0,1)
+GLF=glint(7)
 # мелкий снег
 for _ in range(90):
-    sp=disc(random.uniform(1.5,3.2),0.6); sp=(sp*random.uniform(.5,.9))[...,None]
+    sp=disc(random.uniform(2,3.8),0.6); sp=(sp*random.uniform(.75,1))[...,None]
     flakes.append(dict(k='d',x=random.uniform(0,W),y=random.uniform(0,H),v=random.uniform(30,55),A=random.uniform(10,25),w=random.uniform(.4,.9),ph=random.uniform(0,6.28),sp=sp,f=0))
 # снежинки, кружатся: качаются в стороны, вращаются и переворачиваются
-for cnt,rr,v,front in [(30,(8,14),(45,70),0),(10,(15,22),(70,95),1)]:
+for cnt,rr,v,front in [(26,(11,17),(45,70),0),(14,(18,26),(65,90),0)]:
     for _ in range(cnt):
         flakes.append(dict(k='c',x=random.uniform(0,W),y=random.uniform(0,H),v=random.uniform(*v),A=random.uniform(30,70),w=random.uniform(.5,1.0),ph=random.uniform(0,6.28),
-          rot=random.uniform(-90,90),ph2=random.uniform(0,6.28),w2=random.uniform(.8,1.6),sp=crystal(random.uniform(*rr)),al=random.uniform(.75,1),f=front))
+          rot=random.uniform(-90,90),ph2=random.uniform(0,6.28),w2=random.uniform(.8,1.6),sp=halo(crystal(random.uniform(*rr))),al=1.0,gph=random.uniform(0,6.28),gw=random.uniform(.7,1.4),f=front))
 # тёплые огоньки света, медленно плывут
 lights=[]
 for _ in range(12):
     lights.append(dict(x=random.uniform(0,W),y=random.uniform(0,H),v=random.uniform(12,25),sp=disc(random.uniform(14,30),10)[...,None],ph=random.uniform(0,6.28),w=random.uniform(.6,1.2)))
+TOP=np.load('snowtop.npy'); glit=[]
+for _ in range(160):
+    gx=random.uniform(10,W-10); gy=TOP[int(gx)]+random.uniform(4,170)
+    glit.append(dict(x=gx,y=gy,sp=(glint(random.uniform(4,8)) if random.random()<0.6 else disc(random.uniform(1.5,2.5),0.4))[...,None],ph=random.uniform(0,6.28),w=random.uniform(1.5,4),c=GOLD if random.random()<0.5 else WH))
 stars=[]
 for _ in range(18):
     sz=random.uniform(6,12); stars.append(dict(x=random.uniform(40,W-40),y=random.uniform(150,1500),sp=glint(sz)[...,None],ph=random.uniform(0,6.28),w=random.uniform(1.2,2.4),c=YEL if random.random()<0.6 else WH))
 def snow(cv,t,front):
     if not front:
-        for l_ in lights:
-            S=l_['sp'].shape[0]; y=(l_['y']-l_['v']*t)%(H+S)-S; x=l_['x']+20*math.sin(l_['ph']+t*.3)
-            a_=l_['sp']*(0.25+0.15*math.sin(l_['ph']+t*l_['w'])); over(cv,int(x-S/2),int(y),a_*YEL,a_)
+        for s_ in glit:
+            k=max(0,math.sin(s_['ph']+t*s_['w']))**3
+            if k>0.03: a_=s_['sp']*k; S=a_.shape[0]; over(cv,int(s_['x']-S/2),int(s_['y']-S/2),a_*s_['c'],a_)
         for s_ in stars:
             k=max(0,math.sin(s_['ph']+t*s_['w']))**3
             if k>0.02: a_=s_['sp']*k; S=a_.shape[0]; over(cv,int(s_['x']-S/2),int(s_['y']-S/2),a_*s_['c'],a_)
@@ -121,7 +125,9 @@ def snow(cv,t,front):
         ang=f['ph']*30+f['rot']*t; sx=0.25+0.75*abs(math.cos(f['ph2']+t*f['w2']))
         c=S/2; Mx=cv2.getRotationMatrix2D((c,c),ang,1.0); Mx[0]*=sx; Mx[0,2]+=c*(1-sx)
         sp=cv2.warpAffine(f['sp'],Mx,(S,S),flags=cv2.INTER_LINEAR)[...,None]*f['al']
-        over(cv,int(x-S/2),int(y),sp*WH,sp)
+        sh_=sp*0.3; over(cv,int(x-S/2)+2,int(y)+3,sh_*ROSE,sh_); over(cv,int(x-S/2),int(y),sp*WH,sp)
+        kg=max(0,math.sin(f['gph']+t*f['gw']))**12
+        if kg>0.03: g_=GLF[...,None]*kg; G=g_.shape[0]; over(cv,int(x-G/2),int(y+S/2-G/2),g_*WH,g_)
 # --- субтитры
 F='/usr/share/fonts/truetype/inter/Inter-SemiBold.ttf'
 import glob; F=glob.glob('/usr/share/fonts/**/Inter*SemiBold*.[ot]tf',recursive=True)[0]
@@ -155,13 +161,10 @@ for i in range(N):
     if len(raw)<fw*fh*6: break
     fm=np.frombuffer(raw,np.uint16).reshape(fh,fw,3).astype(np.float32)/65535
     s8=np.ascontiguousarray((np.clip(fm,0,1)*255).astype(np.uint8))
-    m=seg.segment(mp.Image(image_format=mp.ImageFormat.SRGB,data=s8)).confidence_masks[0].numpy_view().squeeze()
-    pa=(1-m); pa=np.clip((pa-0.55)/0.15,0,1).astype(np.float32); pa=cv2.GaussianBlur(pa,(0,0),0.8)
-    fm=np.pad(fm,((0,0),(pp,pp),(0,0)),mode='reflect'); pa=np.pad(pa,((0,0),(pp,pp)))
     scr=np.frombuffer(sc.stdout.read(sw*shh*3),np.uint8).reshape(shh,sw,3)
     cv=BG.copy(); snow(cv,t,0)
     h_,w_=fm.shape[:2]; reg=(slice(oy,oy+h_),slice(ox,ox+w_))
-    A=np.maximum(circA[reg],pa[...,None]*up[reg])
+    A=circA[reg]
     cv[reg]=fm*A+cv[reg]*(1-A)
     k=ease((t-0.3)/0.6); dy=int((1-k)*1300)
     if k>0:
