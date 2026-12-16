@@ -29,9 +29,10 @@ def snow(bg,seed,n=140,col=(255,255,255)):
             x=random.uniform(0,W); y=random.uniform(0,H); r=random.uniform(*rr)
             d.ellipse((x-r,y-r,x+r,y+r),fill=col+(int(al*random.uniform(.6,1)),))
         bg.alpha_composite(L.filter(ImageFilter.GaussianBlur(bl)))
-def me_circle(bg,cx,cy,R,ring=(255,255,255),pop=50):
+SPAN=820
+def me_circle(bg,cx,cy,R,ring=(255,255,255),pop=36):
     # кроп: голова у верхнего края, выезжает на pop px
-    s=2*R/620; ox=cx-(45+310)*s; oy=cy-R-(680-pop/s)*s+ (pop)  # head top(600)->cy-R-pop
+    s=2*R/SPAN; ox=cx-max(355,SPAN/2)*s; oy=cy-R-(680-pop/s)*s+ (pop)  # head top(600)->cy-R-pop
     oy=(cy-R-pop)-600*s
     big=me.resize((int(me.width*s),int(me.height*s)),Image.LANCZOS).convert('RGBA')
     am=alpha.resize(big.size,Image.LANCZOS).point(lambda v:255 if v>160 else 0).filter(ImageFilter.GaussianBlur(1.5))
