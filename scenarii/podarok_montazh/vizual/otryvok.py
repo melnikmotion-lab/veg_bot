@@ -24,11 +24,8 @@ def over(cv,x,y,rgbp,al):
     r=rgbp[y0-y:y1-y,x0-x:x1-x]; a=al[y0-y:y1-y,x0-x:x1-x]
     cv[y0:y1,x0:x1]=r+cv[y0:y1,x0:x1]*(1-a)
 # --- фон (вариант 1)
-g=Image.new('RGB',(W,H)); d=ImageDraw.Draw(g); top=(255,214,226); bot=(244,160,190)
-for y in range(H):
-    t=y/H; d.line((0,y,W,y),fill=tuple(int(top[i]*(1-t)+bot[i]*t) for i in range(3)))
-glow=Image.new('L',(W,H),0); ImageDraw.Draw(glow).ellipse((90,300,990,1500),fill=120); glow=glow.filter(ImageFilter.GaussianBlur(200))
-g=Image.composite(Image.new('RGB',(W,H),(255,240,245)),g,glow).convert('RGBA')
+g=Image.open('../bl/bg.png').convert('RGB').resize((W,H),Image.LANCZOS)
+g=Image.fromarray(cv2.fastNlMeansDenoisingColored(np.asarray(g),None,4,4,7,21)).convert('RGBA')
 cx,cy,R,pop=540,425,175,24; SPAN=1230; s=2*R/SPAN; P=90
 circ=Image.new('L',(W,H),0); ImageDraw.Draw(circ).ellipse((cx-R,cy-R,cx+R,cy+R),fill=255)
 sh=Image.new('RGBA',(W,H),(60,0,30,0)); sh.putalpha(circ.point(lambda v:90 if v else 0)); g.alpha_composite(sh.filter(ImageFilter.GaussianBlur(30)),(0,18))
@@ -50,20 +47,45 @@ BODY=layer(body); ISL=layer(isl)
 psh=Image.new('RGBA',(PW+210,PH+200),(0,0,0,0)); t2=Image.new('RGBA',body.size,(0,0,0,0)); t2.putalpha(body.split()[3].point(lambda v:120 if v else 0)); psh.paste(t2,(100,100))
 PSH=layer(psh.filter(ImageFilter.GaussianBlur(35)))
 PX=(W-body.width)//2; PY=700
-# --- снег
+cs=Image.new('RGBA',(W,H),(150,60,100,0)); cm=Image.new('L',(W,H),0); ImageDraw.Draw(cm).ellipse((PX+20,PY+PH-25,PX+PW-10,PY+PH+35),fill=110); cs.putalpha(cm.filter(ImageFilter.GaussianBlur(22))); CSH=layer(cs)
+# --- снег и блёстки
 random.seed(1); flakes=[]
-for cnt,rr,bl,al,v,front in [(140,(3,6),1,200,40,0),(45,(8,14),4,150,70,0),(12,(20,34),12,90,110,0),(25,(3,6),1,200,45,1)]:
+def disc(rad,bl):
+    S=int(2*rad+4*bl+4); sp=Image.new('L',(S,S),0); ImageDraw.Draw(sp).ellipse((S/2-rad,S/2-rad,S/2+rad,S/2+rad),fill=255)
+    return np.asarray(sp.filter(ImageFilter.GaussianBlur(bl)),np.float32)/255
+def crystal(size):
+    k=4; S=int(size*2.4)*k; im=Image.new('L',(S,S),0); d=ImageDraw.Draw(im); c=S/2; Ln=size*k
+    for j in range(6):
+        a=j*math.pi/3; ex,ey=c+Ln*math.cos(a),c+Ln*math.sin(a); d.line((c,c,ex,ey),fill=255,width=max(k,int(size*k/7)))
+        for q in (0.45,0.7):
+            px,py=c+Ln*q*math.cos(a),c+Ln*q*math.sin(a)
+            for sgn in (-1,1):
+                b2=a+sgn*math.pi/4; d.line((px,py,px+Ln*0.25*math.cos(b2),py+Ln*0.25*math.sin(b2)),fill=255,width=max(k,int(size*k/9)))
+    im=im.resize((S//k,S//k),Image.LANCZOS).filter(ImageFilter.GaussianBlur(0.4))
+    return np.asarray(im,np.float32)/255
+def star(size):
+    S=int(size*2+6); im=Image.new('L',(S,S),0); d=ImageDraw.Draw(im); c=S/2
+    d.polygon([(c,c-size),(c+size*0.12,c-size*0.12),(c+size,c),(c+size*0.12,c+size*0.12),(c,c+size),(c-size*0.12,c+size*0.12),(c-size,c),(c-size*0.12,c-size*0.12)],fill=255)
+    im=im.filter(ImageFilter.GaussianBlur(0.8)); g2=Image.new('L',(S,S),0); ImageDraw.Draw(g2).ellipse((c-size*0.35,c-size*0.35,c+size*0.35,c+size*0.35),fill=255)
+    return np.maximum(np.asarray(im,np.float32),np.asarray(g2.filter(ImageFilter.GaussianBlur(size*0.25)),np.float32))/255
+WH=sdr2hlg(np.array([[[255,255,255]]],np.uint8))[0,0]; YEL=sdr2hlg(np.array([[[255,238,170]]],np.uint8))[0,0]
+for cnt,kind,rr,bl,al,v,front in [(110,'d',(2,4),0.6,220,40,0),(28,'c',(7,12),0,230,55,0),(40,'d',(8,14),4,120,70,0),(10,'d',(20,34),12,80,110,0),(14,'c',(9,15),0,240,60,1)]:
     for _ in range(cnt):
-        rad=random.uniform(*rr); A=al*random.uniform(.6,1)/255; S=int(2*rad+4*bl+4)
-        sp=Image.new('L',(S,S),0); ImageDraw.Draw(sp).ellipse((S/2-rad,S/2-rad,S/2+rad,S/2+rad),fill=255)
-        sp=(np.asarray(sp.filter(ImageFilter.GaussianBlur(bl)),np.float32)/255*A)[...,None]
+        sp=disc(random.uniform(*rr),bl) if kind=='d' else crystal(random.uniform(*rr))
+        sp=(sp*al*random.uniform(.6,1)/255)[...,None]
         flakes.append(dict(x=random.uniform(0,W),y=random.uniform(0,H),v=v*random.uniform(.7,1.3),ph=random.uniform(0,6.28),sp=sp,f=front))
-WH=sdr2hlg(np.array([[[255,255,255]]],np.uint8))[0,0]
+stars=[]
+for _ in range(26):
+    sz=random.uniform(6,16); stars.append(dict(x=random.uniform(40,W-40),y=random.uniform(150,1500),sp=star(sz)[...,None],ph=random.uniform(0,6.28),w=random.uniform(1.5,3.0),c=YEL if random.random()<0.6 else WH))
 def snow(cv,t,front):
     for f in flakes:
         if f['f']!=front: continue
         S=f['sp'].shape[0]; y=(f['y']+f['v']*t)%(H+S)-S; x=f['x']+12*math.sin(f['ph']+t*0.8)
         over(cv,int(x-S/2),int(y),f['sp']*WH,f['sp'])
+    if not front:
+        for s_ in stars:
+            k=max(0,math.sin(s_['ph']+t*s_['w']))**3
+            if k>0.02: a_=s_['sp']*k; S=a_.shape[0]; over(cv,int(s_['x']-S/2),int(s_['y']-S/2),a_*s_['c'],a_)
 # --- субтитры
 F='/usr/share/fonts/truetype/inter/Inter-SemiBold.ttf'
 import glob; F=glob.glob('/usr/share/fonts/**/Inter*SemiBold*.[ot]tf',recursive=True)[0]
@@ -71,17 +93,15 @@ PH_=[(162.66,164.52,'это метафорическая колода'),(164.52,
 (167.92,170.6,'тем, что она работает онлайн'),(171.14,172.42,'прямо в телефоне,'),(172.46,173.24,'в любой момент,'),(173.24,174.94,'когда вам стало грустно'),
 (174.94,178.34,'или у вас возник'),(178.34,179.6,'какой-то вопрос,'),(179.6,180.72,'вы можете воспользоваться'),(180.72,182.0,'этой колодой')]
 SY=(cy+R+7+PY)//2-30
+sys.path.insert(0,'../fonts'); from t3d import text3d, font as tfont
 SUB=[]
 for a,e,tx in PH_:
-    sz=46
+    sz=50
     while True:
-        f=ImageFont.truetype(F,sz); tw=ImageDraw.Draw(Image.new('L',(1,1))).textlength(tx,font=f)
+        f=tfont('../fonts/Nunito.ttf',sz,'ExtraBold'); tw=ImageDraw.Draw(Image.new('L',(1,1))).textlength(tx,font=f)
         if tw<=700: break
         sz-=2
-    lay=Image.new('RGBA',(W,300),(0,0,0,0)); x=(W-tw)/2
-    ImageDraw.Draw(lay).text((x,100),tx,font=f,fill=(0,0,0,255),stroke_width=11,stroke_fill=(0,0,0,255))
-    lay=lay.filter(ImageFilter.GaussianBlur(8)); out=Image.new('RGBA',lay.size,(0,0,0,0)); out.alpha_composite(lay); out.alpha_composite(lay)
-    ImageDraw.Draw(out).text((x,100),tx,font=f,fill='white'); SUB.append((a-T0,e-T0,layer(out)))
+    L=text3d(tx,f); out=Image.new('RGBA',(W,L.height),(0,0,0,0)); out.alpha_composite(L,((W-L.width)//2,0)); SUB.append((a-T0,e-T0,layer(out)))
 # --- сегментация
 seg=vision.ImageSegmenter.create_from_options(vision.ImageSegmenterOptions(base_options=BaseOptions(model_asset_path='/tmp/claude-0/s/947371704263/scratchpad/models/multi.tflite'),output_confidence_masks=True))
 fw,fh=round(1080*s),round(1920*s); pp=round(P*s)
@@ -108,6 +128,7 @@ for i in range(N):
     cv[reg]=fm*A+cv[reg]*(1-A)
     k=ease((t-0.3)/0.6); dy=int((1-k)*1300)
     if k>0:
+        if dy==0: over(cv,0,0,*CSH)
         over(cv,PX-100,PY-100+24+dy,*PSH); over(cv,PX,PY+dy,*BODY)
         sr=sdr2hlg(scr); y0=PY+dy+b; x0=PX+b
         if y0<H:
@@ -115,7 +136,7 @@ for i in range(N):
         over(cv,PX,PY+dy,*ISL)
     snow(cv,t,1)
     for a,e,L in SUB:
-        if a<=t<e: over(cv,0,SY-100,*L)
+        if a<=t<e: over(cv,0,SY-60,*L)
     enc.stdin.write((np.clip(cv,0,1)*65535).astype('<u2').tobytes())
     if i%50==0: print(i,flush=True)
 enc.stdin.close(); enc.wait()
