@@ -1,0 +1,123 @@
+import sys, subprocess, numpy as np, random, math, cv2
+sys.path.insert(0,'../viz')
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+import mediapipe as mp
+from mediapipe.tasks.python import vision, BaseOptions
+import os
+W,H=1080,1920; FPS=25; T0=162.4; DUR=float(os.environ.get('DUR','19.6')); N=int(DUR*FPS)
+SRC='../IMG_4474.MOV'; SCR='../ScreenRecording_12-16-2026 13-51-43_1.MP4'; S0=148
+# --- SDR -> HLG (bt2020), белый SDR = 75% HLG
+M=np.array([[0.6274,0.3293,0.0433],[0.0691,0.9195,0.0114],[0.0164,0.0880,0.8956]],np.float32)
+def hlg(x):
+    a,b,c=0.17883277,0.28466892,0.55991073
+    x=np.maximum(x,0); return np.where(x<=1/12,np.sqrt(3*x),a*np.log(np.maximum(12*x-b,1e-6))+c)
+LUT=None
+def sdr2hlg(rgb8):
+    v=rgb8.astype(np.float32)/255; lin=np.where(v<=0.04045,v/12.92,((v+0.055)/1.055)**2.4)
+    l2=lin@M.T; return hlg(l2*0.2650).astype(np.float32)
+def layer(im):  # PIL RGBA -> (rgb_hlg premult, a)
+    a=np.asarray(im,np.uint8); al=a[...,3:4].astype(np.float32)/255
+    return sdr2hlg(a[...,:3])*al, al
+def over(cv,x,y,rgbp,al):
+    h,w=al.shape[:2]; x0,y0=max(x,0),max(y,0); x1,y1=min(x+w,W),min(y+h,H)
+    if x1<=x0 or y1<=y0: return
+    r=rgbp[y0-y:y1-y,x0-x:x1-x]; a=al[y0-y:y1-y,x0-x:x1-x]
+    cv[y0:y1,x0:x1]=r+cv[y0:y1,x0:x1]*(1-a)
+# --- фон (вариант 1)
+g=Image.new('RGB',(W,H)); d=ImageDraw.Draw(g); top=(255,214,226); bot=(244,160,190)
+for y in range(H):
+    t=y/H; d.line((0,y,W,y),fill=tuple(int(top[i]*(1-t)+bot[i]*t) for i in range(3)))
+glow=Image.new('L',(W,H),0); ImageDraw.Draw(glow).ellipse((90,300,990,1500),fill=120); glow=glow.filter(ImageFilter.GaussianBlur(200))
+g=Image.composite(Image.new('RGB',(W,H),(255,240,245)),g,glow).convert('RGBA')
+cx,cy,R,pop=540,425,175,24; SPAN=1230; s=2*R/SPAN; P=90
+circ=Image.new('L',(W,H),0); ImageDraw.Draw(circ).ellipse((cx-R,cy-R,cx+R,cy+R),fill=255)
+sh=Image.new('RGBA',(W,H),(60,0,30,0)); sh.putalpha(circ.point(lambda v:90 if v else 0)); g.alpha_composite(sh.filter(ImageFilter.GaussianBlur(30)),(0,18))
+rl=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(rl).ellipse((cx-R-7,cy-R-7,cx+R+7,cy+R+7),outline=(255,255,255,255),width=7)
+g.alpha_composite(rl)
+BG=sdr2hlg(np.asarray(g.convert('RGB')))
+fr=rl.crop((0,cy,W,cy+R+10)); RINGF=layer(fr)
+circA=(np.asarray(circ,np.float32)/255)[...,None]
+up=np.zeros((H,W,1),np.float32); up[cy-R-pop-40:cy,cx-R:cx+R]=1
+# --- телефон
+pw=390; sw=pw; shh=int(sw*2532/1170); b=int(pw*0.045); r=int(pw*0.16); PW,PH=sw+2*b,shh+2*b
+body=Image.new('RGBA',(PW+10,PH),(0,0,0,0)); d=ImageDraw.Draw(body)
+d.rounded_rectangle((PW-4,int(PH*.22),PW+6,int(PH*.33)),4,fill=(40,40,44))
+d.rounded_rectangle((0,0,PW-1,PH-1),r,fill=(28,28,30)); d.rounded_rectangle((3,3,PW-4,PH-4),r-3,outline=(95,95,100),width=3)
+smask=Image.new('L',(sw,shh),0); ImageDraw.Draw(smask).rounded_rectangle((0,0,sw-1,shh-1),r-b,fill=255)
+SM=(np.asarray(smask,np.float32)/255)[...,None]
+isl=Image.new('RGBA',(PW+10,PH),(0,0,0,0)); iw=int(sw*0.3); ih=int(sw*0.085)
+ImageDraw.Draw(isl).rounded_rectangle((b+sw//2-iw//2,b+int(sw*0.03),b+sw//2+iw//2,b+int(sw*0.03)+ih),ih//2,fill=(0,0,0))
+BODY=layer(body); ISL=layer(isl)
+psh=Image.new('RGBA',(PW+210,PH+200),(0,0,0,0)); t2=Image.new('RGBA',body.size,(0,0,0,0)); t2.putalpha(body.split()[3].point(lambda v:120 if v else 0)); psh.paste(t2,(100,100))
+PSH=layer(psh.filter(ImageFilter.GaussianBlur(35)))
+PX=(W-body.width)//2; PY=700
+# --- снег
+random.seed(1); flakes=[]
+for cnt,rr,bl,al,v,front in [(140,(3,6),1,200,40,0),(45,(8,14),4,150,70,0),(12,(20,34),12,90,110,0),(25,(3,6),1,200,45,1)]:
+    for _ in range(cnt):
+        rad=random.uniform(*rr); A=al*random.uniform(.6,1)/255; S=int(2*rad+4*bl+4)
+        sp=Image.new('L',(S,S),0); ImageDraw.Draw(sp).ellipse((S/2-rad,S/2-rad,S/2+rad,S/2+rad),fill=255)
+        sp=(np.asarray(sp.filter(ImageFilter.GaussianBlur(bl)),np.float32)/255*A)[...,None]
+        flakes.append(dict(x=random.uniform(0,W),y=random.uniform(0,H),v=v*random.uniform(.7,1.3),ph=random.uniform(0,6.28),sp=sp,f=front))
+WH=sdr2hlg(np.array([[[255,255,255]]],np.uint8))[0,0]
+def snow(cv,t,front):
+    for f in flakes:
+        if f['f']!=front: continue
+        S=f['sp'].shape[0]; y=(f['y']+f['v']*t)%(H+S)-S; x=f['x']+12*math.sin(f['ph']+t*0.8)
+        over(cv,int(x-S/2),int(y),f['sp']*WH,f['sp'])
+# --- субтитры
+F='/usr/share/fonts/truetype/inter/Inter-SemiBold.ttf'
+import glob; F=glob.glob('/usr/share/fonts/**/Inter*SemiBold*.[ot]tf',recursive=True)[0]
+PH_=[(162.66,164.52,'это метафорическая колода'),(164.52,166.18,'отличается от всех'),(166.18,166.92,'существующих'),(166.92,167.92,'метафорических колод'),
+(167.92,170.6,'тем, что она работает онлайн'),(171.14,172.42,'прямо в телефоне,'),(172.46,173.24,'в любой момент,'),(173.24,174.94,'когда вам стало грустно'),
+(174.94,178.34,'или у вас возник'),(178.34,179.6,'какой-то вопрос,'),(179.6,180.72,'вы можете воспользоваться'),(180.72,182.0,'этой колодой')]
+SY=(cy+R+7+PY)//2-30
+SUB=[]
+for a,e,tx in PH_:
+    sz=46
+    while True:
+        f=ImageFont.truetype(F,sz); tw=ImageDraw.Draw(Image.new('L',(1,1))).textlength(tx,font=f)
+        if tw<=700: break
+        sz-=2
+    lay=Image.new('RGBA',(W,300),(0,0,0,0)); x=(W-tw)/2
+    ImageDraw.Draw(lay).text((x,100),tx,font=f,fill=(0,0,0,255),stroke_width=11,stroke_fill=(0,0,0,255))
+    lay=lay.filter(ImageFilter.GaussianBlur(8)); out=Image.new('RGBA',lay.size,(0,0,0,0)); out.alpha_composite(lay); out.alpha_composite(lay)
+    ImageDraw.Draw(out).text((x,100),tx,font=f,fill='white'); SUB.append((a-T0,e-T0,layer(out)))
+# --- сегментация
+seg=vision.ImageSegmenter.create_from_options(vision.ImageSegmenterOptions(base_options=BaseOptions(model_asset_path='/tmp/claude-0/s/947371704263/scratchpad/models/multi.tflite'),output_confidence_masks=True))
+fw,fh=round(1080*s),round(1920*s); pp=round(P*s)
+ox=int(round(cx-540*s-pp)); oy=int(round((cy-R-pop)-600*s))
+me=subprocess.Popen(['ffmpeg','-nostdin','-v','error','-ss',str(T0),'-t',str(DUR),'-i',SRC,'-vf',f'scale={fw}:{fh}:flags=lanczos:in_color_matrix=bt2020:in_range=tv,format=rgb48le','-f','rawvideo','-'],stdout=subprocess.PIPE)
+sc=subprocess.Popen(['ffmpeg','-nostdin','-v','error','-ss',str(S0),'-t',str(DUR),'-i',SCR,'-vf',f'fps={FPS},scale={sw}:{shh}:flags=lanczos,format=rgb24','-f','rawvideo','-'],stdout=subprocess.PIPE)
+enc=subprocess.Popen(['ffmpeg','-nostdin','-v','error','-y','-f','rawvideo','-pix_fmt','rgb48le','-s',f'{W}x{H}','-r',str(FPS),'-i','-',
+ '-vf','scale=out_color_matrix=bt2020:out_range=tv,format=yuv420p10le','-c:v','libx265','-preset','fast','-crf','18','-tag:v','hvc1',
+ '-x265-params','colorprim=bt2020:transfer=arib-std-b67:colormatrix=bt2020nc:range=limited','-color_primaries','bt2020','-color_trc','arib-std-b67','-colorspace','bt2020nc','v.mp4'],stdin=subprocess.PIPE)
+def ease(u): u=min(max(u,0),1); return 1-(1-u)**3
+for i in range(N):
+    t=i/FPS
+    raw=me.stdout.read(fw*fh*6); 
+    if len(raw)<fw*fh*6: break
+    fm=np.frombuffer(raw,np.uint16).reshape(fh,fw,3).astype(np.float32)/65535
+    s8=np.ascontiguousarray((np.clip(fm,0,1)*255).astype(np.uint8))
+    m=seg.segment(mp.Image(image_format=mp.ImageFormat.SRGB,data=s8)).confidence_masks[0].numpy_view().squeeze()
+    pa=(1-m); pa=np.clip((pa-0.55)/0.15,0,1).astype(np.float32); pa=cv2.GaussianBlur(pa,(0,0),0.8)
+    fm=np.pad(fm,((0,0),(pp,pp),(0,0)),mode='reflect'); pa=np.pad(pa,((0,0),(pp,pp)))
+    scr=np.frombuffer(sc.stdout.read(sw*shh*3),np.uint8).reshape(shh,sw,3)
+    cv=BG.copy(); snow(cv,t,0)
+    h_,w_=fm.shape[:2]; reg=(slice(oy,oy+h_),slice(ox,ox+w_))
+    A=np.maximum(circA[reg],pa[...,None]*up[reg])
+    cv[reg]=fm*A+cv[reg]*(1-A)
+    over(cv,0,cy,*RINGF)
+    k=ease((t-0.3)/0.6); dy=int((1-k)*1300)
+    if k>0:
+        over(cv,PX-100,PY-100+24+dy,*PSH); over(cv,PX,PY+dy,*BODY)
+        sr=sdr2hlg(scr); y0=PY+dy+b; x0=PX+b
+        if y0<H:
+            hh=min(shh,H-y0); cv[y0:y0+hh,x0:x0+sw]=sr[:hh]*SM[:hh]+cv[y0:y0+hh,x0:x0+sw]*(1-SM[:hh])
+        over(cv,PX,PY+dy,*ISL)
+    snow(cv,t,1)
+    for a,e,L in SUB:
+        if a<=t<e: over(cv,0,SY-100,*L)
+    enc.stdin.write((np.clip(cv,0,1)*65535).astype('<u2').tobytes())
+    if i%50==0: print(i,flush=True)
+enc.stdin.close(); enc.wait()
