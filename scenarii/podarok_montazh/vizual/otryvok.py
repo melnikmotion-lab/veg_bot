@@ -106,7 +106,7 @@ for _ in range(12):
 TOP=np.load('snowtop.npy'); glit=[]
 for _ in range(160):
     gx=random.uniform(10,W-10); gy=TOP[int(gx)]+random.uniform(4,170)
-    glit.append(dict(x=gx,y=gy,sp=(glint(random.uniform(4,8)) if random.random()<0.6 else disc(random.uniform(1.5,2.5),0.4))[...,None],ph=random.uniform(0,6.28),w=random.uniform(1.5,4),c=GOLD if random.random()<0.5 else WH))
+    glit.append(dict(x=gx,y=gy,sp=(glint(random.uniform(4,8)) if random.random()<0.6 else disc(random.uniform(1.5,2.5),0.4))[...,None],ph=random.uniform(0,6.28),w=random.uniform(1.5,4),c=WH))
 stars=[]
 for _ in range(18):
     sz=random.uniform(6,12); stars.append(dict(x=random.uniform(40,W-40),y=random.uniform(150,1500),sp=glint(sz)[...,None],ph=random.uniform(0,6.28),w=random.uniform(1.2,2.4),c=YEL if random.random()<0.6 else WH))
@@ -161,8 +161,8 @@ for i in range(N):
     if len(raw)<fw*fh*6: break
     fm=np.frombuffer(raw,np.uint16).reshape(fh,fw,3).astype(np.float32)/65535
     s8=np.ascontiguousarray((np.clip(fm,0,1)*255).astype(np.uint8))
-    m=seg.segment(mp.Image(image_format=mp.ImageFormat.SRGB,data=s8)).confidence_masks[0].numpy_view().squeeze()
-    pa=(1-m).astype(np.float32)
+    cm=seg.segment(mp.Image(image_format=mp.ImageFormat.SRGB,data=s8)).confidence_masks
+    pa=(cm[1].numpy_view().squeeze()+cm[3].numpy_view().squeeze()).astype(np.float32)   # только волосы и лицо: руки и дверь остаются в круге
     PM=pa if i==0 else PM*0.35+pa*0.65          # сглаживание между кадрами — против ряби
     pa=np.clip((PM-0.35)/0.12,0,1)
     n_,lab,st_,_=cv2.connectedComponentsWithStats((pa>0.5).astype(np.uint8),8)
