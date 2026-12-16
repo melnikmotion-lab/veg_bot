@@ -32,7 +32,7 @@ rl=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(rl).ellipse((cx-R-7,cy-R-7,
 BG=sdr2hlg(np.asarray(g.convert('RGB')))
 fr=rl.crop((0,cy,W,cy+R+10)); RINGF=layer(fr)
 circA=(np.asarray(circ,np.float32)/255)[...,None]
-up=np.zeros((H,W,1),np.float32); up[cy-R-pop-40:cy,cx-R:cx+R]=1
+yy,xx=np.mgrid[0:H,0:W].astype(np.float32); up=np.clip((cy-yy)/120,0,1)[...,None]  # голова выходит только сверху, края мягкие
 # --- телефон
 pw=390; sw=pw; shh=int(sw*2532/1170); b=int(pw*0.045); r=int(pw*0.16); PW,PH=sw+2*b,shh+2*b
 body=Image.new('RGBA',(PW+10,PH),(0,0,0,0)); d=ImageDraw.Draw(body)
@@ -161,10 +161,15 @@ for i in range(N):
     if len(raw)<fw*fh*6: break
     fm=np.frombuffer(raw,np.uint16).reshape(fh,fw,3).astype(np.float32)/65535
     s8=np.ascontiguousarray((np.clip(fm,0,1)*255).astype(np.uint8))
+    m=seg.segment(mp.Image(image_format=mp.ImageFormat.SRGB,data=s8)).confidence_masks[0].numpy_view().squeeze()
+    pa=(1-m).astype(np.float32)
+    PM=pa if i==0 else PM*0.6+pa*0.4          # сглаживание между кадрами — против ряби
+    pa=np.clip((PM-0.5)/0.3,0,1); pa=cv2.GaussianBlur(pa,(0,0),1.6)
+    ex=np.minimum(np.arange(fw),fw-1-np.arange(fw)).astype(np.float32); pa=pa*np.clip(ex/80,0,1)[None,:]   # мягко к краю кадра
     scr=np.frombuffer(sc.stdout.read(sw*shh*3),np.uint8).reshape(shh,sw,3)
     cv=BG.copy(); snow(cv,t,0)
     h_,w_=fm.shape[:2]; reg=(slice(oy,oy+h_),slice(ox,ox+w_))
-    A=circA[reg]
+    A=np.maximum(circA[reg],pa[...,None]*up[reg])
     cv[reg]=fm*A+cv[reg]*(1-A)
     k=ease((t-0.3)/0.6); dy=int((1-k)*1300)
     if k>0:
