@@ -29,13 +29,16 @@ def snow(bg,seed,n=140,col=(255,255,255)):
             x=random.uniform(0,W); y=random.uniform(0,H); r=random.uniform(*rr)
             d.ellipse((x-r,y-r,x+r,y+r),fill=col+(int(al*random.uniform(.6,1)),))
         bg.alpha_composite(L.filter(ImageFilter.GaussianBlur(bl)))
-SPAN=820
+SPAN=1230
 def me_circle(bg,cx,cy,R,ring=(255,255,255),pop=36):
     # кроп: голова у верхнего края, выезжает на pop px
-    s=2*R/SPAN; ox=cx-max(355,SPAN/2)*s; oy=cy-R-(680-pop/s)*s+ (pop)  # head top(600)->cy-R-pop
+    s=2*R/SPAN; ox=cx-540*s; oy=cy-R-(680-pop/s)*s+ (pop)  # head top(600)->cy-R-pop
     oy=(cy-R-pop)-600*s
-    big=me.resize((int(me.width*s),int(me.height*s)),Image.LANCZOS).convert('RGBA')
-    am=alpha.resize(big.size,Image.LANCZOS).point(lambda v:255 if v>160 else 0).filter(ImageFilter.GaussianBlur(1.5))
+    P=90; mp=Image.new('RGB',(me.width+2*P,me.height)); mp.paste(me,(P,0))
+    mp.paste(me.crop((0,0,P,me.height)).transpose(Image.FLIP_LEFT_RIGHT),(0,0)); mp.paste(me.crop((me.width-P,0,me.width,me.height)).transpose(Image.FLIP_LEFT_RIGHT),(me.width+P,0))
+    ap=Image.new('L',mp.size,0); ap.paste(alpha,(P,0)); ox-=P*s
+    big=mp.resize((int(mp.width*s),int(mp.height*s)),Image.LANCZOS).convert('RGBA')
+    am=ap.resize(big.size,Image.LANCZOS).point(lambda v:255 if v>160 else 0).filter(ImageFilter.GaussianBlur(1.5))
     full=Image.new('RGBA',(W,H),(0,0,0,0)); full.alpha_composite(big,(int(ox),int(oy)))
     fa=Image.new('L',(W,H),0); fa.paste(am,(int(ox),int(oy)))
     circ=Image.new('L',(W,H),0); ImageDraw.Draw(circ).ellipse((cx-R,cy-R,cx+R,cy+R),fill=255)
