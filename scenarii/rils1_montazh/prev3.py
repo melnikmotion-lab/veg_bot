@@ -2,16 +2,17 @@ import os
 src=open('prev.py').read().split("out=P+")[0]
 exec(src)
 FF=P+'fonts/FiraSansCondensed-ExtraBold.ttf'
-PINKF=np.float32([247,112,200]); GLOWC=np.float32([255,196,226])
+PINKF=np.float32([255,140,196]); GLOWC=np.float32([255,182,222])
 def neon(cv,lines,cy=1430,size=118):
     f=ImageFont.truetype(FF,size); lh=int(size*1.05)
     L=Image.new('L',(W,H),0); d=ImageDraw.Draw(L)
     y0=cy-(len(lines)-1)*lh/2
     for i,s in enumerate(lines): d.text((W/2,y0+i*lh),s,font=f,fill=255,anchor='mm')
     a=np.asarray(L,np.float32)/255
-    st=cv2.GaussianBlur(cv2.dilate(a,np.ones((17,17))),(0,0),3.5)           # белая обводка-свечение
-    g=np.clip(cv2.GaussianBlur(cv2.dilate(a,np.ones((111,111))),(0,0),95)*2.6,0,1)*0.85   # широкое розовое сияние
-    cv[:]=cv*(1-g[...,None])+GLOWC*g[...,None]
+    st=cv2.GaussianBlur(cv2.dilate(a,np.ones((29,29))),(0,0),5)           # белая обводка-свечение
+    h=cv2.GaussianBlur(cv2.dilate(a,np.ones((61,61))),(0,0),120); h=h/max(h.max(),1e-6)
+    g=(h**0.65*0.92)[...,None]                                                 # воздушный ореол без плотной середины
+    cv[:]=cv*(1-g)+GLOWC*g
     st=np.clip(st*1.4,0,1); cv[:]=cv*(1-st[...,None])+255*st[...,None]
     cv[:]=cv*(1-a[...,None])+PINKF*a[...,None]
 def title(cv,t): pass
