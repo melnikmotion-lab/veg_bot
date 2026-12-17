@@ -12,11 +12,25 @@ def load(fn,w):
     h=int(a.shape[0]*w/a.shape[1]); a=cv2.resize(a,(w,h),interpolation=cv2.INTER_AREA)
     return a[...,2::-1].copy(),a[...,3]/255
 cr,ca=load('shtory.png',W); cr,ca=cr[:H],ca[:H]
-pr,pa=load(POD+'.png',768)
+TOPK=float(os.environ.get('TOPK','1'))
+if TOPK!=1:
+    Y0=340; yo=np.arange(H,dtype=np.float32); y1=Y0*TOPK
+    ys=np.where(yo<y1, yo/TOPK, Y0+(yo-y1)*(H-Y0)/(H-y1)).astype(np.float32)
+    mx,my=np.meshgrid(np.arange(W,dtype=np.float32),ys)
+    cr=cv2.remap(cr,mx,my,cv2.INTER_AREA if False else cv2.INTER_LINEAR); ca=cv2.remap(ca,mx,my,cv2.INTER_LINEAR)
+pr,pa=load((POD if POD in ('pod2','pod3') else 'pod3')+'.png',768)
 ys,xs=np.where(pa>0.5); y0,y1,x0,x1=ys.min(),ys.max(),xs.min(),xs.max()
 pr,pa=pr[y0-20:y1+30,x0-20:x1+20],pa[y0-20:y1+30,x0-20:x1+20]
 s=float(os.environ.get('PODW','600'))/pr.shape[1]; pr=cv2.resize(pr,None,fx=s,fy=s,interpolation=cv2.INTER_AREA); pa=cv2.resize(pa,None,fx=s,fy=s,interpolation=cv2.INTER_AREA)
 PX_=(W-pr.shape[1])//2+int(os.environ.get('PODX','0')); PY_=H-pr.shape[0]-int(os.environ.get('PODB','10'))
+def grp(fn,w,flip=False):
+    r,a=load(fn,768); ys,xs=np.where(a>0.5); r,a=r[ys.min()-10:ys.max()+15,xs.min()-10:xs.max()+10],a[ys.min()-10:ys.max()+15,xs.min()-10:xs.max()+10]
+    if flip: r,a=r[:,::-1].copy(),a[:,::-1].copy()
+    k=w/r.shape[1]; return cv2.resize(r,None,fx=k,fy=k,interpolation=cv2.INTER_AREA),cv2.resize(a,None,fx=k,fy=k,interpolation=cv2.INTER_AREA)
+GW=int(os.environ.get('GW','250'))
+l_=grp('pod3.png',GW); r_=grp('pod2.png',GW)
+SIDE=[(l_[0],l_[1],int(os.environ.get('GX','100')),H-l_[1].shape[0]-int(os.environ.get('GB','20'))),
+      (r_[0],r_[1],W-GW-int(os.environ.get('GX','100')),H-r_[1].shape[0]-int(os.environ.get('GB','20')))]
 SHC=np.array([14,30,52],np.float32)
 def put(cv,rgb,a,x,y,sh=True,off=(7,11),blur=10,sa=0.5):
     h,w=a.shape
@@ -57,7 +71,9 @@ for i in range(1 if ONE else N):
     cv=sky.copy()
     drawsnow(cv,FAR,t); drawsnow(cv,MID,t)
     r_,a_=sway(t); put(cv,r_,a_,0,0)
-    put(cv,pr,pa,PX_,PY_,off=(6,9),blur=8)
+    if POD=='side':
+        for (gr,ga,gx,gy) in SIDE: put(cv,gr,ga,gx,gy,off=(5,7),blur=6)
+    elif POD!='none': put(cv,pr,pa,PX_,PY_,off=(6,9),blur=8)
     drawsnow(cv,NEAR,t)
     o=np.clip(cv,0,255).astype(np.uint8)
     if ONE: cv2.imwrite(OUT,o[...,::-1]); break
