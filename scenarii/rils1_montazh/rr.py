@@ -66,8 +66,7 @@ def snow(cv,t,op=1.0):
     m=cv2.GaussianBlur(m,(0,0),1.2)*op; cv[:]=cv*(1-m[...,None])+255*m[...,None]
 
 # подарки — бумажные наклейки
-from gifts import make_gift
-GG=[make_gift(250,190,(242,168,182),(110,150,195)),make_gift(290,270,(236,140,160),(140,28,52)),make_gift(240,210,(156,190,222),(236,140,160))]
+from gifts2 import GIFTS3 as GG
 GB=[(rgba(b),rgba(l),(b.width/2,b.height-30.0)) for b,l in GG]
 GFULL=[rgba(Image.alpha_composite(b,l)) for b,l in GG]
 GX=[255,540,825]; GBASE=1180
@@ -177,14 +176,39 @@ def sub(cv,t,cx=W/2,mw=720):
     for k,(a,b,s) in enumerate(chunks):
         nb=chunks[k+1][0] if k+1<len(chunks) else b+0.4
         if a-0.03<=t<min(nb,b+0.5):
-            if (s,mw) not in SUBSPR: SUBSPR[(s,mw)]=text_spr(s,62,sh=0.8,maxw=mw)
+            if (s,mw) not in SUBSPR: SUBSPR[(s,mw)]=text_spr(s,42,sh=0.85,maxw=mw)
             spr=SUBSPR[(s,mw)]; u=t-a+0.03; sc=0.92+0.08*min(1,u/0.1)
             put_at(cv,spr,cx,1585,sc); return
 
-T=lambda s,sz=96,fill=PINK,st=5: text_spr(s,sz,fill,st,WHITE,maxw=620 if s in ('по цене свечки','реально стоящее') else 760)
+T=lambda s,sz=60,fill=PINK,st=3: text_spr(s,sz,fill,st,WHITE,maxw=620 if s in ('по цене свечки','реально стоящее') else 760)
 TX={k:T(k) for k in ['по цене свечки','реально стоящее','покопаться в себе','визуальное искусство','психотерапия','вариант 1','работает онлайн','в закрытую','в открытую','все расклады','сохраняются','первая неделя','бесплатно','всего 15 $']}
-TX['что же это?']=text_spr('что же это?',120,WHITE,0,sh=0.9)
-H1=[text_spr('не знаете',96,WHITE,0,sh=0.85),text_spr('что подарить',96,WHITE,0,sh=0.85),text_spr('подруге',150,PINK,6,WHITE),text_spr('на новый год?',96,WHITE,0,sh=0.85)]
+TX['что же это?']=text_spr('что же это?',70,WHITE,0,sh=0.9)
+QM=text_spr('?',110,PINK,4,WHITE)
+# заголовок как в ролике «Мой папа кришнаит»: Inter Black, розовый, тень из точек
+TPINK=np.float32([232,144,171]); TDARK=np.float32([194,102,138]); INTER='/usr/share/fonts/opentype/inter/Inter-Black.otf'
+def _dots():
+    d=Image.new('L',(W,H),0); dd=ImageDraw.Draw(d)
+    for y in range(0,H,16):
+        for x in range((y//16%2)*8,W,16): dd.ellipse([x-5,y-5,x+5,y+5],fill=255)
+    return np.asarray(d,dtype=np.float32)/255
+def _glyph(d,t,cx,cy,bw,bh):
+    fs=400
+    while True:
+        f=ImageFont.truetype(INTER,fs); b=d.textbbox((0,0),t,font=f)
+        if (b[2]-b[0]<=bw and b[3]-b[1]<=bh) or fs<40: break
+        fs-=6
+    d.text((cx-(b[2]-b[0])/2-b[0],cy-(b[3]-b[1])/2-b[1]),t,font=f,fill=255)
+_L=Image.new('L',(W,H),0); _d=ImageDraw.Draw(_L)
+for k,tl in enumerate(('ЧТО ПОДАРИТЬ','ПОДРУГЕ?')): _glyph(_d,tl,540,505+k*175,820,150)
+_sh=_L.transform(_L.size,Image.AFFINE,(1,0,-24,0,1,-24)).filter(ImageFilter.MaxFilter(9))
+TA=np.asarray(_L,dtype=np.float32)/255; TS=np.asarray(_sh,dtype=np.float32)/255*_dots()
+def _tf(a,sc,dy,cx=540,cy=590):
+    M=np.float32([[sc,0,cx-cx*sc],[0,sc,cy+dy-cy*sc]]); return cv2.warpAffine(a,M,(W,H),flags=cv2.INTER_LINEAR)
+def title(cv,t,fg):
+    p=min(1,t/0.25); e=1-(1-p)**3; sc=0.76*(0.8+0.2*e+0.06*math.sin(p*math.pi)); dy=210-590   # всё время над головой
+    k=min(1,t/0.08)
+    A=_tf(TA,sc,dy); S=_tf(TS,sc,dy)*(1-A)
+    for a,c in ((S*k,TDARK),(A*k,TPINK)): cv[:]=cv*(1-a[...,None])+c*a[...,None]
 
 # ---------- звуки ----------
 SR=44100; SFX=np.zeros((int((DUR+3)*SR),2),np.float32)
@@ -213,16 +237,10 @@ import wave
 def readwav(fn):
     raw=subprocess.run(['ffmpeg','-v','error','-i',fn,'-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout
     return np.frombuffer(raw,np.float32).reshape(-1,2)
-WH=readwav(P+'vid16/s/whoosh.wav')*0.45
+WH=readwav('whoosh_papa.wav'); WH=WH/np.abs(WH).max()*10**(-28/20)   # «вжух» из ролика про папу, −28 дБ
 CUTS=[5.98,10.92,15.38,17.42,21.14,34.62]
-for c in CUTS: add(c-0.12,WH)
-for t0 in (0.0,0.82,1.40,1.88): add(t0,pam(660 if t0!=1.40 else 880))
-add(3.30,bell()); add(3.84,pam()); add(4.86,scribble()); add(5.20,scribble(0.35)); add(5.14,pam(880))
-for k,t0 in enumerate((6.06,6.44,6.88)): add(t0,pam(587+k*155))
-add(7.48,pam(990)); add(10.14,pam(740))
-for k,t0 in enumerate((11.84,12.70,14.18)): add(t0,pam(660+k*110))
-add(15.6,shimmer(1.8)); add(17.42,WH*0.6); add(18.28,WH*0.5); add(19.0,WH*0.5); add(19.7,WH*0.5)
-for t0 in (27.30,30.18,31.78,33.30,35.24,36.22,37.88): add(t0,pam(740 if t0<35 else 880))
+EV=CUTS+[15.88,0.0,3.24,3.84,5.14,6.06,6.44,6.88,7.48,10.14,11.84,12.70,14.18,18.35,19.28,20.21,27.30,28.9,30.72,32.96,33.94,35.24,36.22,37.88]
+for t0 in EV: add(max(0,t0-0.28),WH)
 
 # ---------- кадры ----------
 enc=subprocess.Popen(['ffmpeg','-nostdin','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-',
@@ -247,7 +265,7 @@ def sparkles(cv,t,cx,cy,rx,ry,t0):
     cv[:]=cv*(1-al[...,None])+m*al[...,None]
 
 STRK=None
-FALL=[(rng.uniform(120,W-120),rng.uniform(-1500,-80),rng.uniform(-40,40),k%4,rng.uniform(0.35,0.55)) for k in range(16)]
+FALL=[(200,-250,25,0,0.85),(880,-700,-25,1,0.75),(560,-1250,15,2,0.85),(330,-950,0,3,1),(760,-200,0,3,0.8),(140,-1500,0,3,0.9),(950,-1350,0,3,0.8)]
 SHT=load(P+'vid16/clip/paper/shtory_ns4.png',w=W)
 for fi in range(N):
     t=fi/FPS
@@ -270,12 +288,10 @@ for fi in range(N):
                 for k,(x,y0,vx,kind,s) in enumerate(FALL):
                     y=y0+350*t+260*t*t; ang=vx*t*3
                     if kind<3: put_at(cv,GFULL[kind],x+vx*t,y,s*1.3,ang,shadow=0.4)
-                    else: put_at(cv,TX['что же это?'] if False else text_spr('?',160,PINK,6,WHITE),x,y,1,ang)
+                    else: put_at(cv,QM,x,y,s,ang)
                 paste(cv,fr,m,0,0)
             if HOOK in 'AC': snow(cv,t,0.8)
-            ys=[230,345,480,620]; tt0=[0.0,0.82,1.40,1.88]
-            for k in range(4):
-                if t>=tt0[k]: pop(cv,H1[k],W/2,ys[k] if HOOK!='B' else ys[k]+130,t,tt0[k],side=(1 if k%2 else -1))
+            title(cv,t,m)
         else:
             # свеча качается как колокольчик
             if t>=3.24:
@@ -303,25 +319,29 @@ for fi in range(N):
             u=t-t0; sc=min(1,u/0.2); sc=(1-(1-sc)**3)*(1+0.15*math.sin(min(u/0.35,1)*math.pi))
             x,base=GX[k],GBASE+6*math.sin(t*2.5+k*2); op=1; ang=2*math.sin(t*3+k)
             if k==0 and e>0:
-                x=x+(W/2-x)*e; base=base+(1250-base)*e; sc*=1+0.6*e; ang=7*math.sin((t-9.94)*28)*(t>10.3)
+                x=x+(W/2-x)*e; base=base+(1250-base)*e; sc*=1+0.35*e; ang=7*math.sin((t-9.94)*28)*(t>10.3)
             elif e>0: op=1-e; base+=e*600
             if op>0: gift(cv,k,x,base,sc,ang,op)
-        if t<9.94: pop(cv,TX['что же это?'],W/2,330,t,7.48)
-        else: pop(cv,TX['вариант 1'],W/2,330,t,10.14)
+        if t<9.94: pop(cv,TX['что же это?'],W/2,300,t,7.48)
+        else: pop(cv,TX['вариант 1'],W/2,300,t,10.14)
         put_cut(cv,fr,m,0.40,W-430,H-int(H*0.40)+10)
     elif t<15.38:   # она, розовые качества
         cv=fr.copy()
-        pop(cv,TX['покопаться в себе'],W/2,230,t,11.84,-1); pop(cv,TX['визуальное искусство'],W/2,345,t,12.70,1); pop(cv,TX['психотерапия'],W/2,460,t,14.18,-1)
+        pop(cv,TX['покопаться в себе'],W/2,170,t,11.84,-1); pop(cv,TX['визуальное искусство'],W/2,255,t,12.70,1); pop(cv,TX['психотерапия'],W/2,340,t,14.18,-1)
     elif t<17.42:   # колода выходит из подарка, искорки
         cv=sky.copy(); snow(cv,t)
         u=t-15.38
-        lo=min(1,u/0.45); bo=1-min(1,max(0,(u-0.6)/0.3))
-        k=min(1,max(0,(u-0.15)/0.55)); e=1-(1-k)**3; by_=1080-330*e*1.2
-        if u>=0.15: put_at(cv,BOX,W/2,by_,0.45+0.55*e,0,min(1,(u-0.15)/0.15),shadow=0.5)
-        if bo>0: gift(cv,0,W/2,1250,1.6,0,bo,ldx=-260*lo,ldy=-520*lo+700*lo*lo,lang=-50*lo,lop=1-lo)
-        if u>=0.15: sparkles(cv,t,W/2,by_,300,420,15.5 if t<17.2 else 99)
-        if u<0.35:
-            fl=max(0,1-abs(u-0.2)/0.15); cv[:]=cv+(255-cv)*fl*0.35
+        # подарок вздрагивает, вспыхивает мягкий свет, на его месте — колода (как подарок в боте)
+        bo=1-min(1,max(0,(u-0.5)/0.25))
+        k=min(1,max(0,(u-0.5)/0.55)); e=1-(1-k)**3; by_=1080-330*e*1.2
+        if bo>0:
+            sh=6*math.sin(u*55)*(u<0.5); gs=1.3*(1+0.06*max(0,u-0.4)/0.35)
+            gift(cv,0,W/2+sh*2,1250,gs,sh,bo,lop=0)
+        if u>=0.5: put_at(cv,BOX,W/2,by_,0.45+0.55*e,0,min(1,(u-0.5)/0.15),shadow=0.5)
+        if u>=0.5: sparkles(cv,t,W/2,by_,300,420,15.9 if t<17.2 else 99)
+        fl=max(0,1-abs(u-0.55)/0.2)
+        if fl>0:
+            g=np.exp(-(((xx-W/2)/380)**2+((yy-1000)/480)**2))*fl*0.75; cv[:]=cv+(255-cv)*g[...,None]
     elif t<21.14:   # карты на весь экран, она в углу
         idx=min(3,int((t-17.42)/0.93)); tl=t-17.42-idx*0.93
         cv=cover(CARDS[idx],tl)
@@ -341,7 +361,7 @@ for fi in range(N):
         put_cut(cv,fr,m,0.40,40,H-int(H*0.40)+10)
     else:
         cv=fr.copy()
-        pop(cv,TX['первая неделя'],W/2,230,t,35.24,-1); pop(cv,TX['бесплатно'],W/2,345,t,36.22,1); pop(cv,TX['всего 15 $'],W/2,480,t,37.88,-1)
+        pop(cv,TX['первая неделя'],W/2,170,t,35.24,-1); pop(cv,TX['бесплатно'],W/2,255,t,36.22,1); pop(cv,TX['всего 15 $'],W/2,340,t,37.88,-1)
     # толчок при смене сцены
     for c in CUTS:
         if c<=t<c+0.25:
