@@ -2,7 +2,7 @@ import os
 src=open('prev.py').read().split("out=P+")[0]
 exec(src)
 FF=P+'fonts/FiraSansExtraCondensed-Bold.ttf'
-PINKF=np.float32([255,105,190]); GLOWC=np.float32([255,150,215])
+PINKF=np.float32([255,105,190]); GLOWC=np.float32([255,228,240])
 def neon(cv,lines,cy=1430,size=118):
     f=ImageFont.truetype(FF,size); lh=int(size*1.05)
     L=Image.new('L',(W,H),0); d=ImageDraw.Draw(L)
