@@ -115,7 +115,21 @@ for _ in range(160):
 stars=[]
 for _ in range(18):
     sz=random.uniform(6,12); stars.append(dict(x=random.uniform(40,W-40),y=random.uniform(150,1500),sp=glint(sz)[...,None],ph=random.uniform(0,6.28),w=random.uniform(1.2,2.4),c=WH))
+random.seed(11); dots=[]
+for _ in range(120):
+    rr=random.choice([random.uniform(2,3.5)]*3+[random.uniform(4,7)])
+    sp=disc(rr,rr*0.35)[...,None]; G=halo(disc(rr*1.6,rr*0.8))[...,None]
+    dots.append(dict(x=random.uniform(0,W),y=random.uniform(0,H),v=random.uniform(35,75),A=random.uniform(10,35),w=random.uniform(.4,.9),ph=random.uniform(0,6.28),
+      sp=sp,G=G,al=random.uniform(.55,.95),gph=random.uniform(0,6.28),gw=random.uniform(.5,1.2)))
 def snow(cv,t,front):
+    if os.environ.get('DOTS'):
+        if front: return
+        for f in dots:
+            S=f['sp'].shape[0]; y=(f['y']+f['v']*t)%(H+60)-30; x=f['x']+f['A']*math.sin(f['ph']+t*f['w'])
+            kg=max(0,math.sin(f['gph']+t*f['gw']))**10      # иногда вспыхивает
+            a_=f['sp']*min(1,f['al']+0.5*kg); over(cv,int(x-S/2),int(y-S/2),a_*WH,a_)
+            if kg>0.05: g_=f['G']*kg*0.8; G=g_.shape[0]; over(cv,int(x-G/2),int(y-G/2),g_*WH,g_)
+        return
     if os.environ.get('NOSNOW'): return
     if not front:
         for s_ in []:
