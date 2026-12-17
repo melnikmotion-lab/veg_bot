@@ -11,13 +11,18 @@ def load(fn,w):
     a=cv2.imread(fn,cv2.IMREAD_UNCHANGED).astype(np.float32)
     h=int(a.shape[0]*w/a.shape[1]); a=cv2.resize(a,(w,h),interpolation=cv2.INTER_AREA)
     return a[...,2::-1].copy(),a[...,3]/255
-cr,ca=load('shtory.png',W); cr,ca=cr[:H],ca[:H]
+cr,ca=load(os.environ.get('SHT','shtory.png'),W); cr,ca=cr[:H],ca[:H]
 TOPK=float(os.environ.get('TOPK','1'))
 if TOPK!=1:
     Y0=340; yo=np.arange(H,dtype=np.float32); y1=Y0*TOPK
     ys=np.where(yo<y1, yo/TOPK, Y0+(yo-y1)*(H-Y0)/(H-y1)).astype(np.float32)
     mx,my=np.meshgrid(np.arange(W,dtype=np.float32),ys)
     cr=cv2.remap(cr,mx,my,cv2.INTER_AREA if False else cv2.INTER_LINEAR); ca=cv2.remap(ca,mx,my,cv2.INTER_LINEAR)
+SX=float(os.environ.get('SX','1'))
+if SX!=1:
+    xs=((np.arange(W,dtype=np.float32)-W/2)/SX+W/2).astype(np.float32)
+    mx,my=np.meshgrid(xs,np.arange(H,dtype=np.float32))
+    cr=cv2.remap(cr,mx,my,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT); ca=cv2.remap(ca,mx,my,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
 pr,pa=load((POD if POD in ('pod2','pod3') else 'pod3')+'.png',768)
 ys,xs=np.where(pa>0.5); y0,y1,x0,x1=ys.min(),ys.max(),xs.min(),xs.max()
 pr,pa=pr[y0-20:y1+30,x0-20:x1+20],pa[y0-20:y1+30,x0-20:x1+20]
