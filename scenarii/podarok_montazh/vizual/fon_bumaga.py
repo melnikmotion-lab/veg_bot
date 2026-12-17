@@ -33,7 +33,7 @@ def grp(fn,w,flip=False):
     if flip: r,a=r[:,::-1].copy(),a[:,::-1].copy()
     k=w/r.shape[1]; return cv2.resize(r,None,fx=k,fy=k,interpolation=cv2.INTER_AREA),cv2.resize(a,None,fx=k,fy=k,interpolation=cv2.INTER_AREA)
 GW=int(os.environ.get('GW','250'))
-l_=grp('pod3.png',GW); r_=grp('pod2.png',GW)
+l_=grp(os.environ.get('GL','pod3.png'),GW); r_=grp(os.environ.get('GR','pod2.png'),GW)
 SIDE=[(l_[0],l_[1],int(os.environ.get('GX','100')),H-l_[1].shape[0]-int(os.environ.get('GB','20'))),
       (r_[0],r_[1],W-GW-int(os.environ.get('GX','100')),H-r_[1].shape[0]-int(os.environ.get('GB','20')))]
 SHC=np.array([14,30,52],np.float32)
