@@ -1,6 +1,6 @@
 # кадры на правку (без анимации)
 import os,sys
-src=open('rr3.py').read().split('# ---- звук ----')[0]
+src=open('rr3.py').read().split('# ---- звук ----')[0].replace('if t>=4.86:','if os.environ.get("OLDX","1")=="1" and t>=4.86:')
 exec(src)
 F=P+'fonts/'
 # 1) свечка: холст поворота по размеру + свечение без чёрной каймы
