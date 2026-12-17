@@ -81,7 +81,10 @@ for i in range(1 if ONE else N):
     t=float(ONE) if ONE else i/FPS
     cv=sky.copy()
     drawsnow(cv,FAR,t); drawsnow(cv,MID,t)
-    r_,a_=sway(t); put(cv,r_,a_,0,0)
+    r_,a_=sway(t)
+    s_=cv2.GaussianBlur(a_,(0,0),10); s_=np.where(xx<W/2,np.roll(s_,10,1),np.roll(s_,-10,1)); s_=np.roll(s_,12,0)*float(os.environ.get('CSA','0.55'))
+    cv[:]=cv*(1-s_[...,None])+np.float32([4,8,16])*s_[...,None]
+    put(cv,r_,a_,0,0,sh=False)
     if POD in ('side','left'):
         for (gr,ga,gx,gy) in (SIDE[:1] if POD=='left' else SIDE): put(cv,gr,ga,gx,gy,off=(5,7),blur=6)
     elif POD=='many':
