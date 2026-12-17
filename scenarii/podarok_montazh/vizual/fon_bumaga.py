@@ -37,6 +37,12 @@ l_=grp(os.environ.get('GL','pod3.png'),GW); r_=grp(os.environ.get('GR','pod2.png
 SIDE=[(l_[0],l_[1],int(os.environ.get('GX','100')),H-l_[1].shape[0]-int(os.environ.get('GB','20'))),
       (r_[0],r_[1],W-GW-int(os.environ.get('GX','100')),H-r_[1].shape[0]-int(os.environ.get('GB','20')))]
 SHC=np.array([14,30,52],np.float32)
+MANY=[]
+for it in os.environ.get('GIFTS','').split(';'):
+    if not it: continue
+    fn,w,x,b,fl=it.split(':'); w,x,b=int(w),int(x),int(b); g=grp(fn,w,fl=='1')
+    if x<0: x=W+x-w
+    MANY.append((g[0],g[1],x,H-g[1].shape[0]-b))
 def put(cv,rgb,a,x,y,sh=True,off=(7,11),blur=10,sa=0.5):
     h,w=a.shape
     if sh:
@@ -78,6 +84,13 @@ for i in range(1 if ONE else N):
     r_,a_=sway(t); put(cv,r_,a_,0,0)
     if POD in ('side','left'):
         for (gr,ga,gx,gy) in (SIDE[:1] if POD=='left' else SIDE): put(cv,gr,ga,gx,gy,off=(5,7),blur=6)
+    elif POD=='many':
+        for (gr,ga,gx,gy) in MANY:
+            h_,w_=ga.shape; cy_=gy+h_-12; sh_=np.zeros((90,w_+80),np.float32)
+            cv2.ellipse(sh_,(sh_.shape[1]//2,45),(int(w_*0.56),int(10+w_*0.04)),0,0,360,1.0,-1)
+            sh_=cv2.GaussianBlur(sh_,(0,0),7)*float(os.environ.get('SHA','0.55'))
+            y0=cy_-45; x0=gx-40; reg=cv[y0:y0+90,x0:x0+w_+80]; sh_=sh_[:reg.shape[0],:reg.shape[1]]; reg[:]=reg*(1-sh_[...,None])+np.float32([4,8,16])*sh_[...,None]
+            put(cv,gr,ga,gx,gy,off=(4,5),blur=4,sa=0.35)
     elif POD!='none': put(cv,pr,pa,PX_,PY_,off=(6,9),blur=8)
     drawsnow(cv,NEAR,t)
     o=np.clip(cv,0,255).astype(np.uint8)
