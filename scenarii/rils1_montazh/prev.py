@@ -53,7 +53,7 @@ def room(fr,m,t):
     if 11.5<=t<15.17:
         for k,f in CS:
             if t>=k: cur=k
-        if t>=11.84: put_at(cv,CI[cur],W/2,335,1,0,1,shadow=0.5)
+        pass  # карты убраны (Лила 17.12): здесь будут её стоковые картинки
     return cv
 def frame(t):
     i=int(round(t*FPS))
