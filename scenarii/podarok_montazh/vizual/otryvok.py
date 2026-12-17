@@ -148,6 +148,57 @@ def snow(cv,t,front):
         sh_=sp*0.3; over(cv,int(x-S/2)+2,int(y)+3,sh_*ROSE,sh_); over(cv,int(x-S/2),int(y),sp*WH,sp)
         kg=max(0,math.sin(f['gph']+t*f['gw']))**12
         if kg>0.03: g_=GLF[...,None]*kg; G=g_.shape[0]; over(cv,int(x-G/2),int(y+S/2-G/2),g_*WH,g_)
+
+# ===== снегопад с блёстками и лучи =====
+RAYS=int(os.environ.get('RAYS','0'))
+LX,LY=521,393; q=4; hq,wq=H//q,W//q
+yq,xq=np.mgrid[0:hq,0:wq].astype(np.float32)
+angq=np.arctan2(yq-LY/q,xq-LX/q); rq=np.hypot(xq-LX/q,yq-LY/q)*q
+rng_=np.random.default_rng(5); NB=13
+B_ang=np.sort(rng_.uniform(-math.pi,math.pi,NB)); B_w=rng_.uniform(0.025,0.07,NB); B_k=rng_.uniform(0.45,1.0,NB); B_ph=rng_.uniform(0,6.28,NB); B_sp=rng_.uniform(0.6,1.4,NB); B_len=rng_.uniform(900,1900,NB)
+def raymap(t):
+    R=np.zeros((hq,wq),np.float32)
+    for j in range(NB):
+        a=B_ang[j]; k=B_k[j]
+        if RAYS==1: a=a+t*0.045
+        elif RAYS==2: a=a+0.22*math.sin(t*2*math.pi/9)
+        elif RAYS==3: k=k*(0.15+0.85*max(0,math.sin(t*B_sp[j]+B_ph[j]))**2)
+        d=np.angle(np.exp(1j*(angq-a))).astype(np.float32)
+        R+=k*np.exp(-(d/B_w[j])**2)*np.exp(-rq/B_len[j])*np.clip(rq/60,0,1)
+    return cv2.resize(np.clip(R,0,1),(W,H),interpolation=cv2.INTER_LINEAR)
+RAYC=sdr2hlg(np.array([[[255,246,250]]],np.uint8))[0,0]
+def hlgc(rgb,boost): return np.minimum(sdr2hlg(np.array([[rgb]],np.uint8))[0,0]*boost,1.0)
+PAL=[(255,255,255),(255,175,212),(165,205,255),(200,175,255),(170,245,222),(255,195,230)]   # белый, розовый, голубой, сиреневый, мятный — без жёлтого
+random.seed(21); sflakes=[]
+for layer_,cnt,(r0,r1),(v0,v1) in [('far',170,(6,9),(45,65)),('mid',90,(11,16),(65,90)),('near',26,(20,28),(95,130))]:
+    for _ in range(cnt):
+        rr=random.uniform(r0,r1)
+        sp=disc(rr,max(0.8,rr*0.12)) if layer_!='near' else disc(rr,rr*0.2)
+        S=sp.shape[0]; c=S/2
+        ng=int(rr*1.6)+3; gl=[]
+        for _ in range(ng):
+            aa=random.uniform(0,6.28); dd=rr*math.sqrt(random.random())*0.85
+            gl.append((c+dd*math.cos(aa),c+dd*math.sin(aa),(lambda c_: hlgc(c_,1.3 if c_==(255,255,255) else 1.05))(random.choice(PAL)),random.uniform(0,6.28),random.uniform(2,6),random.uniform(0.6,1.4)))
+        shd=np.pad(f_sp:=sp,6); shd=cv2.GaussianBlur(shd,(0,0),max(1.5,rr*0.18)); shd=np.roll(shd,2,0)*0.38
+        sflakes.append(dict(shd=shd[...,None],x=random.uniform(0,W),y=random.uniform(0,H),v=random.uniform(v0,v1),A=random.uniform(10,40),w=random.uniform(.3,.8),ph=random.uniform(0,6.28),sp=sp[...,None],S=S,gl=gl,rr=rr))
+FWH=WH*1.0; SROSE=sdr2hlg(np.array([[[214,150,175]]],np.uint8))[0,0]
+def dot(S,x,y,s):
+    yy_,xx_=np.mgrid[0:S,0:S].astype(np.float32); return np.exp(-((xx_-x)**2+(yy_-y)**2)/(2*s*s))
+def snowfall(cv,t,R):
+    for f in sflakes:
+        S=f['S']; y=(f['y']+f['v']*t)%(H+S+40)-S-20; x=f['x']+f['A']*math.sin(f['ph']+t*f['w'])
+        ix,iy=int(x-S/2),int(y-S/2); inr=float(R[min(max(int(y),0),H-1),min(max(int(x),0),W-1)]) if R is not None else 0
+        a=f['sp']; sh=f['shd']; over(cv,ix-6,iy-4,sh*SROSE,sh)        # еле заметная тень — чтобы снег был виден на светлом
+        rgb=a*FWH; al=a.copy()
+        for gx,gy,col,ph,w_,sz in f['gl']:
+            k=max(0,math.sin(ph+t*w_))**2*(1.0+1.6*inr)
+            if k<0.04: continue
+            d_=dot(S,gx,gy,sz*(1+0.6*inr))[...,None]*min(k,1.0)
+            rgb=rgb*(1-d_)+col*d_; al=np.maximum(al,d_)
+        if inr>0.15:      # в луче снежинка светится
+            g_=cv2.GaussianBlur(a[...,0],(0,0),max(2,f['rr']*0.5))[...,None]*min(1,inr)*0.5
+            rgb=rgb+g_*WH*(1-al); al=np.maximum(al,g_)
+        over(cv,ix,iy,rgb,al)
 # --- субтитры
 F='/usr/share/fonts/truetype/inter/Inter-SemiBold.ttf'
 import glob; F=glob.glob('/usr/share/fonts/**/Inter*SemiBold*.[ot]tf',recursive=True)[0]
@@ -173,7 +224,7 @@ me=subprocess.Popen(['ffmpeg','-nostdin','-v','error','-ss',str(T0),'-t',str(DUR
 sc=subprocess.Popen(['ffmpeg','-nostdin','-v','error','-ss',str(S0),'-t',str(DUR),'-i',SCR,'-vf',f'fps={FPS},scale={sw}:{shh}:flags=lanczos,format=rgb24','-f','rawvideo','-'],stdout=subprocess.PIPE)
 enc=subprocess.Popen(['ffmpeg','-nostdin','-v','error','-y','-f','rawvideo','-pix_fmt','rgb48le','-s',f'{W}x{H}','-r',str(FPS),'-i','-',
  '-vf','scale=out_color_matrix=bt2020:out_range=tv,format=yuv420p10le','-c:v','libx265','-preset','fast','-crf','18','-tag:v','hvc1',
- '-x265-params','colorprim=bt2020:transfer=arib-std-b67:colormatrix=bt2020nc:range=limited','-color_primaries','bt2020','-color_trc','arib-std-b67','-colorspace','bt2020nc','v.mp4'],stdin=subprocess.PIPE)
+ '-x265-params','colorprim=bt2020:transfer=arib-std-b67:colormatrix=bt2020nc:range=limited','-color_primaries','bt2020','-color_trc','arib-std-b67','-colorspace','bt2020nc',os.environ.get('OUT','v.mp4')],stdin=subprocess.PIPE)
 def ease(u): u=min(max(u,0),1); return 1-(1-u)**3
 for i in range(N):
     t=i/FPS
@@ -190,7 +241,11 @@ for i in range(N):
     pa=cv2.GaussianBlur(pa,(0,0),1.0)
     ex=np.minimum(np.arange(fw),fw-1-np.arange(fw)).astype(np.float32); pa=pa*np.clip(ex/12,0,1)[None,:]   # мягко к краю кадра
     scr=np.frombuffer(sc.stdout.read(sw*shh*3),np.uint8).reshape(shh,sw,3)
-    cv=nextbg(); snow(cv,t,0)
+    cv=nextbg()
+    RM=raymap(t) if RAYS else None
+    if RAYS: cv[:]=cv+(RAYC-cv)*(RM[...,None]*0.55)
+    if os.environ.get('SNOWFALL'): snowfall(cv,t,RM)
+    snow(cv,t,0)
     h_,w_=fm.shape[:2]; reg=(slice(oy,oy+h_),slice(ox,ox+w_))
     A=np.maximum(circA[reg],pa[...,None]*up[reg])
     cv[reg]=fm*A+cv[reg]*(1-A)
