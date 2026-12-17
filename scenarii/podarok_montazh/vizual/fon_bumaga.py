@@ -76,8 +76,8 @@ for i in range(1 if ONE else N):
     cv=sky.copy()
     drawsnow(cv,FAR,t); drawsnow(cv,MID,t)
     r_,a_=sway(t); put(cv,r_,a_,0,0)
-    if POD=='side':
-        for (gr,ga,gx,gy) in SIDE: put(cv,gr,ga,gx,gy,off=(5,7),blur=6)
+    if POD in ('side','left'):
+        for (gr,ga,gx,gy) in (SIDE[:1] if POD=='left' else SIDE): put(cv,gr,ga,gx,gy,off=(5,7),blur=6)
     elif POD!='none': put(cv,pr,pa,PX_,PY_,off=(6,9),blur=8)
     drawsnow(cv,NEAR,t)
     o=np.clip(cv,0,255).astype(np.uint8)
