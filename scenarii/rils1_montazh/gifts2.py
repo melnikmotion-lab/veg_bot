@@ -4,7 +4,7 @@ from PIL import Image,ImageFilter,ImageDraw
 D=os.path.dirname(os.path.abspath(__file__))+'/up/'
 # (файл, увеличение, линия низа крышки в координатах вырезки)
 SPEC=[('g_A.png',1.25,None),
-      ('g_H.png',1.30,None),('g_F.png',1.40,None)]
+      ('g_P.png',1.25,None),('g_F.png',1.40,None)]
 def build(fn,sc,lidpoly):
     im=Image.open(D+fn).convert('RGBA'); w,h=im.size
     # белый бумажный край, как у других наклеек
