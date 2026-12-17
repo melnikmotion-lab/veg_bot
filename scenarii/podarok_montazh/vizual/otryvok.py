@@ -116,6 +116,7 @@ stars=[]
 for _ in range(18):
     sz=random.uniform(6,12); stars.append(dict(x=random.uniform(40,W-40),y=random.uniform(150,1500),sp=glint(sz)[...,None],ph=random.uniform(0,6.28),w=random.uniform(1.2,2.4),c=WH))
 def snow(cv,t,front):
+    if os.environ.get('NOSNOW'): return
     if not front:
         for s_ in []:
             k=max(0,math.sin(s_['ph']+t*s_['w']))**3
