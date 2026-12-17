@@ -146,7 +146,7 @@ def numlabel(cv,k,x,base,sc,op):
         a=np.asarray(L,np.float32)/255; sh=np.clip(cv2.GaussianBlur(cv2.dilate(a,np.ones((9,9))),(0,0),9)*1.3,0,1)*0.75
         NC[k]=(a,sh)
     a,sh=NC[k]; w,h=GSZ[k]
-    cx=int(x-0.5*w*sc-10) if k==0 else int(x+0.5*w*sc+10); cy=int(base-(h-30)*sc+8)
+    cx=int(x-0.42*w*sc); cy=int(base-(h-30)*sc+4)
     x0,y0=cx-70,cy-70
     if x0<0 or y0<0 or x0+140>W: return
     reg=cv[y0:y0+140,x0:x0+140]
