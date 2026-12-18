@@ -5,6 +5,7 @@ exec(open('otr2.py').read().split('DUR=10')[0])
 CHL=list(CH)
 exec(open('st3.py').read())
 exec(open('split.py').read())
+BOX=(BOX[0],BOX[1]*0)   # Лила 18.12: при первом «метафорические женские карты» колоду не показывать — подарок вздрагивает, вспышка, искорки
 END=float(os.environ.get('END','40.4'))
 # субтитры: + «вариант второй»
 if CHL[-1][0]<39: CHL.append((39.14,'вариант второй'))
