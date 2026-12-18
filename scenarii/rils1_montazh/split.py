@@ -1,28 +1,32 @@
 # 16.6–21.1: она слева на розовом фоне приложения, справа вертится коробка «Тайный сад», потом открываются карты
 exec(open('box3.py').read())
 PBG=np.float32([250,237,242])
-def _card(n,h=560):
+def _card(n,h=1300):
     im=cv2.imread('/home/user/she-bot/static/s/%02d.jpg'%n)[...,::-1].astype(np.float32); k=h/im.shape[0]
     return cv2.resize(im,None,fx=k,fy=k,interpolation=cv2.INTER_AREA)
 RUB=cv2.imread('/home/user/she-bot/design/novyi_god/ishodniki/rubashka_tainyi_sad.png')[...,::-1].astype(np.float32)
-RUB=cv2.resize(RUB,(int(560*RUB.shape[1]/RUB.shape[0]),560),interpolation=cv2.INTER_AREA)
+RUB=cv2.resize(RUB,(int(1300*RUB.shape[1]/RUB.shape[0]),1300),interpolation=cv2.INTER_AREA)
 SPL_CARDS=[(18.30,3),(19.40,4),(20.40,10)]
 SC_={n:_card(n) for _,n in SPL_CARDS}
 def rmask(w,h,r=18):
     im=Image.new('L',(w*2,h*2),0); ImageDraw.Draw(im).rounded_rectangle((0,0,w*2-1,h*2-1),r*2,fill=255)
     return np.asarray(im.resize((w,h),Image.LANCZOS),np.float32)/255
-BX,BY=720,600           # центр коробки/карты справа
+BX,BY=590,690
+BOXH=760
+CV=os.environ.get('CV','B')
+CX_,CY_,CH={'A':(540,960,1230),'B':(620,720,960)}[CV]
+SIDEX={'A':-40,'B':-40}[CV]           # центр коробки/карты справа
 HS,HX,HY=0.83,90,540  # она: масштаб и место
 def shadow_ell(cv,cx,cy,rx,op):
     g=np.exp(-(((xx-cx)/rx)**2+((yy-cy)/(rx*0.14))**2))*op; cv[:]=cv*(1-g[...,None])+np.float32([150,90,110])*g[...,None]
 def flat_card(cv,img,sx,op=1):
     """карта шириной img*sx (sx 0..1), по центру BX,BY"""
-    h,w=img.shape[:2]; ww=max(2,int(w*sx)); c=cv2.resize(img,(ww,h),interpolation=cv2.INTER_AREA)
-    m=rmask(ww,h,int(18*sx)+2); x=int(BX-ww/2); y=int(BY-h/2)
+    h=CH; w=int(img.shape[1]*CH/img.shape[0]); ww=max(2,int(w*sx)); c=cv2.resize(img,(ww,h),interpolation=cv2.INTER_AREA)
+    m=rmask(ww,h,int(CH/30*sx)+2); x=int(CX_-ww/2); y=int(CY_-h/2)
     sh=cv2.GaussianBlur(np.pad(m,40),(0,0),16)*0.35*op
     paste(cv,np.zeros((h+80,ww+80,3),np.float32)+np.float32([120,50,80]),sh,x-40+6,y-40+16)
     paste(cv,c,m,x,y,op)
-EDGE=np.clip((W-1-np.arange(W,dtype=np.float32))/50,0,1)[None,:]*np.ones((H,1),np.float32)
+EDGE=np.clip((W-1-np.arange(W,dtype=np.float32))/110,0,1)[None,:]*np.ones((H,1),np.float32)
 def split(fr,m,t):
     m=cv2.resize(cv2.imread('mask2/%05d.png'%int(round(t*30)),0),(W,H),interpolation=cv2.INTER_LINEAR).astype(np.float32)/255
     cv=np.zeros((H,W,3),np.float32)+PBG
@@ -31,8 +35,8 @@ def split(fr,m,t):
     if t<18.30:
         u=t-16.6; e=ease(u/0.25)
         ry=-30+360*eio((u-0.05)/1.55)
-        r,a=box_rgba(ry,-8,560*(0.85+0.15*e))
-        shadow_ell(cv,BX,BY+300,190,0.35*e)
+        r,a=box_rgba(ry,-8,BOXH*(0.85+0.15*e))
+        shadow_ell(cv,BX,BY+BOXH*0.53,BOXH*0.34,0.35*e)
         paste(cv,r,a,BX-r.shape[1]/2,BY-r.shape[0]/2+10,min(1,u/0.15))
     else:
         i=max(j for j,(t0,_) in enumerate(SPL_CARDS) if t>=t0); t0,n=SPL_CARDS[i]; u=t-t0
@@ -54,7 +58,8 @@ def split(fr,m,t):
             elif p<1: flat_card(cv,SC_[n],max(0.02,-math.cos((p-0.5)*2*math.pi)))
             else: flat_card(cv,SC_[n],1)
     # она
-    rgb=cv2.resize(fr,None,fx=HS,fy=HS,interpolation=cv2.INTER_AREA); a=cv2.resize(m*EDGE,None,fx=HS,fy=HS,interpolation=cv2.INTER_AREA)
-    sh=cv2.GaussianBlur(a,(0,0),18)*0.25; paste(cv,np.zeros_like(rgb)+np.float32([120,50,80]),sh,HX+10,HY+10)
-    paste(cv,rgb,a,HX,HY)
+    hs,hx,hy=(HS,HX,HY) if t<18.3 else (0.72,-30,680)
+    rgb=cv2.resize(fr,None,fx=hs,fy=hs,interpolation=cv2.INTER_AREA); a=cv2.resize(m*EDGE,None,fx=hs,fy=hs,interpolation=cv2.INTER_AREA)
+    sh=cv2.GaussianBlur(a,(0,0),18)*0.25; paste(cv,np.zeros_like(rgb)+np.float32([120,50,80]),sh,hx+10,hy+10)
+    paste(cv,rgb,a,hx,hy)
     return cv
