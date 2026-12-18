@@ -28,9 +28,10 @@ def segimg(t):
     u=(t-a)*sp+OFF.get(d,0); n=len(os.listdir(SG+d)); i=min(n,max(1,int(round(u*30))+1))
     if d=='s1' and 39<=i<=52:   # Лила 18.12: без мелькания загрузки — список чатов мягко переходит в приложение
         k=(u*30+1-38.5)/15.0; k=max(0.0,min(1.0,k)); k=k*k*(3-2*k)
-        A=segraw(SG+'s1/0038.jpg',True); B=segraw(SG+'s1/0060.jpg',False)
+        A=segraw(SG+'s1/0038.jpg',True); B=segraw(SG+'s1d/%04d.jpg'%max(1,i-38),False)  # Лила 18.12: из Телеграма сразу страница с двумя колодами
         return A*(1-k)+B*k,sb
-    if d=='s1' and 53<=i<60: i=60   # картинки продуктов уже загружены, без «всплывания»
+    if d=='s1' and i>52:   # страница с двумя колодами и украшениями, «пространство SHE» пропущено
+        return segraw(SG+'s1d/%04d.jpg'%min(len(os.listdir(SG+'s1d')),i-38),False),sb
     p=SG+d+'/%04d.jpg'%i
     if p not in _RC:
         if len(_RC)>8: _RC.clear()
