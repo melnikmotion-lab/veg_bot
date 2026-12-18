@@ -29,13 +29,17 @@ def flat_card(cv,img,sx,op=1):
 EDGE=np.clip((W-1-np.arange(W,dtype=np.float32))/110,0,1)[None,:]*np.ones((H,1),np.float32)
 EDGE0=np.clip((W-1-np.arange(W,dtype=np.float32))/20,0,1)[None,:]*np.ones((H,1),np.float32)  # до 18.3 край за кадром айфона
 exec(open('fan.py').read())
+exec(open('ill.py').read())
 def split(fr,m,t):
     m=cv2.resize(cv2.imread('mask2/%05d.png'%int(round(t*30)),0),(W,H),interpolation=cv2.INTER_LINEAR).astype(np.float32)/255
     cv=np.zeros((H,W,3),np.float32)+PBG
     g=np.clip((yy-300)/1600,0,1)[...,None]*0.06; cv=cv*(1-g)+np.float32([235,190,208])*g
+    if 'one_draw' in globals(): one_draw(cv,t,'pink')
     # коробка или карта
-    if t<18.30:
+    if t<17.42:
         fan_scene(cv,t)
+    elif True:
+        ill_scene(cv,t)
     else:
         i=max(j for j,(t0,_) in enumerate(SPL_CARDS) if t>=t0); t0,n=SPL_CARDS[i]; u=t-t0
         prev=SC_[SPL_CARDS[i-1][1]] if i>0 else None
@@ -61,3 +65,4 @@ def split(fr,m,t):
     sh=cv2.GaussianBlur(a,(0,0),18)*0.25; paste(cv,np.zeros_like(rgb)+np.float32([120,50,80]),sh,hx+10,hy+10)
     paste(cv,rgb,a,hx,hy)
     return cv
+exec(open('one.py').read())
