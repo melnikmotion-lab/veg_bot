@@ -14,7 +14,7 @@ def rmask(w,h,r=18):
 BX,BY=590,690
 BOXH=760
 CV=os.environ.get('CV','B')
-CX_,CY_,CH={'A':(540,960,1230),'B':(620,720,960)}[CV]
+CX_,CY_,CH={'A':(540,960,1230),'B':(540,640,820)}[CV]
 SIDEX={'A':-40,'B':-40}[CV]           # центр коробки/карты справа
 HS,HX,HY=0.85,85,540  # она: масштаб и место
 def shadow_ell(cv,cx,cy,rx,op):
@@ -56,8 +56,8 @@ def split(fr,m,t):
             elif p<1: flat_card(cv,SC_[n],max(0.02,-math.cos((p-0.5)*2*math.pi)))
             else: flat_card(cv,SC_[n],1)
     # она
-    hs,hx,hy=(HS,HX,HY) if t<18.3 else (0.72,-30,680)
-    rgb=cv2.resize(fr,None,fx=hs,fy=hs,interpolation=cv2.INTER_AREA); a=cv2.resize(m*(EDGE0 if t<18.3 else EDGE),None,fx=hs,fy=hs,interpolation=cv2.INTER_AREA)
+    hs,hx,hy=(HS,HX,HY)   # Лила 18.12: она на одном месте, карта по центру над ней
+    rgb=cv2.resize(fr,None,fx=hs,fy=hs,interpolation=cv2.INTER_AREA); a=cv2.resize(m*EDGE0,None,fx=hs,fy=hs,interpolation=cv2.INTER_AREA)
     sh=cv2.GaussianBlur(a,(0,0),18)*0.25; paste(cv,np.zeros_like(rgb)+np.float32([120,50,80]),sh,hx+10,hy+10)
     paste(cv,rgb,a,hx,hy)
     return cv
