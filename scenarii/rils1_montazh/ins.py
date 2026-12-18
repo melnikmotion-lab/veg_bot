@@ -22,9 +22,25 @@ def screen(u):
     if p>=1: return prof_img(u)
     a=PRICE; b=prof_img(u); sh=int(1170*p)
     o=np.empty_like(a); o[:,:1170-sh]=a[:,sh:]*(1-0.25*p); o[:,1170-sh:]=b[:,:sh]; return o
+# 18.12 Лила: «инста из телефона увеличилась на весь экран» — после въезда телефон растёт, экран заполняет кадр
+Z0,Z1=0.45,1.05
+FX0,FW=97,886; FH_=int(round(FW*2532/1170))
+def flat(u):
+    img=prof_img(u); img[:174]=img[8,585]
+    cv=np.zeros((H,W,3),np.float32)+np.float32(img[300,1160])
+    cv[1:1+FH_,FX0:FX0+FW]=cv2.resize(img,(FW,FH_),interpolation=cv2.INTER_AREA)[:H-1]; return cv
 def ins_frame(fr_last,u,with_krug=True):
     global SBV; SBV=174
-    cv=np.zeros((H,W,3),np.float32)+PBG2; phone_full(cv,screen(u))
+    if u>=Z1:
+        cv=flat(u)
+    else:
+        cv=np.zeros((H,W,3),np.float32)+PBG2; phone_full(cv,screen(u))
+        if u>Z0:
+            p=eio((u-Z0)/(Z1-Z0)); b=int(PSW*0.045); sc=1+(FW/PSW-1)*p
+            sx,sy=PX0+b,PY0+b; tx=sx+(FX0-sx)*p; ty=sy+(1-sy)*p
+            M=np.float32([[sc,0,tx-sx*sc],[0,sc,ty-sy*sc]])
+            cv=cv2.warpAffine(cv,M,(W,H),borderMode=cv2.BORDER_REPLICATE)
+            k=max(0,(p-0.7)/0.3); cv=cv*(1-k)+flat(u)*k
     ko=1-min(1,u/0.3)
     if ko>0:
         c2=cv.copy(); krug(c2,fr_last); cv=cv*(1-ko)+c2*ko
@@ -32,8 +48,7 @@ def ins_frame(fr_last,u,with_krug=True):
 # выход из телефона (39.14–39.44 исходного): экран — шапка профиля, без кружка
 def exit_frame(fr,fi,t):
     global SBV, PY0
-    e=1-ease((t-P1)/TO); SBV=174; py=PY0; PY0=int(py+(1-e)*1500)
-    cv=np.zeros((H,W,3),np.float32)+PBG2; phone_full(cv,prof_img(D)); PY0=py
+    e=1-ease((t-P1)/TO); cv=flat(D)
     base=gift2(fr,m2(t),t); cv=base*(1-e)+cv*e
     s_=cur_sub(t)
     if s_: subtitle(cv,s_,SUBR)
@@ -45,7 +60,7 @@ FRL=srcfr(T_IN-0.04)
 if MODE=='test':
     from PIL import ImageDraw
     out=[]
-    for u in (0.15,0.3,1.0,2.3,2.6,3.5):
+    for u in (0.3,0.6,0.8,1.0,2.3,2.6,3.5):
         out.append(np.clip(ins_frame(FRL,u),0,255).astype(np.uint8)[:,97:983])
     for t in (39.2,39.35):
         fi=int(round(t*30)); out.append(np.clip(exit_frame(srcfr(fi/30),fi,t),0,255).astype(np.uint8)[:,97:983])
@@ -53,7 +68,7 @@ if MODE=='test':
     for i,o in enumerate(out):
         im=Image.fromarray(o); d=ImageDraw.Draw(im); d.rectangle((767,797,885,1660),outline=(255,0,0),width=4); d.rectangle((38,1536,556,1690),outline=(0,0,255),width=4)
         c.paste(im.resize((222,480)),(i*232,20))
-    c.save('chk/ins_t.jpg',quality=85); Image.fromarray(out[4]).save('ins_k.jpg',quality=90); print('ok')
+    c.save('chk/ins_t.jpg',quality=85); Image.fromarray(out[5]).save('ins_k.jpg',quality=90); print('ok')
 if MODE=='video':
     NI=int(round(D*30)); T30=int(round(T_IN*30)); TX=int(round((P1+TO)*30))+1
     old=subprocess.Popen(['ffmpeg','-v','error','-i','v_bak_pre_ins.mp4','-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
