@@ -16,7 +16,7 @@ BOXH=760
 CV=os.environ.get('CV','B')
 CX_,CY_,CH={'A':(540,960,1230),'B':(620,720,960)}[CV]
 SIDEX={'A':-40,'B':-40}[CV]           # центр коробки/карты справа
-HS,HX,HY=0.83,90,540  # она: масштаб и место
+HS,HX,HY=0.85,85,540  # она: масштаб и место
 def shadow_ell(cv,cx,cy,rx,op):
     g=np.exp(-(((xx-cx)/rx)**2+((yy-cy)/(rx*0.14))**2))*op; cv[:]=cv*(1-g[...,None])+np.float32([150,90,110])*g[...,None]
 def flat_card(cv,img,sx,op=1):
@@ -27,6 +27,7 @@ def flat_card(cv,img,sx,op=1):
     paste(cv,np.zeros((h+80,ww+80,3),np.float32)+np.float32([120,50,80]),sh,x-40+6,y-40+16)
     paste(cv,c,m,x,y,op)
 EDGE=np.clip((W-1-np.arange(W,dtype=np.float32))/110,0,1)[None,:]*np.ones((H,1),np.float32)
+EDGE0=np.clip((W-1-np.arange(W,dtype=np.float32))/20,0,1)[None,:]*np.ones((H,1),np.float32)  # до 18.3 край за кадром айфона
 exec(open('fan.py').read())
 def split(fr,m,t):
     m=cv2.resize(cv2.imread('mask2/%05d.png'%int(round(t*30)),0),(W,H),interpolation=cv2.INTER_LINEAR).astype(np.float32)/255
@@ -56,7 +57,7 @@ def split(fr,m,t):
             else: flat_card(cv,SC_[n],1)
     # она
     hs,hx,hy=(HS,HX,HY) if t<18.3 else (0.72,-30,680)
-    rgb=cv2.resize(fr,None,fx=hs,fy=hs,interpolation=cv2.INTER_AREA); a=cv2.resize(m*EDGE,None,fx=hs,fy=hs,interpolation=cv2.INTER_AREA)
+    rgb=cv2.resize(fr,None,fx=hs,fy=hs,interpolation=cv2.INTER_AREA); a=cv2.resize(m*(EDGE0 if t<18.3 else EDGE),None,fx=hs,fy=hs,interpolation=cv2.INTER_AREA)
     sh=cv2.GaussianBlur(a,(0,0),18)*0.25; paste(cv,np.zeros_like(rgb)+np.float32([120,50,80]),sh,hx+10,hy+10)
     paste(cv,rgb,a,hx,hy)
     return cv
