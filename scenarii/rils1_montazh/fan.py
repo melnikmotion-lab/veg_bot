@@ -8,7 +8,7 @@ def card_rgba(img,h):
     w=int(img.shape[1]*h/img.shape[0]); c=cv2.resize(img,(w,h),interpolation=cv2.INTER_AREA); return c,rmask(w,h,max(4,h//30))
 def rot_paste(cv,c,m,cx,cy,ang,piv_dy,op=1,shad=0.3):
     """поворот карты вокруг точки ниже её центра на piv_dy"""
-    h,w=m.shape; S=int(max(h,w)*3.4); P=(S/2,S/2)
+    h,w=m.shape; S=int(2*(abs(piv_dy)+max(h,w))+40); P=(S/2,S/2)
     M=cv2.getRotationMatrix2D((w/2,h/2+piv_dy),ang,1); M[0,2]+=S/2-w/2; M[1,2]+=S/2-(h/2+piv_dy)
     r=cv2.warpAffine(c*m[...,None],M,(S,S)); a=cv2.warpAffine(m,M,(S,S)); r=r/np.maximum(a,1e-4)[...,None]
     x=int(cx-S/2); y=int(cy+piv_dy-S/2)
