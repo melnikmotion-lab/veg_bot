@@ -1,5 +1,5 @@
 import sys; sys.argv=['r40.py']; exec(open('r40.py').read())
-A,B=int(32.68*30)-2,int(36.96*30)+2; N=int(END*FPS)
+A,B=int(28.38*30)-2,int(35.2*30)+2; N=int(END*FPS)
 old=subprocess.Popen(['ffmpeg','-v','error','-i','v_rils1_0-40.mp4','-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
 src=subprocess.Popen(['ffmpeg','-v','error','-ss',str(A/FPS),'-i','r1.mov','-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
 enc=subprocess.Popen(['ffmpeg','-nostdin','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','886x1920','-r','30','-i','-','-c:v','libx264','-crf','19','-preset','medium','-pix_fmt','yuv420p','v2.mp4'],stdin=subprocess.PIPE)

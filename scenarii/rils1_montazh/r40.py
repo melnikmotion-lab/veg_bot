@@ -122,6 +122,24 @@ def gift2(fr,m,t):
     sc=ease(u/0.2)*(1+0.15*math.sin(min(u/0.35,1)*math.pi))*GS*1.12
     gift(cv,1,W/2,GOB+4*math.sin(t*2.5+2),sc,2*math.sin(t*3+1),1)
     return cv
+# ---- 28.38–34.82: расклады — Лила меньше, слева, лицо выше строки с именем; приложение левее кнопок (одобрено 18.12) ----
+SP0,SP1,SPD=28.38,34.82,0.3
+NEW={28.38:(0.55,1220,770),29.98:(0.46,1330,700),30.72:(0.55,1150,700),31.60:(0.46,1380,700),32.68:(0.62,560,560)}
+FX=480
+AS=[(a,b,r,t0,t1,*NEW[a],ex) if a in NEW else (a,b,r,t0,t1,s,ay,fy,ex) for a,b,r,t0,t1,s,ay,fy,ex in AS]
+_ab0=appbg
+def appbg(img,s,ax,ay,fy,_t=[0]):
+    return _ab0(img,s,ax+((540-FX)/s if SP0<=_t[0]<SP1 else 0),ay,fy)
+_her0=her
+def her(cv,fr,t,shadow=True):
+    appbg.__defaults__[0][0]=t
+    if t<SP0 or t>=SP1+SPD: return _her0(cv,fr,t,shadow)
+    e=ease((t-SP0)/SPD) if t<SP1 else 1-ease((t-SP1)/SPD)
+    hs=HS+(0.5-HS)*e; hx=int(HX+(125-HX)*e); hy=int(HY+(int(1340-0.5*900)-HY)*e)
+    m=cv2.resize(cv2.imread('mask2/%05d.png'%int(round(t*30)),0),(W,H),interpolation=cv2.INTER_LINEAR).astype(np.float32)/255
+    rgb=cv2.resize(fr,None,fx=hs,fy=hs,interpolation=cv2.INTER_AREA); a=cv2.resize(m*EDGE0,None,fx=hs,fy=hs,interpolation=cv2.INTER_AREA)
+    xx_=np.arange(a.shape[1]); a=a*(1-e+e*np.clip(np.minimum(a.shape[1]-1-xx_,xx_)/70,0,1))[None,:]
+    sh=cv2.GaussianBlur(a,(0,0),18)*0.25; paste(cv,np.zeros_like(rgb)+np.float32([120,50,80]),sh,hx+10,hy+10); paste(cv,rgb,a,hx,hy)
 def render(fr,fi,t):
     if t<15.38:
         cv=room(fr,mask(fi),t); put_sv(cv,t); put_st3(cv,t)
