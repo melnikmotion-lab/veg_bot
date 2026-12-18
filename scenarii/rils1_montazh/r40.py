@@ -19,6 +19,15 @@ def fan_scene(cv,t,_f=fan_scene):
     sh=cv2.GaussianBlur(np.pad(m,40),(0,0),16)*0.35*e
     paste(cv,np.zeros((h+80,w+80,3),np.float32)+np.float32([120,50,80]),sh,x-40+6,y-40+16)
     paste(cv,c,m,x,y)   # Лила 18.12: главная карта веера (с мечом) увеличивается
+def ill_scene(cv,t,_f=ill_scene):
+    _f(cv,t); u=t-ILL_T0
+    if u>=0.6: return
+    e=eio(u/0.6); hb=CH*1.08; h=int(hb+(GH-hb)*e); img=_C13[0] if _C13 else _card(13,900); w=int(img.shape[1]*h/img.shape[0])
+    gx,gy=_gpos(12); gy+=_scroll(t); cy=CY_+(gy-CY_)*e; x=int(gx-w/2); y=int(cy-h/2)
+    c=cv2.resize(img,(w,h),interpolation=cv2.INTER_AREA); m=rmask(w,h,max(3,h//30))
+    sh=cv2.GaussianBlur(np.pad(m,40),(0,0),16)*0.35*(1-e)
+    paste(cv,np.zeros((h+80,w+80,3),np.float32)+np.float32([120,50,80]),sh,x-40+6,y-40+16)
+    paste(cv,c,m,x,y)   # Лила 18.12: большая карта становится одной из всех — встаёт на своё место в сетке
 END=float(os.environ.get('END','40.4'))
 # субтитры: + «вариант второй»
 if CHL[-1][0]<39: CHL.append((39.14,'вариант второй'))
