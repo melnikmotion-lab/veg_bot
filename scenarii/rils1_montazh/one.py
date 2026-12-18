@@ -1,6 +1,6 @@
 # Лила 18.12: при каждом подарке — огромная цифра позади неё, вверху, как в ролике «Мой папа кришнаит»:
 # плоская розовая (232,142,170), жирный круглый шрифт, точечная тень вправо-вниз. Маленькая «1» у подарка убирается.
-ONE_T=(9.94,16.6)
+ONE_T=(9.94,11.5)   # падает вместе с выходом подарка, уходит вместе с ним (Лила 18.12)
 NUMPINK=np.float32([232,142,170]); DOTC=np.float32([214,96,140])
 def _numlayer(s,cx,top,hgt):
     f=ImageFont.truetype(FONT,int(hgt*1.38)); f.set_variation_by_name('Black')
@@ -13,12 +13,24 @@ def _numlayer(s,cx,top,hgt):
         for x in range((y//S%2)*S//2,W,S): cv2.circle(dots,(x,y),5,1.0,-1,cv2.LINE_AA)
     return a,np.clip(sh*dots-a,0,1)
 NUMC={}
+def _sh(x,d):
+    r=np.zeros_like(x)
+    if d>0: r[d:]=x[:-d]
+    else: r[:d]=x[-d:]
+    return r
+NTOP,NHGT=170,760
 _T=[0]
 def one_draw(cv,t,where):
     if not (ONE_T[0]<=t<ONE_T[1]): return
-    u=t-ONE_T[0]; op=min(1,u/0.12)*min(1,(ONE_T[1]-t)/0.15)
-    if '1' not in NUMC: NUMC['1']=_numlayer('1',540,250,820)
+    u=t-ONE_T[0]; v=ONE_T[1]-t
+    op=min(1,u/0.08)*min(1,v/0.3)
+    if '1' not in NUMC: NUMC['1']=_numlayer('1',540,NTOP,NHGT)
     a,dt=NUMC['1']
+    # падает сверху с лёгким отскоком, уходит вверх
+    p=min(1,u/0.45); dy=-(1-p)**2*700+(30*math.sin(p*math.pi)*(p>0.6))
+    if v<0.3: dy-=(1-v/0.3)**2*400
+    dy=int(dy)
+    if dy: a=_sh(a,dy); dt=_sh(dt,dy)
     cv[:]=cv*(1-dt[...,None]*op)+DOTC*dt[...,None]*op
     cv[:]=cv*(1-a[...,None]*op)+NUMPINK*a[...,None]*op
 _room0=room
