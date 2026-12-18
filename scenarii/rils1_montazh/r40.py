@@ -8,6 +8,17 @@ exec(open('split.py').read())
 BOX=(BOX[0],BOX[1]*0)   # Лила 18.12: при первом «метафорические женские карты» колоду не показывать — подарок вздрагивает, вспышка, искорки
 _fan0=fan_scene
 def fan_scene(cv,t): _fan0(cv,min(16.6+(t-15.38),17.40))   # Лила 18.12: колода (веер как в сторис 4) — сразу на «метафорические»
+_C13=[]
+def fan_scene(cv,t,_f=fan_scene):
+    _f(cv,t); u=t-16.25
+    if u<=0: return
+    if not _C13: _C13.append(_card(13,900))
+    e=eio(u/0.9); h=int(FH+(CH*1.08-FH)*e); img=_C13[0]; w=int(img.shape[1]*h/img.shape[0])
+    c=cv2.resize(img,(w,h),interpolation=cv2.INTER_AREA); m=rmask(w,h,max(4,h//30))
+    cy=FTOP+FH/2+(CY_-FTOP-FH/2)*e; x=int(540-w/2); y=int(cy-h/2)
+    sh=cv2.GaussianBlur(np.pad(m,40),(0,0),16)*0.35*e
+    paste(cv,np.zeros((h+80,w+80,3),np.float32)+np.float32([120,50,80]),sh,x-40+6,y-40+16)
+    paste(cv,c,m,x,y)   # Лила 18.12: главная карта веера (с мечом) увеличивается
 END=float(os.environ.get('END','40.4'))
 # субтитры: + «вариант второй»
 if CHL[-1][0]<39: CHL.append((39.14,'вариант второй'))
