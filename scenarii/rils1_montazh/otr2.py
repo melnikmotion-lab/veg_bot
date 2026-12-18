@@ -18,7 +18,7 @@ for fi in range(N):
     fr=np.frombuffer(raw,np.uint8).reshape(H,W,3).astype(np.float32)
     cv=room(fr,mask(fi),t)
     put_sv(cv,t)
-    if 4.86<=t<5.98:
+    if 4.86<=t<5.95:
         q1=min(1,(t-4.86)/0.25); q2=min(1,max(0,(t-5.20)/0.22))
         ov=np.zeros((H,W),np.float32); x0,y0_,x1,y1_=610,195,875,495
         cv2.line(ov,(x0,y0_),(int(x0+(x1-x0)*q1),int(y0_+(y1_-y0_)*q1)),1.0,18,cv2.LINE_AA)

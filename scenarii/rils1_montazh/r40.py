@@ -7,7 +7,7 @@ exec(open('st3.py').read())
 exec(open('split.py').read())
 BOX=(BOX[0],BOX[1]*0)   # Лила 18.12: при первом «метафорические женские карты» колоду не показывать — подарок вздрагивает, вспышка, искорки
 _fan0=fan_scene
-def fan_scene(cv,t): _fan0(cv,min(16.6+(t-15.38),17.40))   # Лила 18.12: колода (веер как в сторис 4) — сразу на «метафорические»
+def fan_scene(cv,t): _fan0(cv,min(16.6+max(0.0,t-15.38),17.40))   # Лила 18.12: колода (веер как в сторис 4) — сразу на «метафорические»
 _C13=[]
 def fan_scene(cv,t,_f=fan_scene):
     _f(cv,t); u=t-16.25
@@ -141,9 +141,9 @@ def her(cv,fr,t,shadow=True):
     xx_=np.arange(a.shape[1]); a=a*(1-e+e*np.clip(np.minimum(a.shape[1]-1-xx_,xx_)/70,0,1))[None,:]
     sh=cv2.GaussianBlur(a,(0,0),18)*0.25; paste(cv,np.zeros_like(rgb)+np.float32([120,50,80]),sh,hx+10,hy+10); paste(cv,rgb,a,hx,hy)
 def render(fr,fi,t):
-    if t<15.38:
+    if t<15.16:   # Лила 18.12: убран лишний кадр (старый подарок 15.17–15.38)
         cv=room(fr,mask(fi),t); put_sv(cv,t); put_st3(cv,t)
-        if 4.86<=t<5.98:
+        if 4.86<=t<5.95:
             q1=min(1,(t-4.86)/0.25); q2=min(1,max(0,(t-5.20)/0.22))
             ov=np.zeros((H,W),np.float32); x0,y0_,x1,y1_=610,195,875,495
             cv2.line(ov,(x0,y0_),(int(x0+(x1-x0)*q1),int(y0_+(y1_-y0_)*q1)),1.0,18,cv2.LINE_AA)

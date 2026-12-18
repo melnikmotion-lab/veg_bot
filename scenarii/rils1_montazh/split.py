@@ -61,7 +61,7 @@ def split(fr,m,t):
             else: flat_card(cv,SC_[n],1)
     # она
     hs,hx,hy=(HS,HX,HY)   # Лила 18.12: она на одном месте, карта по центру над ней
-    rgb=cv2.resize(fr,None,fx=hs,fy=hs,interpolation=cv2.INTER_AREA); a=cv2.resize(m*EDGE0,None,fx=hs,fy=hs,interpolation=cv2.INTER_AREA)
+    rgb=cv2.resize(fr,None,fx=hs,fy=hs,interpolation=cv2.INTER_AREA); a=cv2.resize(m*(EDGE if t<15.38 else EDGE0),None,fx=hs,fy=hs,interpolation=cv2.INTER_AREA)
     sh=cv2.GaussianBlur(a,(0,0),18)*0.25; paste(cv,np.zeros_like(rgb)+np.float32([120,50,80]),sh,hx+10,hy+10)
     paste(cv,rgb,a,hx,hy)
     return cv

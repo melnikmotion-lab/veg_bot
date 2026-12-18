@@ -23,7 +23,7 @@ def screen(u):
     a=PRICE; b=prof_img(u); sh=int(1170*p)
     o=np.empty_like(a); o[:,:1170-sh]=a[:,sh:]*(1-0.25*p); o[:,1170-sh:]=b[:,:sh]; return o
 # 18.12 Лила: «инста из телефона увеличилась на весь экран» — после въезда телефон растёт, экран заполняет кадр
-Z0,Z1=0.45,1.05
+Z0,Z1=0.20,0.90   # Лила 18.12: без остановки между въездом и увеличением — одно плавное движение
 FX0,FW=97,886; FH_=int(round(FW*2532/1170))
 def flat(u):
     img=prof_img(u); img[:174]=img[8,585]
@@ -40,7 +40,7 @@ def ins_frame(fr_last,u,with_krug=True):
             sx,sy=PX0+b,PY0+b; tx=sx+(FX0-sx)*p; ty=sy+(1-sy)*p
             M=np.float32([[sc,0,tx-sx*sc],[0,sc,ty-sy*sc]])
             cv=cv2.warpAffine(cv,M,(W,H),borderMode=cv2.BORDER_REPLICATE)
-            k=max(0,(p-0.7)/0.3); cv=cv*(1-k)+flat(u)*k
+            k=max(0,(p-0.94)/0.06); cv=cv*(1-k)+flat(u)*k   # смена на плоский экран — только когда размеры уже совпали
     ko=1-min(1,u/0.3)
     if ko>0:
         c2=cv.copy(); krug(c2,fr_last); cv=cv*(1-ko)+c2*ko

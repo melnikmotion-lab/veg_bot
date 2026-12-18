@@ -13,7 +13,7 @@ SV=Image.open(P+'stok/svecha.png').convert('RGBA').crop((40,10,460,490)).resize(
 SV=SV.resize((245,280),Image.LANCZOS)
 CN=Image.open(P+'stok/cena.png').convert('RGBA').resize((364,280),Image.LANCZOS)
 def pop(cv,img,t0,t,cx,cy):
-    if t<t0 or t>=5.98: return
+    if t<t0 or t>=5.95: return
     p=min(1,(t-t0)/0.23); q=1-(1-p)**3; sc=0.85+0.15*q; al=min(1,p*2.5)
     s=img.resize((int(img.width*sc),int(img.height*sc)),Image.BICUBIC)
     a=np.asarray(s,np.float32); A=a[...,3:]/255*al
