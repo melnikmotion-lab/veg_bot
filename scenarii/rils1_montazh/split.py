@@ -6,7 +6,7 @@ def _card(n,h=1300):
     return cv2.resize(im,None,fx=k,fy=k,interpolation=cv2.INTER_AREA)
 RUB=cv2.imread('/home/user/she-bot/design/novyi_god/ishodniki/rubashka_tainyi_sad.png')[...,::-1].astype(np.float32)
 RUB=cv2.resize(RUB,(int(1300*RUB.shape[1]/RUB.shape[0]),1300),interpolation=cv2.INTER_AREA)
-SPL_CARDS=[(18.30,3),(19.40,4),(20.40,10)]
+SPL_CARDS=[(18.30,21),(19.40,4),(20.40,10)]
 SC_={n:_card(n) for _,n in SPL_CARDS}
 def rmask(w,h,r=18):
     im=Image.new('L',(w*2,h*2),0); ImageDraw.Draw(im).rounded_rectangle((0,0,w*2-1,h*2-1),r*2,fill=255)
