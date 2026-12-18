@@ -26,9 +26,9 @@ def one_draw(cv,t,where):
     op=min(1,u/0.08)*min(1,v/0.3)
     if '1' not in NUMC: NUMC['1']=_numlayer('1',540,NTOP,NHGT)
     a,dt=NUMC['1']
-    # падает сверху с лёгким отскоком, уходит вверх
+    # падает сверху с лёгким отскоком, уходит вниз
     p=min(1,u/0.45); dy=-(1-p)**2*700+(30*math.sin(p*math.pi)*(p>0.6))
-    if v<0.3: dy-=(1-v/0.3)**2*400
+    if v<0.3: dy+=(1-v/0.3)**2*900   # уходит вниз (Лила 18.12)
     dy=int(dy)
     if dy: a=_sh(a,dy); dt=_sh(dt,dy)
     cv[:]=cv*(1-dt[...,None]*op)+DOTC*dt[...,None]*op
