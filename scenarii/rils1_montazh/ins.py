@@ -8,13 +8,14 @@ LINK=(28,784,532,856)                  # ссылка t.me/she_cards_bot в ша
 SUBS=[(0.0,'а купить их можно'),(3.84-G0,'в несколько кликов'),(4.98-G0,'по ссылке'),(5.68-G0,'в шапке профиля')]
 def prof_img(u):
     img=PROF.copy()
-    if u>4.98-G0-0.1:
-        k=0.5-0.5*math.cos(2*math.pi*(u-(4.98-G0-0.1))/0.6)
+    if True:   # Лила 18.12: ссылка горит сразу, как только показан снимок
+        k=0.5-0.5*math.cos(2*math.pi*u/0.6)
         x0,y0,x1,y1=LINK; gl=np.zeros(img.shape[:2],np.float32)
         cv2.rectangle(gl,(x0+30,y0+15),(x1-30,y1-15),1,-1); gl=cv2.GaussianBlur(gl,(0,0),22)*(0.35+0.4*k)
         img[:]=img*(1-gl[...,None])+np.float32([255,140,185])*gl[...,None]
         r=np.zeros(img.shape[:2],np.float32); cv2.rectangle(r,(x0,y0),(x1,y1),1,7,cv2.LINE_AA)
         r=cv2.GaussianBlur(r,(0,0),1.5)*(0.6+0.4*k); img[:]=img*(1-r[...,None])+np.float32([214,60,120])*r[...,None]
+    import strelki; strelki.apply(img,u)   # Лила 18.12: стикеры-стрелочки к ссылке
     return img
 PRICE=segimg(T_IN-0.02)[0]
 def screen(u):
