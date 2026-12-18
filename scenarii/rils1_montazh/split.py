@@ -27,17 +27,14 @@ def flat_card(cv,img,sx,op=1):
     paste(cv,np.zeros((h+80,ww+80,3),np.float32)+np.float32([120,50,80]),sh,x-40+6,y-40+16)
     paste(cv,c,m,x,y,op)
 EDGE=np.clip((W-1-np.arange(W,dtype=np.float32))/110,0,1)[None,:]*np.ones((H,1),np.float32)
+exec(open('fan.py').read())
 def split(fr,m,t):
     m=cv2.resize(cv2.imread('mask2/%05d.png'%int(round(t*30)),0),(W,H),interpolation=cv2.INTER_LINEAR).astype(np.float32)/255
     cv=np.zeros((H,W,3),np.float32)+PBG
     g=np.clip((yy-300)/1600,0,1)[...,None]*0.06; cv=cv*(1-g)+np.float32([235,190,208])*g
     # коробка или карта
     if t<18.30:
-        u=t-16.6; e=ease(u/0.25)
-        ry=-30+360*eio((u-0.05)/1.55)
-        r,a=box_rgba(ry,-8,BOXH*(0.85+0.15*e))
-        shadow_ell(cv,BX,BY+BOXH*0.53,BOXH*0.34,0.35*e)
-        paste(cv,r,a,BX-r.shape[1]/2,BY-r.shape[0]/2+10,min(1,u/0.15))
+        fan_scene(cv,t)
     else:
         i=max(j for j,(t0,_) in enumerate(SPL_CARDS) if t>=t0); t0,n=SPL_CARDS[i]; u=t-t0
         prev=SC_[SPL_CARDS[i-1][1]] if i>0 else None
