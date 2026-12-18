@@ -6,6 +6,8 @@ CHL=list(CH)
 exec(open('st3.py').read())
 exec(open('split.py').read())
 BOX=(BOX[0],BOX[1]*0)   # Лила 18.12: при первом «метафорические женские карты» колоду не показывать — подарок вздрагивает, вспышка, искорки
+_fan0=fan_scene
+def fan_scene(cv,t): _fan0(cv,min(16.6+(t-15.38),17.40))   # Лила 18.12: колода (веер как в сторис 4) — сразу на «метафорические»
 END=float(os.environ.get('END','40.4'))
 # субтитры: + «вариант второй»
 if CHL[-1][0]<39: CHL.append((39.14,'вариант второй'))
@@ -101,7 +103,7 @@ def gift2(fr,m,t):
     gift(cv,1,W/2,GOB+4*math.sin(t*2.5+2),sc,2*math.sin(t*3+1),1)
     return cv
 def render(fr,fi,t):
-    if t<16.6:
+    if t<15.38:
         cv=room(fr,mask(fi),t); put_sv(cv,t); put_st3(cv,t)
         if 4.86<=t<5.98:
             q1=min(1,(t-4.86)/0.25); q2=min(1,max(0,(t-5.20)/0.22))
