@@ -71,8 +71,8 @@ if MODE=='test':
     c.save('chk/ins_t.jpg',quality=85); Image.fromarray(out[5]).save('ins_k.jpg',quality=90); print('ok')
 if MODE=='video':
     NI=int(round(D*30)); T30=int(round(T_IN*30)); TX=int(round((P1+TO)*30))+1
-    old=subprocess.Popen(['ffmpeg','-v','error','-i','v_bak_pre_ins.mp4','-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
-    enc=subprocess.Popen(['ffmpeg','-nostdin','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','886x1920','-r','30','-i','-','-c:v','libx264','-crf','19','-preset','medium','-pix_fmt','yuv420p','v_ins.mp4'],stdin=subprocess.PIPE)
+    old=subprocess.Popen(['ffmpeg','-v','error','-i',os.environ.get('VIN','v_bak_pre_ins.mp4'),'-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
+    enc=subprocess.Popen(['ffmpeg','-nostdin','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','886x1920','-r','30','-i','-','-c:v','libx264','-crf','6','-preset','fast','-pix_fmt','yuv420p','v_ins.mp4'],stdin=subprocess.PIPE)
     fi=0
     while True:
         o=old.stdout.read(886*1920*3)
@@ -91,5 +91,5 @@ if MODE=='video':
     f=np.minimum(1,np.minimum(np.arange(n),n-1-np.arange(n))/480)   # 10 мс края
     g=(g*f)[:,None].repeat(2,1); cut=int(T30/30*48000)
     out=np.concatenate([a[:cut],g,a[cut:]]).astype(np.float32); out.tofile('a44.f32')
-    subprocess.run(['ffmpeg','-v','error','-y','-i','v_ins.mp4','-f','f32le','-ar','48000','-ac','2','-i','a44.f32','-c:v','copy','-c:a','aac','-b:a','192k','-shortest','rils1_0-44.mp4'])
+    subprocess.run(['ffmpeg','-v','error','-y','-i','v_ins.mp4','-f','f32le','-ar','48000','-ac','2','-i','a44.f32','-c:v','libx264','-crf','14','-preset','slow','-pix_fmt','yuv420p','-movflags','+faststart','-c:a','aac','-b:a','192k','-shortest','rils1_0-44.mp4'])
     print('gain',act(ref)/act(g[:,0]) if False else 'ok', len(out)/48000)
