@@ -97,7 +97,7 @@ def app_scene(fr,t):
     tau=t0_+(t-a)*(t1_-t0_)/(b-a)
     img=appfr(rec,tau)
     if ex=='crop':   # Лила: карты 18+ не показывать — нижний ряд сетки за краем
-        img=img.copy(); img[1960:]=img[1950:1951]
+        img=img.copy(); img[1960:]=img[1950:1951,5:6]
     elif ex=='cropbox':
         img=img.copy(); img[1800:]=img[1790:1791]
     elif ex:
