@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:UB;src:url(ub9.woff2);font-weight:900}
+@font-face{font-family:UB;src:url(ub9l.woff2);font-weight:900;unicode-range:U+0000-00FF}
+@font-face{font-family:PM;src:url(ptm.woff2)}
+@font-face{font-family:PM;src:url(ptml.woff2);unicode-range:U+0000-00FF}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1350px;position:relative;overflow:hidden;
+ background:repeating-linear-gradient(90deg,#f7c6d6 0 34px,#fdeef3 34px 68px)}
+.sheet{position:absolute;left:110px;top:120px;width:860px;height:1110px;background:#f4f1ee;
+ box-shadow:0 18px 40px rgba(120,40,70,.25);
+ background-image:linear-gradient(#f4f1ee,#ecE8e4)}
+.sheet:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 46px,rgba(200,170,180,.18) 46px 47px)}
+.ring{position:absolute;left:-46px;width:92px;height:30px;border:7px solid #8a8a90;border-radius:20px;border-left-color:#c9c9cf;border-top-color:#d8d8de;background:transparent}
+.hole{position:absolute;left:26px;width:22px;height:22px;border-radius:50%;background:#f7c6d6;box-shadow:inset 0 2px 4px rgba(0,0,0,.35)}
+.clip{position:absolute;left:470px;top:70px;width:140px;height:70px;background:#161616;border-radius:8px 8px 4px 4px}
+.clip:before,.clip:after{content:"";position:absolute;top:-58px;width:16px;height:80px;border:9px solid #9a9aa0;border-bottom:none;border-radius:30px 30px 0 0}
+.clip:before{left:18px;width:50px}.clip:after{right:18px;width:50px}
+h1{position:absolute;left:190px;top:215px;font:900 92px/1.02 UB;color:#1a1014;letter-spacing:-2px}
+h1 span{display:block;color:#e4608f;font-size:72px}
+.sub{position:absolute;left:196px;top:470px;font:30px/1.3 PM;color:#3a2a30}
+.burst{position:absolute;right:52px;top:300px;width:250px;height:250px}
+.burst b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 64px/0.9 UB;color:#1a1014}
+.burst b i{font:26px PM;font-style:normal;margin-top:8px}
+.box{position:absolute;filter:drop-shadow(0 26px 30px rgba(90,30,55,.35))}
+.star{position:absolute;color:#ec6c9a;font-size:46px}
+.tag{position:absolute;left:0;right:0;bottom:62px;text-align:center;font:24px PM;color:#7a5a66}
+</style></head><body>
+<div class="sheet">
+ <div class="hole" style="top:150px"></div><div class="ring" style="top:144px"></div>
+ <div class="hole" style="top:470px"></div><div class="ring" style="top:464px"></div>
+ <div class="hole" style="top:790px"></div><div class="ring" style="top:784px"></div>
+</div>
+<div class="clip"></div>
+<h1>МЕТАФОРИ&shy;ЧЕСКИЕ<span>КАРТЫ</span></h1>
+<div class="sub">женские, прямо<br>в вашем телефоне</div>
+<svg class="burst" viewBox="0 0 100 100"><polygon fill="#f17aa5" points="50,0 57,30 78,8 67,36 98,30 72,48 100,62 68,62 82,92 58,72 50,100 42,72 18,92 32,62 0,62 28,48 2,30 33,36 22,8 43,30"/></svg>
+<div class="burst"><b>2<i>колоды</i></b></div>
+<img class="box" src="box_yaz.webp" style="left:160px;top:570px;width:420px;transform:rotate(-7deg)">
+<img class="box" src="box_sad.webp" style="left:470px;top:535px;width:460px;transform:rotate(5deg)">
+<div class="star" style="left:60px;top:560px">✦</div><div class="star" style="left:950px;top:1150px;font-size:60px">✦</div>
+<div class="star" style="left:130px;top:1160px;font-size:34px">✦</div><div class="star" style="left:990px;top:180px;font-size:32px">✦</div>
+<div class="tag">@lilarisyet</div>
+</body></html>
