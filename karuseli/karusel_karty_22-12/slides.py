@@ -99,7 +99,7 @@ def burstp(cx,cy,r1,r2,n,col,rot=0):
         p.append('%.1f,%.1f'%(cx+r*math.cos(a),cy+r*math.sin(a)))
     return '<svg width="1080" height="1350" style="position:absolute;left:0;top:0;filter:drop-shadow(0 5px 4px rgba(120,40,70,.28))"><polygon points="%s" fill="%s"/></svg>'%(' '.join(p),col)
 S['s1b']=('<style>body{background:#fbe6ee}</style>'
- '<div class="h" style="left:80px;top:100px;font-size:90px;line-height:1.02">Прямо в вашем<br><em>телефоне</em></div>'
+ '<div class="h" style="left:80px;top:100px;font-size:90px;line-height:1.02">Прямо в вашем<br><em>телефоне!</em></div>'
  '<div class="paper" style="left:60px;top:400px;width:560px;height:640px;transform:rotate(-2deg)"></div>'
  '<div class="tape" style="left:250px;top:380px;transform:rotate(-4deg)"></div>'
  '<div class="m" style="left:100px;top:450px;width:490px;font-size:31px;transform:rotate(-2deg)">'
