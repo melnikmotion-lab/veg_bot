@@ -36,7 +36,7 @@ S['s2']=('<style>body{background:#fdf0f4;background-image:linear-gradient(#f2c4d
  '<div class="h" style="left:90px;top:330px;font-size:92px"><span class="mk" style="color:#1a1014">Нет.</span></div>'
  '<div class="paper" style="left:70px;top:500px;width:560px;height:560px;transform:rotate(-2deg)"></div>'
  '<div class="tape" style="left:270px;top:478px;transform:rotate(-4deg)"></div>'
- '<div class="m" style="left:110px;top:545px;width:490px;transform:rotate(-2deg)">Карты ничего не предсказывают.<br><br>Вы берёте карту и рассказываете, что видите на картинке. Психологи называют это проекцией.<br><br>То, что вы увидели, и есть ваш ответ.</div>'
+ '<div class="m" style="left:110px;top:545px;width:490px;transform:rotate(-2deg)">Карты ничего не предсказывают.<br><br>Вы берёте карту и рассказываете, что видите на картинке.<br><br>То, что вы увидели, и есть ваш ответ. Психологи называют это проекцией.</div>'
  '<img class="card" src="c03.jpg" style="left:660px;top:470px;width:350px;transform:rotate(6deg)">'
  '<div class="tape" style="left:770px;top:450px;transform:rotate(8deg)"></div>'
  '<div class="m" style="left:90px;top:1120px;width:700px;font-size:28px"><span class="sl">//</span>для тех, кто любит покопаться в себе и красивые картинки</div>'
