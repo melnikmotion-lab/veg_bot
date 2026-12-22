@@ -90,5 +90,21 @@ S['s5']=('<style>body{background:repeating-linear-gradient(90deg,#f7c6d6 0 34px,
  '<div class="m" style="left:0;right:0;top:1180px;text-align:center;z-index:8;color:#fff;font:900 34px UB">сохраните, чтобы не потерять</div>'
  '<div class="star" style="left:40px;top:420px">✦</div><div class="star" style="left:980px;top:700px;font-size:34px">✦</div>'
  +TAG.replace('color:#7a5a66','color:#fff').replace('bottom:40px','bottom:36px').replace('z-index:6','z-index:9'))
+
+import math
+def burstp(cx,cy,r1,r2,n,col,rot=0):
+    p=[]
+    for i in range(2*n):
+        a=math.pi*i/n+rot; r=r1 if i%2==0 else r2
+        p.append('%.1f,%.1f'%(cx+r*math.cos(a),cy+r*math.sin(a)))
+    return '<svg width="1080" height="1350" style="position:absolute;left:0;top:0;filter:drop-shadow(0 5px 4px rgba(120,40,70,.28))"><polygon points="%s" fill="%s"/></svg>'%(' '.join(p),col)
+S['s1b']=('<style>body{background:#fbe6ee}</style>'
+ '<div class="h" style="left:0;right:0;top:95px;text-align:center;font-size:96px;line-height:1.02">прямо в вашем<br><em>телефоне</em></div>'
+ +burstp(540,850,470,370,18,'#fbd0de')+burstp(540,850,415,330,18,'#f7b4cb',math.pi/18)+burstp(540,850,360,290,18,'#f29ab8')+
+ '<div style="position:absolute;left:335px;top:345px;width:410px;height:888px;border-radius:62px;background:#1a1014;padding:13px;'
+ 'box-shadow:0 30px 50px rgba(90,30,55,.4);z-index:5"><img src="ph_main.png" style="width:384px;height:862px;border-radius:50px;display:block;object-fit:cover"></div>'
+ '<div class="star" style="left:120px;top:420px">✦</div><div class="star" style="left:900px;top:1000px;font-size:34px">✦</div>'
+ '<div class="star" style="left:860px;top:330px;font-size:30px">✦</div>'
+ +TAG.replace('bottom:40px','bottom:40px')+ARROW)
 for k,v in S.items():
     open(k+'.html','w').write(HEAD+v+'</body></html>'); subprocess.run(['node','shot.js',k])
