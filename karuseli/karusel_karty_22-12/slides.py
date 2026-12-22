@@ -52,8 +52,6 @@ S['s3']=('<style>body{background:conic-gradient(#f9cfdc 25%,#fdeef3 0 50%,#f9cfd
  +price(370,360,'$15')+price(860,360,'$12')+
  '<div class="m" style="left:105px;top:800px;width:390px;font-size:26px;line-height:1.4"><b style="font:900 36px UB;color:#1a1014">«Тайный сад»</b><br>40 карт, каждую я нарисовала от руки. <span class="mk">18+</span></div>'
  '<div class="m" style="left:600px;top:800px;width:390px;font-size:26px;line-height:1.4"><b style="font:900 36px UB;color:#1a1014">«Язык эмоций»</b><br>60 карт про чувства, с поддерживающими фразами и вопросами.</div>'
- '<div class="gl" style="left:90px;top:1090px;width:900px;height:150px"></div>'
- '<div class="m" style="left:130px;top:1110px;width:840px;font-size:28px;color:#fff"><b style="font:900 38px UB">Обе — $23, скидка 15%</b><br>Покупаете один раз, и колода ваша навсегда.</div>'
  +TAG.replace('bottom:40px','bottom:22px')+ARROW.replace('bottom:40px','bottom:8px'))
 # 4
 S['s4']=('<style>body{background:#f7efe9}</style>'
