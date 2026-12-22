@@ -101,7 +101,7 @@ def burstp(cx,cy,r1,r2,n,col,rot=0):
 S['s1b']=('<style>body{background:#fbe6ee}</style>'
  '<div class="h" style="left:80px;top:100px;font-size:90px;line-height:1.02">Прямо в вашем<br>телефоне!</div>'
  '<div class="h" style="left:60px;top:322px;width:560px;text-align:center;font-size:52px;color:#e4608f;transform:rotate(-2deg)">Как это?!</div>'
- '<div class="paper" style="left:60px;top:430px;width:560px;height:640px;transform:rotate(-2deg)"></div>'
+ '<div class="paper" style="left:60px;top:430px;width:560px;height:710px;transform:rotate(-2deg)"></div>'
  '<div class="tape" style="left:250px;top:410px;transform:rotate(-4deg)"></div>'
  '<div class="m" style="left:100px;top:480px;width:490px;font-size:31px;transform:rotate(-2deg)">'
  'В нашем боте, в мини-приложении — прямо внутри Телеграма. Скачивать ничего не надо.<br><br>'
@@ -109,7 +109,7 @@ S['s1b']=('<style>body{background:#fbe6ee}</style>'
  'Все ваши расклады сохраняются, к ним можно вернуться.</div>'
  '<div style="position:absolute;left:650px;top:330px;width:380px;height:822px;border-radius:58px;background:#1a1014;padding:12px;'
  'box-shadow:0 30px 50px rgba(90,30,55,.4);z-index:5;transform:rotate(3deg)"><img src="ph_main.png" style="width:356px;height:798px;border-radius:46px;display:block;object-fit:cover"></div>'
- '<div class="star" style="left:960px;top:120px;font-size:34px">✦</div><div class="star" style="left:80px;top:1100px;font-size:34px">✦</div>'
+ '<div class="star" style="left:960px;top:120px;font-size:34px">✦</div><div class="star" style="left:90px;top:1195px;font-size:34px">✦</div>'
  +TAG+ARROW)
 for k,v in S.items():
     open(k+'.html','w').write(HEAD+v+'</body></html>'); subprocess.run(['node','shot.js',k])
