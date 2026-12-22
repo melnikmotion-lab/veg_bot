@@ -47,7 +47,7 @@ P=[('N',7.0,8.95,1,0,0,1),
 # --- рамки нажатий: (src, t0, t1, box | 'track')
 OL=[('N',7.5,8.62,(376,484,530,528)),
     ('N',9.8,10.6,(24,524,568,672)),
-    ('N',13.3,14.55,(288,556,574,890)),
+    ('N',13.3,14.55,'poly'),
     ('N',32.2,33.05,(156,1064,436,1134)),
     ('N',34.1,34.85,(24,512,566,632)),
     ('N',37.35,37.9,(308,644,432,808)),
@@ -87,6 +87,7 @@ N=len(out); print('кадров',N,N/FPS)
 # рамки: видимость по кадрам
 def visible(item,ol):
     s,t=item['fr']; return s==ol[0] and ol[1]-1e-6<=t<=ol[2]+1e-6
+POLY=np.load('box_cont.npy')
 oalpha=[[0.0]*N for _ in OL]; obox=[[None]*N for _ in OL]
 for j,ol in enumerate(OL):
     fs=[i for i in range(N) if visible(out[i],ol)]
@@ -102,10 +103,15 @@ for j,ol in enumerate(OL):
                 b=cardbox(np.asarray(load(SRC['N'](out[i]['fr'][1]))))
                 last=b if b else last
             b=last
+        elif ol[3]=='poly': b=POLY
         else: b=ol[3]
         oalpha[j][i]=al; obox[j][i]=b
 def ring(im,box,al,scale):
     if box is None or al<=0: return im
+    if isinstance(box,np.ndarray):
+        S=3; L=Image.new('RGBA',(im.width*S,im.height*S),(0,0,0,0)); pts=[(float(x)*scale*S,float(y)*scale*S) for x,y in box]
+        ImageDraw.Draw(L).line(pts+[pts[0],pts[1]],fill=(229,30,40,int(255*al)),width=int(round(6*scale*S)),joint='curve')
+        L=L.resize(im.size,Image.LANCZOS); im=im.convert('RGBA'); im.alpha_composite(L); return im.convert('RGB')
     S=3; x0,y0,x1,y1=[v*scale for v in box]; pad=5*scale
     x0-=pad;y0-=pad;x1+=pad;y1+=pad
     L=Image.new('RGBA',(im.width*S,im.height*S),(0,0,0,0))
