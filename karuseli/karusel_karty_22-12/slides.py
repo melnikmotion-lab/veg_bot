@@ -44,7 +44,7 @@ S['s2']=('<style>body{background:#fdf0f4;background-image:linear-gradient(#f2c4d
  +TAG+ARROW)
 # 3
 S['s3']=('<style>body{background:conic-gradient(#f9cfdc 25%,#fdeef3 0 50%,#f9cfdc 0 75%,#fdeef3 0) 0 0/120px 120px}</style>'
- '<div class="h" style="left:90px;top:100px">Итак, у меня<br><em>две колоды</em>.</div>'
+ '<div class="h" style="left:90px;top:100px">Выберите<br><em>колоду</em></div>'
  '<div class="paper" style="left:70px;top:340px;width:450px;height:720px;transform:rotate(-1.5deg)"></div>'
  '<div class="paper" style="left:560px;top:340px;width:450px;height:720px;transform:rotate(1.5deg)"></div>'
  '<img class="box" src="box_sad.webp" style="left:155px;top:380px;width:270px">'
@@ -75,13 +75,13 @@ S['s4']=('<style>body{background:#f7efe9}</style>'
 S['s5']=('<style>body{background:repeating-linear-gradient(90deg,#f7c6d6 0 34px,#fdeef3 34px 68px)}</style>'
  '<div class="paper" style="left:70px;top:80px;width:940px;height:260px;transform:rotate(-1deg)"></div>'
  '<div class="h" style="left:120px;top:120px;font-size:96px">Как <em>купить</em></div>'
- '<div class="m" style="left:120px;top:250px;font-size:32px"><span class="mk">первая неделя бесплатно</span></div>'
- +price(800,150,'<span style="display:flex;flex-direction:column;align-items:center;line-height:.95">7<i style="font:26px PM;font-style:normal">дней</i></span>','#f17aa5',220,64)+
+ 
+  +price(800,150,'<span style="display:flex;flex-direction:column;align-items:center;line-height:.95">7<i style="font:26px PM;font-style:normal">дней</i></span>','#f17aa5',220,64)+
  '<div class="paper" style="left:130px;top:400px;width:820px;height:760px;transform:rotate(1deg)"></div>'
  '<div class="m" style="left:180px;top:440px;width:730px;font-size:27px;line-height:1.35;transform:rotate(1deg)">'
  '<b style="font:900 38px UB;color:#1a1014">01. Напишите «ХОЧУ ССЫЛКУ» в комментариях</b><br><span class="sl">//</span>я пришлю ссылку<br><br>'
- '<b style="font:900 38px UB;color:#1a1014">02. Откройте колоду и нажмите «Купить»</b><br><br>'
- '<b style="font:900 38px UB;color:#1a1014">03. Оплатите удобным способом и пришлите скриншот</b><br><span class="sl">//</span>колода откроется навсегда</div>'
+ '<b style="font:900 38px UB;color:#1a1014">02. Откройте любую колоду и сделайте расклад</b><br><span class="sl">//</span>первая неделя бесплатно<br><br>'
+ '<b style="font:900 38px UB;color:#1a1014">03. Понравилось — покупайте</b></div>'
  '<svg width="940" height="420" viewBox="0 0 940 420" style="position:absolute;left:70px;top:860px;z-index:7;filter:drop-shadow(0 20px 30px rgba(150,40,80,.35))">'
  '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc4d8"/><stop offset=".6" stop-color="#f387ad"/><stop offset="1" stop-color="#e0588b"/></linearGradient></defs>'
  '<path d="M20 60 L470 250 L920 60 V380 Q920 400 900 400 H40 Q20 400 20 380 Z" fill="url(#g)"/>'
