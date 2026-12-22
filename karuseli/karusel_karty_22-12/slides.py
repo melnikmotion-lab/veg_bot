@@ -100,7 +100,7 @@ def burstp(cx,cy,r1,r2,n,col,rot=0):
     return '<svg width="1080" height="1350" style="position:absolute;left:0;top:0;filter:drop-shadow(0 5px 4px rgba(120,40,70,.28))"><polygon points="%s" fill="%s"/></svg>'%(' '.join(p),col)
 S['s1b']=('<style>body{background:#fbe6ee}</style>'
  '<div class="h" style="left:0;right:0;top:95px;text-align:center;font-size:96px;line-height:1.02">прямо в вашем<br><em>телефоне</em></div>'
- +burstp(540,850,470,370,18,'#fbd0de')+burstp(540,850,415,330,18,'#f7b4cb',math.pi/18)+burstp(540,850,360,290,18,'#f29ab8')+
+ +
  '<div style="position:absolute;left:335px;top:345px;width:410px;height:888px;border-radius:62px;background:#1a1014;padding:13px;'
  'box-shadow:0 30px 50px rgba(90,30,55,.4);z-index:5"><img src="ph_main.png" style="width:384px;height:862px;border-radius:50px;display:block;object-fit:cover"></div>'
  '<div class="star" style="left:120px;top:420px">✦</div><div class="star" style="left:900px;top:1000px;font-size:34px">✦</div>'
