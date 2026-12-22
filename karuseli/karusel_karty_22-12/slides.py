@@ -44,7 +44,7 @@ S['s2']=('<style>body{background:#fdf0f4;background-image:linear-gradient(#f2c4d
  +TAG+ARROW)
 # 3
 S['s3']=('<style>body{background:conic-gradient(#f9cfdc 25%,#fdeef3 0 50%,#f9cfdc 0 75%,#fdeef3 0) 0 0/120px 120px}</style>'
- '<div class="h" style="left:90px;top:100px">Выберите<br><em>колоду</em></div>'
+ '<div class="h" style="left:90px;top:100px">Какие колоды<br><em>у нас есть?</em></div>'
  '<div class="paper" style="left:70px;top:340px;width:450px;height:720px;transform:rotate(-1.5deg)"></div>'
  '<div class="paper" style="left:560px;top:340px;width:450px;height:720px;transform:rotate(1.5deg)"></div>'
  '<img class="box" src="box_sad.webp" style="left:155px;top:380px;width:270px">'
