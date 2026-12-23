@@ -27,7 +27,7 @@ document.querySelectorAll('.c').forEach(c=>{
  c.innerHTML='<div class="trk"></div><button class="nb pv" aria-label="Назад">‹</button><button class="nb nx" aria-label="Вперёд">›</button><div class="d"></div>';
  const t=c.querySelector('.trk'),d=c.querySelector('.d'),pv=c.querySelector('.pv'),nx=c.querySelector('.nx');
  t.innerHTML=[1,2,3,4,5].map(i=>`<img src="${k}${i==3?'3_1':i}.jpg" alt="Слайд ${i}">`).join('');
- const im3=t.children[2];let st=1;setInterval(()=>{st=st%5+1;im3.src=`${k}3_${st}.jpg`},2500);
+ const im3=t.children[2];let st=1;setInterval(()=>{st=st%5+1;im3.src=`${k}3_${st}.jpg`},5000);
  d.innerHTML='<i></i>'.repeat(N);
  const cur=()=>Math.round(t.scrollLeft/t.clientWidth);
  const go=n=>t.scrollTo({left:Math.max(0,Math.min(N-1,n))*t.clientWidth,behavior:'smooth'});
