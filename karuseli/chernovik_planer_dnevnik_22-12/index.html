@@ -16,6 +16,7 @@ h2{font:700 18px system-ui;margin:22px 0 8px}
 @media(hover:none){.nb{display:none}}
 .d{display:flex;gap:5px;justify-content:center;padding:12px}
 .d i{width:7px;height:7px;border-radius:50%;background:#bbb}.d i.on{background:#1d8cf8}
+.dl{display:block;margin:0 auto 6px;width:max-content;padding:11px 26px;border-radius:24px;background:#e0588f;color:#fff;font:600 15px system-ui;text-decoration:none}
 .note{max-width:470px;font-size:13px;opacity:.7;text-align:center;padding:0 12px 20px}
 </style></head><body>
 <h2>Планер</h2><div class="c" data-k="p"></div>
@@ -26,8 +27,8 @@ h2{font:700 18px system-ui;margin:22px 0 8px}
 const F={d:{3:3}},V={p:{2:1,3:1}};
 document.querySelectorAll('.c').forEach(c=>{
  const k=c.dataset.k,N=5;
- c.innerHTML='<div class="trk"></div><button class="nb pv" aria-label="Назад">‹</button><button class="nb nx" aria-label="Вперёд">›</button><div class="d"></div>';
- const t=c.querySelector('.trk'),d=c.querySelector('.d'),pv=c.querySelector('.pv'),nx=c.querySelector('.nx');
+ c.innerHTML='<div class="trk"></div><button class="nb pv" aria-label="Назад">‹</button><button class="nb nx" aria-label="Вперёд">›</button><div class="d"></div><a class="dl"></a>';
+ const a=c.querySelector('.dl'),t=c.querySelector('.trk'),d=c.querySelector('.d'),pv=c.querySelector('.pv'),nx=c.querySelector('.nx');
  t.innerHTML=[1,2,3,4,5].map(i=>(V[k]||{})[i]?`<video src="${k}${i}.mp4" poster="${k}${i}_1.jpg" muted loop playsinline preload="auto" aria-label="Слайд ${i}, видео"></video>`:`<img src="${k}${(F[k]||{})[i]?i+'_1':i}.jpg" alt="Слайд ${i}">`).join('');
  // слайд начинается с первого пункта каждый раз, когда его открывают
  const tm={};
@@ -43,7 +44,7 @@ document.querySelectorAll('.c').forEach(c=>{
  d.innerHTML='<i></i>'.repeat(N);
  const cur=()=>Math.round(t.scrollLeft/t.clientWidth);
  const go=n=>t.scrollTo({left:Math.max(0,Math.min(N-1,n))*t.clientWidth,behavior:'smooth'});
- const upd=()=>{const x=cur();[...d.children].forEach((e,i)=>e.classList.toggle('on',i===x));pv.style.visibility=x?'visible':'hidden';nx.style.visibility=x<N-1?'visible':'hidden'};
+ const upd=()=>{const x=cur();[...d.children].forEach((e,i)=>e.classList.toggle('on',i===x));const i=x+1,vd=(V[k]||{})[i],f=vd?`${k}${i}.mp4`:`${k}${(F[k]||{})[i]?i+'_1':i}.jpg`;a.href=f;a.download=(k==='p'?'planer':'dnevnik')+'_'+i+(vd?'.mp4':'.jpg');a.textContent=vd?'Скачать это видео':'Скачать этот слайд';pv.style.visibility=x?'visible':'hidden';nx.style.visibility=x<N-1?'visible':'hidden'};
  t.addEventListener('scroll',upd);upd();pv.onclick=()=>go(cur()-1);nx.onclick=()=>go(cur()+1);
 });
 }</script></body></html>
