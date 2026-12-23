@@ -9,6 +9,7 @@ def cover(name, h1, burst, group_imgs):
     c = re.sub(r'<h1>.*?</h1>', h1, c, flags=re.S)
     c = re.sub(r'<div class="burst"><b>.*?</b></div>', '<div class="burst"><b>%s</b></div>' % burst, c, flags=re.S)
     c = re.sub(r'<img class="box" src="box_yaz.webp"[^>]*>\s*<img class="box" src="box_sad.webp"[^>]*>', group_imgs, c, flags=re.S)
+    c = re.sub(r'<svg width="1080" height="1350"[^>]*><polygon[^>]*></svg>', '', c)
     open(name + '.html', 'w').write(c)
 
 PHONE = ('<div style="position:absolute;left:650px;top:330px;width:380px;height:822px;border-radius:58px;background:#1a1014;padding:12px;'
