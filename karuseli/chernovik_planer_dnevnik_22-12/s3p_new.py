@@ -1,11 +1,11 @@
 import subprocess
 src=open('slides.py').read(); exec(src[:src.index("S={}")])
 bg=open('vbg.html').read(); bg=bg[bg.index('<body>')+6:bg.index('</body>')].replace('background:#00ff00','background:#fff')
-def step(t,s): return '<b style="font:900 38px UB;color:#1a1014">%s</b><br><br><span class="sl">//</span>%s'%(t,s)
+def step(t,s): return '<b style="font:900 38px UB;color:#1a1014">%s</b>'%t+('<br><br><span class="sl">//</span>%s'%s if s else '')
 old='<span class="mk">моя любимая часть</span> — то, что расклад можно сделать в любой момент, так как колоды находятся в телефоне'
 assert old in bg
 body=bg.replace(old,'<span class="sl">//</span>работает на любом телефоне, где есть Телеграм')
-texts=[step('01. Найдите бот SHE в Телеграме','нажмите «Открыть»'),
+texts=[step('01. Нажмите на кнопку «Открыть» в боте SHE',''),
        step('02. Планер откроется прямо в Телеграме','скачивать ничего не надо')]
 names=[]
 for i,t in enumerate(texts):
