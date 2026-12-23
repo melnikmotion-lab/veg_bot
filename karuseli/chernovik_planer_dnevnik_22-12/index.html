@@ -26,7 +26,7 @@ h2{font:700 18px system-ui;margin:22px 0 8px}
 const DL=new Promise(r=>{let n=0;const w=()=>window.claude&&claude.use?r(claude.use('downloads')):++n<100?setTimeout(w,100):r(null);w()}).catch(()=>null);
 DL.then(d=>{if(d)document.querySelectorAll('.dl').forEach(b=>b.hidden=false)});
 // сколько кадров у слайда: планер — слайд 2 (4 пункта) и слайд 3 (5 шагов); дневник — слайд 3
-const F={d:{3:3}},V={p:{2:1,3:1}};
+const F={d:{3:3}},V={p:{2:1,3:1},d:{3:1}};
 document.querySelectorAll('.c').forEach(c=>{
  const k=c.dataset.k,N=5;
  c.innerHTML='<div class="trk"></div><button class="nb pv" aria-label="Назад">‹</button><button class="nb nx" aria-label="Вперёд">›</button><div class="d"></div><button class="dl" hidden></button>';
