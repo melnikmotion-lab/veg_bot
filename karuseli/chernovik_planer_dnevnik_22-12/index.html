@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Карусели планера и дневника</title>
-<meta name="claude:search" content="Две карусели по пять розовых слайдов: планер и дневник SHE, листаются вбок, как в Инстаграме. На третьем слайде телефон пока пустой, текст на листке меняется по шагам.">
+<meta name="claude:search" content="Две карусели по пять розовых слайдов: планер и дневник SHE, листаются вбок, как в Инстаграме. На слайдах с телефоном текст на листке меняется по пунктам; телефоны пока пустые.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#222,#eee)}
 *{box-sizing:border-box;min-width:0}
@@ -10,7 +10,7 @@ h2{font:700 18px system-ui;margin:22px 0 8px}
 .c{width:100%;max-width:470px;position:relative}
 .trk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .trk::-webkit-scrollbar{display:none}
-.trk img{object-fit:cover;flex:0 0 100%;width:100%;aspect-ratio:4/5;scroll-snap-align:center;scroll-snap-stop:always;display:block}
+.trk img,.trk video{object-fit:cover;flex:0 0 100%;width:100%;aspect-ratio:4/5;scroll-snap-align:center;scroll-snap-stop:always;display:block}
 .nb{position:absolute;top:calc(50% - 40px);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#222;font-size:22px;cursor:pointer}
 .pv{left:8px}.nx{right:8px}
 @media(hover:none){.nb{display:none}}
@@ -20,14 +20,26 @@ h2{font:700 18px system-ui;margin:22px 0 8px}
 </style></head><body>
 <h2>Планер</h2><div class="c" data-k="p"></div>
 <h2>Дневник</h2><div class="c" data-k="d"></div>
-<div class="note">На третьем слайде будет ваша запись экрана в телефоне. Текст на листке меняется вместе с тем, что происходит на экране.</div>
+<div class="note">Слайды 2 и 3 планера — видео с вашими записями экрана. Текст на листке меняется вместе с тем, что происходит на экране.</div>
 <script>{
+// сколько кадров у слайда: планер — слайд 2 (4 пункта) и слайд 3 (5 шагов); дневник — слайд 3
+const F={d:{3:3}},V={p:{2:1,3:1}};
 document.querySelectorAll('.c').forEach(c=>{
  const k=c.dataset.k,N=5;
  c.innerHTML='<div class="trk"></div><button class="nb pv" aria-label="Назад">‹</button><button class="nb nx" aria-label="Вперёд">›</button><div class="d"></div>';
  const t=c.querySelector('.trk'),d=c.querySelector('.d'),pv=c.querySelector('.pv'),nx=c.querySelector('.nx');
- t.innerHTML=[1,2,3,4,5].map(i=>`<img src="${k}${i==3?'3_1':i}.jpg" alt="Слайд ${i}">`).join('');
- const im3=t.children[2];let st=1;setInterval(()=>{st=st%5+1;im3.src=`${k}3_${st}.jpg`},5000);
+ t.innerHTML=[1,2,3,4,5].map(i=>(V[k]||{})[i]?`<video src="${k}${i}.mp4" poster="${k}${i}_1.jpg" muted loop playsinline preload="auto" aria-label="Слайд ${i}, видео"></video>`:`<img src="${k}${(F[k]||{})[i]?i+'_1':i}.jpg" alt="Слайд ${i}">`).join('');
+ // слайд начинается с первого пункта каждый раз, когда его открывают
+ const tm={};
+ const io=new IntersectionObserver(es=>es.forEach(e=>{const el=e.target,i=[...t.children].indexOf(el)+1,n=(F[k]||{})[i];
+  if(e.isIntersecting&&e.intersectionRatio>0.6){
+   if(el.tagName==='VIDEO'){el.currentTime=0;el.play().catch(()=>{})}
+   else if(n&&!tm[i]){let st=1;el.src=`${k}${i}_1.jpg`;tm[i]=setInterval(()=>{st=st%n+1;el.src=`${k}${i}_${st}.jpg`},10000)}
+  }else if(e.intersectionRatio<0.1){
+   if(el.tagName==='VIDEO'){el.pause();el.currentTime=0}
+   else if(tm[i]){clearInterval(tm[i]);tm[i]=0;el.src=`${k}${i}_1.jpg`}
+  }}),{root:t,threshold:[0,0.1,0.6,1]});
+ [...t.children].forEach(el=>io.observe(el));
  d.innerHTML='<i></i>'.repeat(N);
  const cur=()=>Math.round(t.scrollLeft/t.clientWidth);
  const go=n=>t.scrollTo({left:Math.max(0,Math.min(N-1,n))*t.clientWidth,behavior:'smooth'});
